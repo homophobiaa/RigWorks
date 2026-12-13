@@ -63,6 +63,25 @@ public sealed class ApiFoundationTests(ApiFactory factory) : IClassFixture<ApiFa
     }
 
     [Fact]
+    public async Task OpenApi_matches_catalog_wire_types_and_auth_errors()
+    {
+        using var client = CreateClient();
+        var document = await client.GetFromJsonAsync<JsonElement>("/api/openapi/v1.json");
+        var paths = document.GetProperty("paths");
+        foreach (var route in new[] { "register", "login", "logout" })
+            Assert.True(paths.GetProperty($"/api/auth/{route}").TryGetProperty("post", out _));
+        Assert.True(paths.GetProperty("/api/auth/me").GetProperty("get").GetProperty("responses")
+            .GetProperty("401").GetProperty("content").TryGetProperty("application/problem+json", out _));
+        var schemas = document.GetProperty("components").GetProperty("schemas");
+        Assert.Equal(8, schemas.GetProperty("ComponentCategory").GetProperty("enum").GetArrayLength());
+        Assert.Equal("Cpu", schemas.GetProperty("ComponentCategory").GetProperty("enum")[0].GetString());
+        var parameters = paths.GetProperty("/api/components").GetProperty("get").GetProperty("parameters");
+        Assert.Contains(parameters.EnumerateArray(), p => p.GetProperty("name").GetString() == "pageSize");
+        Assert.Equal("integer", schemas.GetProperty("CatalogItem").GetProperty("properties")
+            .GetProperty("id").GetProperty("type").GetString());
+    }
+
+    [Fact]
     public async Task Mutation_requires_matching_antiforgery_cookie_and_header()
     {
         using var client = CreateClient();

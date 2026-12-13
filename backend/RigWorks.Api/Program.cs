@@ -5,6 +5,7 @@ using Microsoft.AspNetCore.Mvc.ModelBinding.Metadata;
 using Microsoft.OpenApi;
 using RigWorks.Api;
 using RigWorks.Infrastructure;
+using RigWorks.Infrastructure.Data;
 using RigWorks.Infrastructure.Identity;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -62,6 +63,17 @@ builder.Services.AddAntiforgery(options =>
 });
 
 var app = builder.Build();
+
+if (args.Contains("--seed-catalog"))
+{
+    if (!app.Environment.IsDevelopment())
+        throw new InvalidOperationException("The fictional catalog is for Development only.");
+
+    await using var scope = app.Services.CreateAsyncScope();
+    var count = await DevelopmentCatalog.SeedAsync(scope.ServiceProvider.GetRequiredService<RigWorksDbContext>());
+    app.Logger.LogInformation("Added {Count} fictional components.", count);
+    return;
+}
 
 app.UseExceptionHandler();
 app.UseStatusCodePages();

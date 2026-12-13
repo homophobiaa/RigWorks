@@ -257,6 +257,357 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/components/categories": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "text/plain": components["schemas"]["ComponentCategory"][];
+                        "application/json": components["schemas"]["ComponentCategory"][];
+                        "text/json": components["schemas"]["ComponentCategory"][];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/components/brands": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "text/plain": components["schemas"]["BrandSummary"][];
+                        "application/json": components["schemas"]["BrandSummary"][];
+                        "text/json": components["schemas"]["BrandSummary"][];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/components": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: {
+                    search?: string;
+                    category?: components["schemas"]["ComponentCategory"];
+                    brandId?: number;
+                    minPrice?: number;
+                    maxPrice?: number;
+                    sort?: components["schemas"]["ComponentSort"];
+                    page?: number;
+                    pageSize?: number;
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "text/plain": components["schemas"]["CatalogPage"];
+                        "application/json": components["schemas"]["CatalogPage"];
+                        "text/json": components["schemas"]["CatalogPage"];
+                    };
+                };
+                /** @description Bad Request */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ValidationProblemDetails"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["ComponentInput"];
+                    "text/json": components["schemas"]["ComponentInput"];
+                    "application/*+json": components["schemas"]["ComponentInput"];
+                };
+            };
+            responses: {
+                /** @description Created */
+                201: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "text/plain": components["schemas"]["CatalogItem"];
+                        "application/json": components["schemas"]["CatalogItem"];
+                        "text/json": components["schemas"]["CatalogItem"];
+                    };
+                };
+                /** @description Bad Request */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ValidationProblemDetails"];
+                    };
+                };
+                /** @description Unauthorized */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Forbidden */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/components/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: number;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "text/plain": components["schemas"]["CatalogItem"];
+                        "application/json": components["schemas"]["CatalogItem"];
+                        "text/json": components["schemas"]["CatalogItem"];
+                    };
+                };
+                /** @description Not Found */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+            };
+        };
+        put: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: number;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["ComponentInput"];
+                    "text/json": components["schemas"]["ComponentInput"];
+                    "application/*+json": components["schemas"]["ComponentInput"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "text/plain": components["schemas"]["CatalogItem"];
+                        "application/json": components["schemas"]["CatalogItem"];
+                        "text/json": components["schemas"]["CatalogItem"];
+                    };
+                };
+                /** @description Bad Request */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ValidationProblemDetails"];
+                    };
+                };
+                /** @description Unauthorized */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Forbidden */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Not Found */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+            };
+        };
+        post?: never;
+        delete: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: number;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description No Content */
+                204: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                /** @description Bad Request */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ValidationProblemDetails"];
+                    };
+                };
+                /** @description Unauthorized */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Forbidden */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Not Found */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+            };
+        };
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/health": {
         parameters: {
             query?: never;
@@ -298,6 +649,54 @@ export interface paths {
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
+        BrandSummary: {
+            /** Format: int32 */
+            id: number;
+            name: string;
+        };
+        CatalogItem: {
+            /** Format: int32 */
+            id: number;
+            name: string;
+            brand: components["schemas"]["BrandSummary"];
+            category: components["schemas"]["ComponentCategory"];
+            /** Format: double */
+            price: null | number;
+            cpu: null | components["schemas"]["CpuSpecifications"];
+            motherboard: null | components["schemas"]["MotherboardSpecifications"];
+            memory: null | components["schemas"]["MemorySpecifications"];
+        };
+        CatalogPage: {
+            items: components["schemas"]["CatalogItem"][];
+            /** Format: int32 */
+            page: number;
+            /** Format: int32 */
+            pageSize: number;
+            /** Format: int32 */
+            totalCount: number;
+        };
+        /** @enum {unknown} */
+        ComponentCategory: "Cpu" | "Gpu" | "Motherboard" | "Memory" | "Storage" | "PowerSupply" | "Case" | "Cooling";
+        ComponentInput: {
+            name: string;
+            /** Format: int32 */
+            brandId: number;
+            category: components["schemas"]["ComponentCategory"];
+            /** Format: double */
+            price?: null | number;
+            cpu?: null | components["schemas"]["CpuSpecifications"];
+            motherboard?: null | components["schemas"]["MotherboardSpecifications"];
+            memory?: null | components["schemas"]["MemorySpecifications"];
+        };
+        /** @enum {unknown} */
+        ComponentSort: "NameAsc" | "NameDesc" | "PriceAsc" | "PriceDesc";
+        CpuSpecifications: {
+            socket: null | string;
+            /** Format: int32 */
+            coreCount: null | number;
+            /** Format: int32 */
+            thermalDesignPowerWatts: null | number;
+        };
         Credentials: {
             email: string;
             password: string;
@@ -309,6 +708,25 @@ export interface components {
         };
         HealthResponse: {
             status: string;
+        };
+        /** @enum {unknown} */
+        MemoryGeneration: "Ddr3" | "Ddr4" | "Ddr5" | null;
+        MemorySpecifications: {
+            generation: null | components["schemas"]["MemoryGeneration"];
+            /** Format: int32 */
+            moduleCount: null | number;
+            /** Format: int32 */
+            capacityPerModuleGiB: null | number;
+            /** Format: int32 */
+            speedMTs: null | number;
+        };
+        MotherboardSpecifications: {
+            socket: null | string;
+            memoryGeneration: null | components["schemas"]["MemoryGeneration"];
+            /** Format: int32 */
+            memorySlots: null | number;
+            /** Format: int32 */
+            maxMemoryGiB: null | number;
         };
         ProblemDetails: {
             type?: null | string;
