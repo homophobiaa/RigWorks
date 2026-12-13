@@ -1,0 +1,39 @@
+.track { position: relative; display: grid; min-width: 0; padding-left: var(--spacing-xxl); }
+/* The trace: a hairline rail whose fill follows the scroll position (transform only). */
+.rail { position: absolute; top: var(--spacing-xs); bottom: var(--spacing-xs); left: 13px; width: 2px; background: var(--colors-hairline); }
+.railFill { display: block; width: 100%; height: 100%; background: var(--colors-ink-subtle); transform-origin: top center; }
+
+.group { padding: var(--spacing-lg) 0 var(--spacing-xs); }
+.group:first-of-type { padding-top: 0; }
+.stage {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  gap: var(--spacing-xs) var(--spacing-md);
+  padding: var(--spacing-md) 0;
+  border-bottom: 1px solid var(--colors-hairline);
+}
+.node, .nodeDone {
+  position: absolute;
+  top: var(--spacing-md);
+  left: calc(var(--spacing-xxl) * -1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border: 1px solid var(--colors-hairline-strong);
+  border-radius: var(--rounded-pill);
+  background: var(--colors-canvas);
+  color: var(--colors-ink-subtle);
+}
+.nodeDone { border-color: var(--colors-ink); background: var(--colors-ink); color: var(--colors-inverse-ink); }
+.node svg, .nodeDone svg { width: 14px; height: 14px; }
+.stageText { display: grid; gap: var(--spacing-xxs); }
+.stageText p { color: var(--colors-ink-muted); max-width: 52ch; }
+
+@media (max-width: 519px) {
+  .stage { grid-template-columns: minmax(0, 1fr); }
+  .stage > :last-child { justify-self: start; }
+}
