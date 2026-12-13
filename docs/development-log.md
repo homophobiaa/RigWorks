@@ -1,5 +1,47 @@
 # Development log
 
+## 2026-12-14 — Frontend milestone 1.6: real hardware presentation
+
+- Product photographs now appear on catalog cards, the part page, related
+  parts and the homepage. `PartImage` renders the transparent WebP contained
+  (never cropped) on a lit graphite grid plate, lazy-loads it with its
+  recorded dimensions, fades it in, and falls back to the category glyph when
+  an image is missing or fails to load. The shared-element transition from
+  card to part page is kept.
+- `specs.ts` covers the typed specifications of all eight categories: three
+  key facts on cards, the full recorded list on the part page, with short
+  notes on how to read a value (TDP, reference board power, decimal capacity,
+  connector counts, clearances, cooler sockets). Unrecorded values stay
+  "Not recorded".
+- Prices are labelled as dated EUR references ("Ref. May 2026" on cards, the
+  full dataset date on the part page) and never as live prices or
+  availability. A locally edited part is not attributed to the dataset.
+- The part page has a Sources panel (original listing, specification source,
+  price listing, dataset snapshot, product image) and the footer credits the
+  TechFuel HQ dataset under CC BY 4.0. References to fictional sample data
+  are removed.
+- Homepage: a new "01 / Hardware" section shows one featured part per
+  category (the highest reference price, stated on the page) on a large
+  stage with a category rail; the hero copy, statistics and title block use
+  the real catalog; the catalog preview lists the lowest reference prices.
+  One request per category supplies both counts and featured parts.
+- Fixed the part-page plate on narrow screens, where its label and corner
+  marks lost their positioning context. Added `darkreader-lock` and a dark
+  `color-scheme` meta tag: the Dark Reader extension was recolouring the
+  already dark interface (white schematic, dimmed accent).
+- No backend, importer or dataset changes. `DESIGN.md` was not edited; the
+  photographic plate treatment is a proposed addition.
+
+Validation: `npm run typecheck`, `lint`, `tokens:check` and `build` pass.
+Checked in the browser at 1440 px and 375–390 px: home, catalog, part pages
+for several categories, the featured-category switch, the broken-image
+fallback, lazy loading, unique transition names and no horizontal overflow.
+Not checked: screen readers, Firefox and Safari, real touch devices.
+Data notes for the catalog owner: some photographs show retail packaging
+rather than the part, black cases have little contrast on the dark plate,
+and at least one case (the featured one) has no recorded radiator support. Screenshots are in
+`docs/screenshots/milestone-1.6/`.
+
 ## 2026-12-13 — Explorer launchers
 
 - Moved the PowerShell scripts into `scripts/` and added root-level
