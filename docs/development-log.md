@@ -1,5 +1,22 @@
 # Development log
 
+## 2026-12-13 — Backend milestone 1.5 · real hardware catalog
+
+- Added the [460-product manifest and maintenance guide](../catalog/README.md),
+  43 brands, eight typed categories, dated EUR reference prices and local
+  transparent WebPs. Added repeatable acquisition, masking and hash checks.
+- Applied `20261213210318_RealHardwareCatalog`. The Development importer
+  validates before writing, preserves IDs and API edits, and supports explicit
+  cleanup of unchanged fixtures. Local import replaced 40 fictional products
+  while retaining all three accounts. Five later connector updates touched
+  only the intended rows. A repeat left all 460 unchanged.
+- Extended list, detail and write contracts and regenerated TypeScript. UI
+  integration remains separate. See the [API handoff](api.md).
+- Verified Release build, 14 tests including five SQL tests, EF model parity,
+  frontend typecheck, lint, token check and build. Checked all 460 records
+  and image hashes on both HTTPS ports and one detail per category.
+  Existing NU1902, PostCSS and bundle-size warnings remain.
+
 ## 2026-12-13 — Frontend milestone 1.5: visual experience
 
 - Amended `.claude/DESIGN.md` to v2.1. It now separates **showcase surfaces**

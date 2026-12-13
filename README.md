@@ -21,13 +21,14 @@ A modern, interactive PC configurator designed to make building custom computers
 🚧 **In development**
 
 The .NET 10 API supports email registration, cookie sessions, protected catalog
-editing and public catalog browsing against SQL Server. A development-only
-fictional catalog is available on request. The React + TypeScript + Vite client
-currently shows a connection preview. The configurator, compatibility rules,
-budgets and saved-build workflow are still planned.
+editing and public catalog browsing against SQL Server. The [development catalog](catalog/README.md)
+contains 460 real products with local images, typed specifications and dated EUR
+reference prices. The React client supports accounts, browsing and part details.
+Image presentation and the expanded specifications still need UI integration.
+The configurator, compatibility rules, budgets and saved builds remain planned.
 
 See the [authentication and catalog API handoff](docs/api.md) and
-[database and sample data](docs/database.md).
+[database schema](docs/database.md).
 
 See [local setup and commands](docs/development.md),
 [architecture](docs/architecture.md), and [development log](docs/development-log.md).

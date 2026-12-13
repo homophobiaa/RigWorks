@@ -1,4 +1,4 @@
-# Backend milestone 1 · frontend handoff
+# Backend milestone 1.5 · frontend handoff
 
 Use `api` and `refreshCsrfToken` from `frontend/src/services/api/client.ts`.
 The generated paths and schemas are in `schema.d.ts`. Keep requests same-origin
@@ -70,13 +70,41 @@ typed client. PUT clears omitted optional fields. Changes are last-write-wins.
 | Category | Optional block and fields |
 | --- | --- |
 | `Cpu` | `cpu` with `socket`, `coreCount`, `thermalDesignPowerWatts` |
-| `Motherboard` | `motherboard` with `socket`, `memoryGeneration`, `memorySlots`, `maxMemoryGiB` |
-| `Memory` | `memory` with `generation`, `moduleCount`, `capacityPerModuleGiB`, `speedMTs` (megatransfers per second) |
+| `Motherboard` | `motherboard` with `socket`, `memoryGeneration`, `memorySlots`, `maxMemoryGiB`, `formFactor` |
+| `Memory` | `memory` with `generation`, `moduleCount`, `capacityPerModuleGiB`, `speedMTs` (megatransfers per second), `casLatency` |
+| `Gpu` | `gpu` with `chipset`, `memoryGB`, `lengthMm`, `referenceBoardPowerWatts` |
+| `Storage` | `storage` with `capacityGB`, `interface`, `formFactor`, `driveType`, `spindleRpm` |
+| `PowerSupply` | `powerSupply` with `wattageWatts`, `formFactor`, `efficiency`, `modularity`, `pcieSixPlusTwoPinCount`, `pcieSixteenPinCount` |
+| `Case` | `case` with `caseType`, `motherboardFormFactors` (array), `maxGpuLengthMm`, `maxCpuCoolerHeightMm`, `maxPsuLengthMm`, `maxFrontRadiatorMm`, `maxTopRadiatorMm`, `clearanceNote` |
+| `Cooling` | `cooling` with `supportedSockets` (array), `heightMm`, `radiatorSizeMm`, `maxFanRpm` |
 
-Socket codes are trimmed and uppercased, maximum 32 characters. Known numeric
-specifications must be positive integers. Memory generations are `Ddr3`, `Ddr4`
-and `Ddr5`. The other five categories support common fields only. CPU thermal
-design power does not establish system draw. There are no compatibility or
-budget verdicts in these responses.
+CPU and motherboard sockets are trimmed and uppercased, maximum 32 characters.
+Memory generations are `Ddr3`, `Ddr4` and `Ddr5`. Measurements are positive
+integers except for GPU clearance (up to two decimals). Connector counts may
+be zero. Null means unknown or inapplicable. Lists contain reported options
+and may be incomplete. Keep clearance notes with the measurements. Reference
+GPU power and CPU thermal design power cannot establish system draw.
 
-For optional fictional data and setup, see [local development](development.md).
+## Real catalog presentation
+
+Both list and detail return nullable, read-only `image` and `origin` on
+`CatalogItem`. Do not send them in `ComponentInput`. Replacing an imported
+part marks it locally edited and clears spec and price attribution. A change
+to brand, category or name also clears its image.
+
+- Pass `item.image` into `PartImage` in `PartCard.tsx`. Use `image.path`
+  directly as the root-relative image URL. It already includes `/api/`.
+  Use `widthPx` and `heightPx`, contain the image and keep the category glyph
+  for missing or failed images. The original `sourceUrl` is attribution only.
+- Add the fields above to `specs.ts`. Preserve the case of JSON names.
+  Format units and EUR through the shared formatters.
+- Replace fictional labels in `Footer.tsx`, `CatalogPage.tsx` and
+  `PartDetailPage.tsx`. When dated, label the price as an EUR reference
+  from the dataset published on `origin.referencePriceDate` (ISO date only).
+  Use `origin.datasetUrl` for the snapshot and `referencePriceSourceUrl`
+  for its underlying listing. Exact offer times are unavailable.
+- Use `origin.productUrl` and `specificationSourceUrl` for provenance.
+  Check `isLocallyEdited` before attributing current data. An item without
+  origin metadata may be manually entered.
+
+See [data sources and limits](../catalog/README.md) and [setup](development.md).

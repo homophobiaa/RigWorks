@@ -32,16 +32,19 @@ database in the connection string. Trusting the local server certificate is
 acceptable for this development instance. Store connection strings only in
 user-secrets; never commit credentials or add them to frontend environment files.
 
-Existing November checkouts also need the EF database update above. It adds
-typed hardware tables and initializes missing roles. No administrator or sample
-account is created. For the optional 40-part catalog, run this from the root
-after the update. The command exits after seeding.
+Apply the EF update to existing checkouts too. It initializes missing roles
+without creating accounts. Run the following once from the repository root
+to populate the development database. The command exits after importing.
+Omit `--remove-samples` on subsequent updates. The switch removes only
+unchanged fictional fixtures and their newly unused brands.
 
 ```powershell
-dotnet run --project backend/RigWorks.Api --launch-profile https -- --seed-catalog
+dotnet run --project backend/RigWorks.Api --launch-profile https -- --import-catalog --remove-samples
 ```
 
-See [database schema and verification](database.md) and [API handoff](api.md).
+The manifest and WebPs are included. Import runs offline. Keep `--seed-catalog`
+for isolated fixture databases. See [catalog maintenance](../catalog/README.md),
+[database schema and verification](database.md) and [API handoff](api.md).
 
 ## Run
 
@@ -73,7 +76,7 @@ development-only.
 
 The site needs the API for the catalog and accounts. With the API stopped, the
 pages still render and each data area shows an explicit error with a retry.
-Run the optional catalog seed above to have parts to browse.
+Run the catalog import above to have parts to browse.
 
 ## Verify
 
@@ -89,7 +92,7 @@ npm run build
 ```
 
 The default suite checks the database-independent HTTP foundation, OpenAPI
-and validation. Four SQL tests are explicitly opt-in. From the repository root
+and validation. Five SQL tests are explicitly opt-in. From the repository root
 on the local SQL Express setup, run the following after a Release build.
 
 ```powershell

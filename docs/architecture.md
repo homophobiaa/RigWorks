@@ -95,8 +95,12 @@ authenticated session so that signing out clears it; there is none yet.
 
 ## Remaining boundaries
 
-The database update initializes missing roles. The fictional catalog requires
-a separate development command. See [database details](database.md).
+The database update initializes missing roles. A separate Development command
+reads the versioned [hardware catalog](../catalog/README.md). Infrastructure
+validates it against the shared application fields and persists owned records.
+The API serves content-addressed WebPs below `/api/catalog-images/` so Vite
+can proxy both images and JSON. Runtime browsing requires no third-party calls.
+See [database details](database.md).
 Build selections, evaluation and owner-scoped persistence remain future work.
 The server must keep unknown specifications and prices distinct from valid
 matches and zero amounts. Anonymous configuration should remain possible.

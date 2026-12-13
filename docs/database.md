@@ -1,5 +1,26 @@
 # RigWorks database
 
+## Stage 4.2 · backend milestone 1.5
+
+`20261213210318_RealHardwareCatalog` adds nullable motherboard form factor
+and memory CAS latency plus seven optional tables keyed by `ComponentId`.
+Each FK cascades from its component. The earlier migrations remain intact.
+
+- `GpuSpecifications`, `StorageSpecifications`, `PowerSupplySpecifications`,
+  `CaseSpecifications` and `CoolingSpecifications` complete the eight categories.
+  Case GPU length is decimal(7,2) in mm. EF maps form factor and socket arrays
+  as JSON primitive collections. See the [API fields and units](api.md).
+- `CatalogOrigins` has a unique, case-sensitive external key, dataset and
+  product links, supplemental spec link, price source and SQL date, plus an
+  edit flag. `Components.Price` remains the single nullable EUR amount.
+- `ProductImages` stores a local web path, original URL, dimensions, encoded
+  size, hashes and masking threshold. Files stay outside SQL Server.
+
+The migration leaves existing products alone. The [offline import](../catalog/README.md)
+and one-time sample cleanup run separately. Cleanup checks foreign keys before
+marking fixtures for removal. A future link to build selections requires a new
+reference check. The import does not modify user accounts or builds.
+
 ## Stage 4.2 · backend milestone 1
 
 Apply all migrations with the [local setup commands](development.md).
