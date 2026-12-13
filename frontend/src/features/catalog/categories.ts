@@ -16,21 +16,27 @@ interface CategoryInfo {
   description: string
   /** Neutral glyph used wherever a product image is unavailable. */
   icon: LucideIcon
+  /** Short code printed on the image plate. */
+  code: string
 }
 
 /** Display metadata for every category the API can return, in build order. */
 export const CATEGORIES: Record<ComponentCategory, CategoryInfo> = {
-  Cpu: { label: 'Processors', singular: 'Processor', description: 'The chip that runs every instruction.', icon: Cpu },
-  Motherboard: { label: 'Motherboards', singular: 'Motherboard', description: 'The board every other part connects to.', icon: CircuitBoard },
-  Memory: { label: 'Memory', singular: 'Memory kit', description: 'Short-term working space for running programs.', icon: MemoryStick },
-  Gpu: { label: 'Graphics cards', singular: 'Graphics card', description: 'Renders games, video and 3D work.', icon: Gpu },
-  Storage: { label: 'Storage', singular: 'Storage drive', description: 'Keeps the system, programs and files.', icon: HardDrive },
-  PowerSupply: { label: 'Power supplies', singular: 'Power supply', description: 'Feeds every part with stable power.', icon: Plug },
-  Case: { label: 'Cases', singular: 'Case', description: 'Houses the build and shapes its airflow.', icon: PcCase },
-  Cooling: { label: 'Cooling', singular: 'Cooler', description: 'Keeps temperatures in check under load.', icon: Fan },
+  Cpu: { label: 'Processors', singular: 'Processor', description: 'The chip that runs every instruction.', icon: Cpu, code: 'CPU' },
+  Motherboard: { label: 'Motherboards', singular: 'Motherboard', description: 'The board every other part connects to.', icon: CircuitBoard, code: 'MB' },
+  Memory: { label: 'Memory', singular: 'Memory kit', description: 'Short-term working space for running programs.', icon: MemoryStick, code: 'RAM' },
+  Gpu: { label: 'Graphics cards', singular: 'Graphics card', description: 'Renders games, video and 3D work.', icon: Gpu, code: 'GPU' },
+  Storage: { label: 'Storage', singular: 'Storage drive', description: 'Keeps the system, programs and files.', icon: HardDrive, code: 'SSD' },
+  PowerSupply: { label: 'Power supplies', singular: 'Power supply', description: 'Feeds every part with stable power.', icon: Plug, code: 'PSU' },
+  Case: { label: 'Cases', singular: 'Case', description: 'Houses the build and shapes its airflow.', icon: PcCase, code: 'CASE' },
+  Cooling: { label: 'Cooling', singular: 'Cooler', description: 'Keeps temperatures in check under load.', icon: Fan, code: 'COOL' },
 }
 
 export const CATEGORY_ORDER = Object.keys(CATEGORIES) as ComponentCategory[]
+
+/** Two-digit number of a category in build order, used by schematic callouts and slot lists. */
+export const calloutNumber = (category: ComponentCategory) =>
+  String(CATEGORY_ORDER.indexOf(category) + 1).padStart(2, '0')
 
 export const isCategory = (value: string | null): value is ComponentCategory =>
   value !== null && value in CATEGORIES

@@ -1,0 +1,5 @@
+.lines { display: block; }
+/* The mask clips the rising line; the padding keeps descenders from being cut. */
+.mask { display: block; overflow: hidden; padding-block: 0.08em; margin-block: -0.08em; }
+.line { display: block; }
+.rule { display: block; height: 1px; background: var(--colors-hairline); transform-origin: left center; }

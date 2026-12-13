@@ -1,0 +1,97 @@
+/* DESIGN.md rig-schematic: 1.5px strokes, flat fills, one lime core. */
+.schematic { display: block; width: 100%; height: auto; overflow: visible; }
+
+.stroke {
+  fill: none;
+  stroke: var(--colors-ink-tertiary);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+  transition:
+    stroke-dashoffset var(--motion-duration-draw) var(--motion-easing-expressive-standard)
+      calc(var(--step, 0) * var(--motion-stagger-showcase) * 2),
+    stroke var(--motion-duration-quick) var(--motion-easing-productive-standard);
+}
+/* Part bodies are filled with the canvas so they hide the traces beneath them. */
+.body { fill: var(--colors-canvas); }
+.schematic[data-drawn='false'] .stroke { stroke-dashoffset: 1; }
+
+.part { cursor: pointer; outline: none; }
+.part[data-part='Case'] .stroke, .part[data-part='Motherboard'] .stroke { stroke: var(--colors-hairline-strong); }
+.part[data-active='true'] .stroke { stroke: var(--colors-ink); }
+.part:focus-visible .balloon { stroke: var(--colors-focus-ring); stroke-width: 2; }
+/* The cooler is a ring: only the ring itself takes the pointer, so the processor stays reachable. */
+.hit { fill: none; stroke: transparent; stroke-width: 22; pointer-events: stroke; }
+
+.core {
+  fill: var(--colors-primary);
+  transition: opacity var(--motion-duration-emphasis) var(--motion-easing-expressive-enter)
+    calc(var(--motion-duration-draw) * 0.8);
+}
+.schematic[data-drawn='false'] .core { opacity: 0; }
+
+.traces .stroke { stroke: var(--colors-hairline-strong); stroke-width: 1; }
+.pulse {
+  fill: none;
+  stroke: var(--colors-primary);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-dasharray: 5 95;
+  stroke-dashoffset: 100;
+  opacity: 0;
+  animation: signal var(--motion-duration-signal) linear infinite;
+  animation-play-state: paused;
+}
+.schematic[data-drawn='true'][data-visible='true'] .pulse { animation-play-state: running; }
+
+.fan {
+  transform-box: view-box;
+  transform-origin: 190px 165px;
+  animation: turn var(--motion-duration-ambient) linear infinite;
+  animation-play-state: paused;
+}
+.schematic[data-visible='true'] .fan { animation-play-state: running; }
+
+.callout {
+  transition: opacity var(--motion-duration-emphasis) var(--motion-easing-expressive-enter)
+    calc(var(--motion-duration-draw) + var(--step, 0) * var(--motion-stagger-showcase));
+}
+.schematic[data-drawn='false'] .callout { opacity: 0; }
+.leader { fill: none; stroke: var(--colors-hairline-strong); stroke-width: 1; stroke-dasharray: 2 3; }
+.balloon {
+  fill: var(--colors-canvas);
+  stroke: var(--colors-hairline-strong);
+  stroke-width: 1;
+  transition:
+    fill var(--motion-duration-quick) var(--motion-easing-productive-standard),
+    stroke var(--motion-duration-quick) var(--motion-easing-productive-standard);
+}
+.number {
+  font-family: var(--typography-annotation-font-family);
+  font-size: var(--typography-annotation-font-size);
+  font-weight: var(--typography-annotation-font-weight);
+  fill: var(--colors-ink-subtle);
+  transition: fill var(--motion-duration-quick) var(--motion-easing-productive-standard);
+  user-select: none;
+}
+.part[data-active='true'] .leader { stroke: var(--colors-ink-subtle); }
+.part[data-active='true'] .balloon { fill: var(--colors-ink); stroke: var(--colors-ink); }
+.part[data-active='true'] .number { fill: var(--colors-inverse-ink); }
+
+@keyframes signal {
+  0% { stroke-dashoffset: 100; opacity: 0; }
+  10%, 80% { opacity: 1; }
+  100% { stroke-dashoffset: 0; opacity: 0; }
+}
+@keyframes turn {
+  to { transform: rotate(360deg); }
+}
+
+/* Reduced motion: the drawing is complete at once and nothing loops. */
+@media (prefers-reduced-motion: reduce) {
+  .stroke, .core, .callout { transition: none; }
+  .pulse { display: none; }
+  .fan { animation: none; }
+}

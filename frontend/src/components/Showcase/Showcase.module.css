@@ -1,0 +1,46 @@
+/* Registration marks: 10px L-shaped ticks, set just outside the frame like crop marks. */
+.corners, .cornersInset { position: absolute; inset: calc(var(--spacing-xs) * -1); pointer-events: none; }
+.cornersInset { inset: var(--spacing-xs); }
+.corners i, .cornersInset i {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border: 0 solid var(--colors-hairline-strong);
+}
+.corners i:nth-child(1), .cornersInset i:nth-child(1) { top: 0; left: 0; border-top-width: 1px; border-left-width: 1px; }
+.corners i:nth-child(2), .cornersInset i:nth-child(2) { top: 0; right: 0; border-top-width: 1px; border-right-width: 1px; }
+.corners i:nth-child(3), .cornersInset i:nth-child(3) { bottom: 0; left: 0; border-bottom-width: 1px; border-left-width: 1px; }
+.corners i:nth-child(4), .cornersInset i:nth-child(4) { bottom: 0; right: 0; border-bottom-width: 1px; border-right-width: 1px; }
+
+/* Blueprint grid: two hairline layers on a 32px module, faded out before any edge. */
+.grid {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(var(--colors-hairline) 1px, transparent 1px) 0 0 / 32px 32px,
+    linear-gradient(90deg, var(--colors-hairline) 1px, transparent 1px) 0 0 / 32px 32px;
+  mask-image: radial-gradient(ellipse 70% 70% at 50% 50%, black 20%, transparent 78%);
+}
+
+.annotation {
+  font-family: var(--typography-annotation-font-family);
+  font-size: var(--typography-annotation-font-size);
+  font-weight: var(--typography-annotation-font-weight);
+  line-height: var(--typography-annotation-line-height);
+  letter-spacing: var(--typography-annotation-letter-spacing);
+  text-transform: uppercase;
+  color: var(--colors-ink-subtle);
+}
+
+.sectionIndex { display: flex; align-items: center; gap: var(--spacing-md); }
+.indexNumber { color: var(--colors-ink); }
+.indexRule { flex: 1; height: 1px; background: var(--colors-hairline); transform-origin: left center; }
+
+.frame {
+  position: relative;
+  border: 1px solid var(--colors-hairline);
+  border-radius: var(--rounded-xl);
+  background: var(--colors-surface-1);
+  box-shadow: var(--elevation-edge-highlight);
+}
