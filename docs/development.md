@@ -32,9 +32,16 @@ database in the connection string. Trusting the local server certificate is
 acceptable for this development instance. Store connection strings only in
 user-secrets; never commit credentials or add them to frontend environment files.
 
-The current machine's user-secret was configured during initialization. The
-database includes the Identity migration and the `InitialCreate` domain migration.
-Other machines need the first-setup steps. See [database schema and verification](database.md).
+Existing November checkouts also need the EF database update above. It adds
+typed hardware tables and initializes missing roles. No administrator or sample
+account is created. For the optional 40-part catalog, run this from the root
+after the update. The command exits after seeding.
+
+```powershell
+dotnet run --project backend/RigWorks.Api --launch-profile https -- --seed-catalog
+```
+
+See [database schema and verification](database.md) and [API handoff](api.md).
 
 ## Run
 
@@ -73,9 +80,20 @@ npm run lint
 npm run build
 ```
 
-Backend tests cover liveness, anonymous 401 responses, OpenAPI endpoints, and
-acceptance/rejection of matching, missing and tampered CSRF tokens. The mutation
-probe exists only in the test host. Tests never create users or modify SQL data.
+The default suite checks the database-independent HTTP foundation, OpenAPI
+and validation. Four SQL tests are explicitly opt-in. From the repository root
+on the local SQL Express setup, run the following after a Release build.
+
+```powershell
+$env:RIGWORKS_SQL_TESTS = '1'
+try { dotnet test RigWorks.sln --configuration Release --no-build }
+finally { Remove-Item Env:RIGWORKS_SQL_TESTS }
+```
+
+The test principal needs permission to create and drop a disposable database.
+The fixture uses a unique local test name, verifies its target, migrates, seeds,
+exercises Identity and catalog writes, and deletes only that database on teardown.
+The development database is never a fixture. CI runs the database-free suite.
 
 After changing API contracts, build the backend, regenerate API types, and commit
 the updated generated declaration. After an approved design change, run

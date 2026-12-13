@@ -9,7 +9,7 @@
 
 A modern, interactive PC configurator designed to make building custom computers simple, intuitive, and visually engaging.
 
-## Features (Planned)
+## Product goals
 
 - PC component selection and compatibility checking
 - Budget tracking and build cost estimation
@@ -20,10 +20,14 @@ A modern, interactive PC configurator designed to make building custom computers
 
 🚧 **In development**
 
-The initial application foundation is implemented: React + TypeScript + Vite,
-ASP.NET Core Web API on .NET 10, EF Core + SQL Server, and Identity cookie/CSRF
-configuration. The development preview connects to the real API; product features
-are not implemented yet.
+The .NET 10 API supports email registration, cookie sessions, protected catalog
+editing and public catalog browsing against SQL Server. A development-only
+fictional catalog is available on request. The React + TypeScript + Vite client
+currently shows a connection preview. The configurator, compatibility rules,
+budgets and saved-build workflow are still planned.
+
+See the [authentication and catalog API handoff](docs/api.md) and
+[database and sample data](docs/database.md).
 
 See [local setup and commands](docs/development.md),
 [architecture](docs/architecture.md), and [development log](docs/development-log.md).

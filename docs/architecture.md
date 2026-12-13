@@ -7,8 +7,10 @@ RigWorks is a modular monolith with a separate client-rendered SPA.
   user's reduced-motion preference. Unstyled Radix primitives will be installed
   when a component first needs one.
 - `RigWorks.Domain`: independent business model and rules. Contains `Brand`,
-  `Component`, `PcBuild` and `ComponentCategory`; no EF Core or Identity dependency.
-- `RigWorks.Application`: use cases and abstractions; references Domain.
+  `Component`, `PcBuild`, category and memory enums, and typed hardware records.
+  This project has no EF Core or Identity dependency.
+- `RigWorks.Application` references Domain. Its catalog contracts define input
+  validation, projections, paging and the `IComponentCatalog` abstraction.
 - `RigWorks.Infrastructure`: SQL Server persistence and Identity; references
   Application and transitively Domain. Identity users stay outside Domain.
 - `RigWorks.Api`: controllers, HTTP contracts, security and composition;
@@ -39,22 +41,26 @@ on unsafe methods. ViewFeatures is registered solely to supply MVC's built-in
 antiforgery filter; the application serves no Razor UI.
 
 `GET /api/auth/csrf` bootstraps a readable `XSRF-TOKEN` cookie. The shared client
-sends its value as `X-XSRF-TOKEN` for mutations. Future authentication actions must
-refresh this token after the authenticated identity changes. `GET /api/auth/me`
-returns 401 to anonymous visitors. Registration, sign-in/out and role policies are
-future work; no accounts or role names have been seeded.
+sends its value as `X-XSRF-TOKEN` for mutations. Successful login and logout
+reissue the readable token for the new principal. Registration leaves the visitor
+anonymous. Email is also the Identity username, so the normalized username index
+enforces uniqueness. Account creation and User membership share one transaction
+inside the EF retry strategy. No privileged account is seeded.
+
+All component reads are public. The controller's default ManageCatalog policy
+requires CatalogEditor or Admin for writes. ComponentCatalog applies filters and
+stable ordering in SQL, projects typed response records and updates the owned
+specifications together with their component. MVC and OpenAPI share strict JSON
+numbers and string enum settings. See [API contracts](api.md).
 
 `GET /api/health` is process liveness only. It deliberately does not test database
 readiness. Neither builds nor HTTP foundation tests require a running database.
 Migrations are applied explicitly with the EF tool, never automatically on boot.
 
-## Next implementation decisions
+## Remaining boundaries
 
-The planned roles are `User`, `CatalogEditor`, and `Admin`; confirm permissions
-before implementing authorization policies or seeding roles. Expand the initial
-catalog/build schema with specifications and selected components in later
-migrations. Compatibility remains deterministic and server-authoritative;
-unknown data must remain unknown. No product specifications or prices are seeded.
-
-See [the initial database schema](database.md) for entities, relationships and
-verification commands.
+The database update initializes missing roles. The fictional catalog requires
+a separate development command. See [database details](database.md).
+Build selections, evaluation and owner-scoped persistence remain future work.
+The server must keep unknown specifications and prices distinct from valid
+matches and zero amounts. Anonymous configuration should remain possible.

@@ -1,4 +1,37 @@
-# Initial database — assignment 4.1
+# RigWorks database
+
+## Stage 4.2 · backend milestone 1
+
+Apply all migrations with the [local setup commands](development.md).
+`20261213193324_HardwareSpecifications` adds the following EF-owned tables.
+Both November migrations are preserved. Each row uses `ComponentId` as its
+primary key and cascading FK to `Components.Id`. No backfill is required.
+
+| Optional dependent | Nullable facts |
+| --- | --- |
+| `CpuSpecifications` | Socket, CoreCount, ThermalDesignPowerWatts |
+| `MotherboardSpecifications` | Socket, MemoryGeneration, MemorySlots, MaxMemoryGiB |
+| `MemorySpecifications` | Generation, ModuleCount, CapacityPerModuleGiB, SpeedMTs |
+
+Socket is nvarchar(32), generation varchar(16) constrained to Ddr3/Ddr4/Ddr5,
+and measurements positive integers when known. API validation enforces category
+matching. A direct database writer would also need to enforce that cross-table
+invariant. There is still no build-to-component relationship.
+
+EF sync and async seeding callbacks ensure User, CatalogEditor and Admin exist
+during database update, including repeated runs. No accounts are provisioned.
+Fictional data is a separate Development-only opt-in via `--seed-catalog`.
+It adds five sample components per category across three fictional brands.
+Rerunning skips existing brand/name pairs without overwriting edits. Renaming
+or removing a sample means the original pair can be added again.
+
+For a future compatibility demonstration, Sample Cpu A and Sample Motherboard A
+share SAMPLE-A, while Sample Motherboard B uses SAMPLE-B. Sample Memory A and B
+differ in generation. Kit C exceeds board A's slot count. The E variants have
+unknown prices and incomplete technical data where applicable. These are
+fictional inputs only. See the [API handoff](api.md) for wire types.
+
+## Historical baseline · assignment 4.1
 
 The assignment's first stage asks for a designed and created initial database;
 the complete final schema belongs to later stages. This foundation uses the
@@ -77,10 +110,8 @@ The independent HTTP foundation tests remain database-free. SQL verification
 requires a running local instance with the migrations applied; CI's existing EF
 model check does not claim to run these SQL Server behavior checks.
 
-## Deliberately deferred
+## Deferred at the end of 4.1
 
-There is no BuildComponents association, hardware specification table,
-compatibility logic, catalog data import, CRUD API, registration/sign-in workflow,
-frontend feature or permissions system. Existing `/api/auth/me` and CSRF
-foundation endpoints are unchanged. Builds are initial records with ownership
-and an optional budget; selection of components will be introduced later.
+The November baseline deferred hardware specifications, catalog CRUD, account
+actions, role policies and build selections. The first four areas are covered
+above. Builds still contain ownership and an optional budget without selections.

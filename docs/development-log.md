@@ -1,5 +1,28 @@
 # Development log
 
+## 2026-12-13 — Stage 4.2 backend milestone 1
+
+- Added email registration with explicit login, session logout, login lockout,
+  duplicate handling and refreshed antiforgery cookies after identity changes.
+  Public registration assigns only User within a retry-aware transaction.
+- Added idempotent role initialization to EF database update. CatalogEditor
+  and Admin can manage components. Anonymous visitors can browse all categories,
+  brands and parts. The catalog supports search, price and brand/category
+  filters, sorting, pagination, details and full component CRUD.
+- Preserved both November migrations. Applied the additive
+  `20261213193324_HardwareSpecifications` migration to local SQL Express.
+  Confirmed all three specification tables, three roles after a repeat update
+  and no pending EF model changes. No users or samples added to the development DB.
+- Added an opt-in Development catalog command. Isolated SQL tests verified 40
+  fictional parts across eight categories, then zero further inserts on rerun.
+  No compatibility evaluation, budget logic or saved-build changes in this slice.
+- Regenerated TypeScript API types with string enums and numeric JSON fields.
+  Added [the frontend integration handoff](api.md). No frontend UI changes.
+- Release build passed using installed restore assets. Default suite passed
+  eight tests with four SQL tests skipped. Opt-in SQL run passed all 12.
+  Frontend type checks, production build and ESLint passed. Package and
+  platform servicing from the December audit remain separate work.
+
 ## 2026-11-16 — Design specification v2.0
 
 - Adopted the user's v2.0 design specification and its new test bench; moved the
