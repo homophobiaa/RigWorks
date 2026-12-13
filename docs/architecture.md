@@ -65,6 +65,10 @@ React Router provides client-side routes inside one permanent shell.
 - `src/app/`: the shell. `router.tsx` lists the routes; `AppLayout` renders the
   top navigation, the footer and the page transition; `navigation.ts` holds the
   top-level destinations shared by the navigation, mobile menu and footer.
+- `src/lib/transitions.ts`: Motion presets built from the motion tokens (reveals,
+  productive stagger, results reflow, the pointer/scroll follower).
+- `src/components/Reveal`, `Showcase`, `RigSchematic`: showcase primitives and the
+  interactive PC drawing. See DESIGN.md "Surface classes" for where they may be used.
 - `src/components/`: domain-neutral UI built from the design tokens: `Button`,
   `Brand`, `Field` (text and select), `Chip`, `StatusBadge`, `Skeleton`,
   `Spinner`, `StateMessage` (empty and error states), `Pagination` and `Toast`.

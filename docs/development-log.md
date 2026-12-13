@@ -1,5 +1,51 @@
 # Development log
 
+## 2026-12-13 — Frontend milestone 1.5: visual experience
+
+- Amended `.claude/DESIGN.md` to v2.1. It now separates **showcase surfaces**
+  (home page, showcase frames) from **application surfaces** (catalog, part
+  page, auth, builder) and gives each its own motion rules. Added the schematic
+  visual identity, the `display-hero` and `annotation` type roles, edge
+  highlights, the scrolled top bar, a "Showcase choreography" section with
+  draw, signal, ambient and stagger tokens and parallax limits, and the
+  productive additions (results reflow, navigation indicator, count change,
+  leaving menus and drawers). Tokens were regenerated; the generator now emits
+  every duration, stagger and easing in the specification.
+- Home page rebuilt as a showcase: a headline that rises line by line, an
+  interactive line drawing of an open PC whose eight parts link to their
+  catalog categories (it draws itself, tilts a few degrees with the pointer and
+  drifts with scroll), live catalog figures, a working catalog preview with
+  category tabs, a status list on a scroll-linked trace, numbered principles
+  and a closing frame.
+- Application surfaces: page changes run as view transitions, with a part's
+  image plate travelling from its card to the part page; the current-page pill
+  slides between destinations; the top bar turns translucent once the page
+  scrolls. Catalog results reflow instead of blinking, the result count
+  crossfades, chips animate their check, menus and drawers animate out, cards
+  and buttons gained hover detail, and the part page staggers in. Sign-in and
+  registration sit beside a panel that states what an account does today. The
+  builder page reuses the drawing as a map of the eight slots.
+- New shared pieces: `lib/transitions.ts` (Motion presets from tokens),
+  `components/Reveal`, `components/Showcase` (registration marks, blueprint
+  grid, annotation, section index, frame) and `components/RigSchematic`.
+  JetBrains Mono (`@fontsource-variable/jetbrains-mono` 5.3.0) carries the
+  annotations.
+- No backend, migration or API contract changes. No new product claims: the
+  builder, compatibility checks, budgets and saved builds are still labelled as
+  in development everywhere.
+
+Validation: frontend typecheck, lint, token check and production build passed
+(one JS bundle, 677 kB / 219 kB gzip). Checked in a browser at 1440 px and
+375 px: home, catalog (category, search, reflow timing measured in the page),
+part page (card-to-page transition observed starting with a shared plate),
+sign-in, builder; no horizontal overflow. A double page fade reported during
+review was traced to the fallback entrance restarting after each view
+transition and fixed. Screenshots are in `docs/screenshots/milestone-1.5/`.
+Not checked: screen readers, Firefox and Safari (they get the plain fade or
+no page animation), real touch devices, and reduced motion beyond confirming
+the rules are present. Keyboard focus on the drawing was exercised with
+synthetic events only, because the test pane does not hold window focus.
+
 ## 2026-12-13 — Stage 4.2 frontend milestone 1
 
 - Replaced the technical preview with the RigWorks v0.1 site: a permanent app
