@@ -1,5 +1,48 @@
 # Development log
 
+## 2026-12-13 — Stage 4.2 frontend milestone 1
+
+- Replaced the technical preview with the RigWorks v0.1 site: a permanent app
+  shell (sticky navigation, mobile menu, footer, skip link, page transitions),
+  a home page, the catalog, part details, sign-in, registration, an honest
+  "builder is not ready yet" page, a not-found page and a last-resort error page.
+- Authentication uses the existing cookie and CSRF endpoints only. Registration
+  ends on an explicit "continue to sign in" step. The session is read on load
+  and re-read when the tab regains focus, so an expired session is noticed and
+  announced. The form handles validation errors, duplicate accounts, wrong
+  credentials, an already-signed-in session and a stale CSRF token.
+- The catalog covers all eight categories with search, brand and price filters,
+  sorting and pagination. Its state lives in the URL, so links and the back
+  button restore it. Prices use the shared EUR formatter; a missing price reads
+  "Price unknown" and a missing specification reads "Not recorded". Fictional
+  parts show a neutral category glyph instead of product imagery.
+- Added reusable components (button, text and select fields, chip, status badge,
+  skeleton, state message, pagination, toast, brand lockup) and hooks, all on
+  design tokens. Radix supplies dialog, select and dropdown menu.
+- New exact-pinned dependencies: react-router, lucide-react,
+  @fontsource-variable/archivo, and the Radix dialog, select and dropdown-menu
+  primitives. No backend code, migration, API contract or DESIGN.md change.
+- The builder, compatibility checks, budget totals, saved builds and admin
+  screens are not implemented; the interface labels them as in development.
+- Vite now serves the trusted ASP.NET development certificate when it has been
+  exported to the git-ignored `frontend/.cert` folder, which removes the browser
+  certificate warning. It falls back to the self-signed certificate otherwise.
+
+Validation: typecheck, lint, token check and production build passed. The build
+warns that the single JavaScript bundle is 651 kB (210 kB gzip); it is not code
+split yet. Against the real API through the Vite proxy, register (weak password,
+success, duplicate), sign in (wrong password, success, already signed in), the
+session read and sign out returned the documented statuses. In the browser at
+1440, 768 and 375 px: home, catalog (category, search, price, sort, paging,
+empty and invalid-range states), part details, builder, not-found pages, and the
+register, sign-in, reload and sign-out journey worked, with no horizontal
+overflow. Browser testing found and fixed a crash in the watt formatter, a
+stray focus ring on the main region and a cramped price error. Not checked in
+the browser: the API-unavailable and expired-session states, screen readers,
+and browsers other than the built-in Chromium pane. Two test accounts with
+`@rigworks.test` addresses remain in the local database. `npm audit` reports
+two existing advisories (cross-spawn, minimatch) unrelated to the new packages.
+
 ## 2026-12-13 — Stage 4.2 backend milestone 1
 
 - Added email registration with explicit login, session logout, login lockout,

@@ -4,8 +4,9 @@ RigWorks is a modular monolith with a separate client-rendered SPA.
 
 - `frontend/`: React, strict TypeScript and Vite. CSS Modules and generated CSS
   custom properties implement `.claude/DESIGN.md`. Motion for React respects the
-  user's reduced-motion preference. Unstyled Radix primitives will be installed
-  when a component first needs one.
+  user's reduced-motion preference. Unstyled Radix primitives are installed when
+  a component first needs one (dialog, select and dropdown menu so far). See
+  [Frontend structure](#frontend-structure).
 - `RigWorks.Domain`: independent business model and rules. Contains `Brand`,
   `Component`, `PcBuild`, category and memory enums, and typed hardware records.
   This project has no EF Core or Identity dependency.
@@ -56,6 +57,37 @@ numbers and string enum settings. See [API contracts](api.md).
 `GET /api/health` is process liveness only. It deliberately does not test database
 readiness. Neither builds nor HTTP foundation tests require a running database.
 Migrations are applied explicitly with the EF tool, never automatically on boot.
+
+## Frontend structure
+
+React Router provides client-side routes inside one permanent shell.
+
+- `src/app/`: the shell. `router.tsx` lists the routes; `AppLayout` renders the
+  top navigation, the footer and the page transition; `navigation.ts` holds the
+  top-level destinations shared by the navigation, mobile menu and footer.
+- `src/components/`: domain-neutral UI built from the design tokens: `Button`,
+  `Brand`, `Field` (text and select), `Chip`, `StatusBadge`, `Skeleton`,
+  `Spinner`, `StateMessage` (empty and error states), `Pagination` and `Toast`.
+- `src/features/auth/`: `SessionProvider` owns the cookie session and exposes
+  `useSession()`; the sign-in and registration pages and the account menu.
+- `src/features/catalog/`: catalog list, filters, part card and part details.
+  `categories.ts` and `specs.ts` are the single place that maps API categories
+  and typed specifications to labels, icons and formatted values.
+- `src/pages/`: pages that belong to no feature (home, builder preview, 404).
+- `src/hooks/`: `useResource` (request state that keeps the last good result
+  while the next one loads), `useMediaQuery`, `useDocumentTitle`.
+- `src/styles/`: generated `tokens.css`, `global.css` and `type.module.css`,
+  which holds the typography roles other CSS Modules compose.
+
+Routes: `/`, `/catalog`, `/catalog/:id`, `/builder`, `/sign-in`, `/register`.
+Catalog filters, sorting and paging live in the URL query string, so a result
+list can be linked, reloaded and restored with the back button.
+
+`SessionProvider` requests the CSRF cookie, then reads `/api/auth/me`. It keeps
+no token or credential in React state. It re-reads the session when the tab
+regains focus, so a session that ended on the server is reported, not
+discovered by a failing request. Private client state must hang off the
+authenticated session so that signing out clears it; there is none yet.
 
 ## Remaining boundaries
 
