@@ -1,5 +1,36 @@
 # Development log
 
+## 2026-12-13 — Explorer launchers
+
+- Moved the PowerShell scripts into `scripts/` and added root-level
+  `Setup.bat`, `Seed.bat` and `Start.bat` shortcuts. The launchers check for
+  PowerShell 7.4+, offer winget installation and pause after exit.
+- Setup and Seed report when the workstation and catalog are up to date.
+  Start checks for the RigWorks frontend and for catalog responses from both
+  the API and Vite proxy before recognizing an existing session.
+- Updated the README and development guide to distinguish launcher shortcuts
+  from the manual .NET, npm and EF workflow. Verified launcher execution from
+  outside the checkout, the up-to-date summary and existing-session detection.
+
+## 2026-12-13 — Windows setup and development sessions
+
+- Added `setup.ps1`, `seed.ps1` and `start.ps1` plus shared PowerShell console
+  and local SQL helpers. Setup reuses existing user secrets and HTTPS files.
+  Seeding calls the existing EF and catalog commands. Daily startup checks
+  both services and verifies SQL-backed reads through the Vite proxy.
+- Reworked the README with the Windows quick start, prerequisites, screenshots,
+  manual fallback, troubleshooting and catalog handoff. Expanded local setup
+  notes with session logs, command scope and cleanup behavior.
+- Verified on Windows with PowerShell 7.6.9. A clean dependency install and
+  certificate export ran in an isolated checkout. The existing trusted
+  certificate and SQL Server were reused. Tested creation of a connection
+  secret in a temporary profile. Repeated setup preserved the existing
+  secret and PEM key. Imports reported 460 unchanged products across 43 brands.
+- Verified port conflicts, a missing image, an unexpected database name and
+  a forced Vite failure. Tested readiness and Ctrl+C on alternate loopback
+  ports to leave both existing development servers running. No database reset
+  or system software installation was involved.
+
 ## 2026-12-13 — Backend milestone 1.5 · real hardware catalog
 
 - Added the [460-product manifest and maintenance guide](../catalog/README.md),

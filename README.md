@@ -5,44 +5,185 @@
   </picture>
 </p>
 
-#
+<h1 align="center">RigWorks</h1>
+<p align="center"><strong>Build a rig that works.</strong><br>
+A PC configurator in development at SoftUni Buditel · Diploma project 2026–2027</p>
+<p align="center">
+  <a href="#quick-start">Quick start</a> ·
+  <a href="#the-hardware-catalog">Catalog</a> ·
+  <a href="#manual-setup">Manual setup</a> ·
+  <a href="#troubleshooting">Troubleshooting</a>
+</p>
 
-A modern, interactive PC configurator designed to make building custom computers simple, intuitive, and visually engaging.
+Explore real PC hardware, inspect product specifications and see historical EUR prices.
+RigWorks aims to help people choose parts that fit together and stay within budget.
 
-## Product goals
+## Quick start
 
-- PC component selection and compatibility checking
-- Budget tracking and build cost estimation
-- Saving, comparing, and sharing custom builds
-- Modern, responsive interface with smooth animations
+On Windows, the recommended shortcuts are **Setup.bat**, **Seed.bat** and
+**Start.bat**. Install the [project prerequisites](#prerequisites), then clone
+the repository if you need a checkout.
 
-## Project Status
+```powershell
+git clone https://github.com/homophobiaa/RigWorks.git
+```
 
-🚧 **In development**
+Open the RigWorks folder in File Explorer. Double-click **Setup.bat** first,
+then **Start.bat** for daily development. Each launcher uses PowerShell 7.4+
+for its automation and offers to install or update it through winget if needed.
+The window stays open so you can read the outcome. The
+[manual workflow](#manual-setup) works without PowerShell 7.
 
-The .NET 10 API supports email registration, cookie sessions, protected catalog
-editing and public catalog browsing against SQL Server. The [development catalog](catalog/README.md)
-contains 460 real products with local images, typed specifications and dated EUR
-reference prices. The React client supports accounts, browsing and part details.
-Image presentation and the expanded specifications still need UI integration.
-The configurator, compatibility rules, budgets and saved builds remain planned.
+| Launcher | When to use it |
+| --- | --- |
+| [Setup.bat](Setup.bat) | First checkout, changed dependencies or certificate repair. Restores packages, checks HTTPS, configures SQL and runs the seed script. |
+| [Seed.bat](Seed.bat) | After pulling new migrations or catalog data. Applies pending migrations and refreshes the local catalog. Already included in setup. |
+| [Start.bat](Start.bat) | Every development session. Starts the API and Vite, checks the database through the proxy and opens your browser. |
+| `Start.bat -NoBrowser` (from Command Prompt) | Same session, without opening a browser tab. |
 
-See the [authentication and catalog API handoff](docs/api.md) and
-[database schema](docs/database.md).
+Leave the terminal open. **Ctrl+C** stops both services started by that session.
+Daily startup skips dependency installation, migrations and imports. If RigWorks is already running, Start shows its URLs and exits without launching a second session.
 
-See [local setup and commands](docs/development.md),
-[architecture](docs/architecture.md), and [development log](docs/development-log.md).
+| Local service | Address |
+| --- | --- |
+| Web app | [https://localhost:5173](https://localhost:5173) |
+| Catalog through Vite | [https://localhost:5173/api/components](https://localhost:5173/api/components) |
+| API health | [https://localhost:7443/api/health](https://localhost:7443/api/health) |
+| Development OpenAPI | [https://localhost:7443/api/openapi/v1.json](https://localhost:7443/api/openapi/v1.json) |
 
-The shared engineering and design specifications live in `.claude/`.
+## Prerequisites
 
-## Brand assets
+| Install on Windows | What to check |
+| --- | --- |
+| [Git](https://git-scm.com/downloads/win) | `git --version`. A full checkout includes the product images. |
+| [.NET 10 SDK](https://dotnet.microsoft.com/en-us/download/dotnet/10.0) | `dotnet --version` in the repo must resolve [global.json](global.json), starting at 10.0.204 with `latestFeature` roll-forward. |
+| [Node.js with npm](https://nodejs.org/en/download) | `node --version` and `npm.cmd --version`. Use 22.12+ on 22.x, or 24+. |
+| [SQL Server Express](https://www.microsoft.com/en-us/sql-server/sql-server-downloads) | Install the Database Engine with Windows authentication. The default development instance is `.\SQLEXPRESS`. |
 
-- `docs/brand/`: PNG exports of every logo variant and a preview image, for use in documents and presentations.
-- `frontend/src/assets/brand/`: the SVG masters (`rigworks-*.svg`) the app imports. Text is already converted to outlines, so no font is needed.
-- `frontend/public/`: favicons (`favicon.svg`, `favicon.ico`, `apple-touch-icon.png`).
+Restart your terminal after installing tools. Setup uses the [local EF tool manifest](dotnet-tools.json)
+and the [npm lockfile](frontend/package-lock.json). Initial dependency downloads need access to NuGet and npm.
+No separate global EF, Vite, SQL command-line client or image processor is required.
 
-See [`docs/brand/README.md`](docs/brand/README.md) for variants and usage rules. The symbol and display typeface are provisional per `.claude/DESIGN.md`.
+## First run on a new computer
 
----
+1. **Start SQL Server.** In Windows Services, check that **SQL Server (SQLEXPRESS)**
+   is running. Your Windows login must be able to create the `RigWorks` database
+   or have permission to migrate and write to an existing one. The scripts use
+   your current login and never request administrator privileges.
+2. **Open Setup.bat.** If prompted, approve trust for the ASP.NET localhost
+   certificate for your Windows user. Vite uses the PEM pair exported to
+   `frontend/.cert/`. Keep this ignored folder private. Setup checks the key and
+   certificate before reusing them and asks before replacing an invalid pair.
+3. **Choose the instance when prompted.** Press Enter for `.\SQLEXPRESS`, or
+   enter another local instance such as `localhost` for a default installation.
+   Review the target and confirm saving `ConnectionStrings:RigWorks` in the API's
+   .NET user secrets. The scripts accept a local database named `RigWorks` with
+   Windows authentication. An existing `ConnectionStrings__RigWorks` environment
+   setting takes precedence over user secrets. Existing settings are preserved.
+4. **Check the summary.** A new catalog has 460 products, 43 brands, eight
+   categories and 460 images. Additional local entries can change the totals.
+   Setup initializes roles and creates no user accounts.
+5. **Open Start.bat.** Browse anonymously or register and then sign in.
+   Vite proxies `/api` to ASP.NET, keeping browser requests and secure cookies
+   on one origin. Use `localhost` consistently.
 
-Developed as a diploma project for **SoftUni Buditel (2026–2027)**.
+## What works today
+
+![RigWorks home screen with the interactive PC schematic](docs/screenshots/milestone-1.5/home-hero-desktop.png)
+
+- Browse categories and individual parts. Search by model or brand, filter by price,
+  sort and page through results. Filters persist in the URL.
+- Register, sign in and sign out with cookie sessions and antiforgery protection.
+  Catalog editors and administrators can manage components through the API.
+- Explore the interactive home schematic and the builder preview. Manual builds,
+  compatibility evaluation, budget calculations, saving, comparison and sharing
+  are planned.
+
+| Catalog | Account access |
+| --- | --- |
+| [![Desktop catalog and filters](docs/screenshots/milestone-1.5/catalog-desktop.png)](docs/screenshots/milestone-1.5/catalog-desktop.png) | [![Sign-in screen](docs/screenshots/milestone-1.5/sign-in-desktop.png)](docs/screenshots/milestone-1.5/sign-in-desktop.png) |
+
+These [milestone screenshots](docs/screenshots/milestone-1.5) predate the real hardware import.
+The UI still uses category artwork and some sample labels. Product photos and the
+expanded specifications are available in the API for the next frontend update.
+
+## The hardware catalog
+
+[The checked-in snapshot](catalog/README.md) includes CPUs, graphics cards, motherboards,
+memory, storage, power supplies, cases and cooling. The EUR references come from the
+dataset published **12 May 2026**. Actual offer dates and current availability are unknown.
+Missing specifications remain unknown.
+
+The [manifest](catalog/products.json) and [460 transparent WebPs](backend/RigWorks.Api/wwwroot/api/catalog-images)
+ship together. A normal import verifies the local files and needs no image downloads.
+The importer updates by stable external ID, preserves API edits and accounts, and
+removes unchanged fictional fixtures using reference checks. Repeating the import
+does not duplicate products. Stop catalog edits before running it.
+
+## Stack and repository
+
+| Path | Responsibility |
+| --- | --- |
+| `frontend/` | React, strict TypeScript, Vite, CSS Modules, Motion and the generated OpenAPI client types |
+| `backend/RigWorks.Api/` | ASP.NET Core 10 controllers, HTTPS, cookies, CSRF, OpenAPI and local images |
+| `backend/RigWorks.Application/` · `backend/RigWorks.Domain/` | Use cases, validation, contracts, entities and typed hardware facts |
+| `backend/RigWorks.Infrastructure/` | SQL Server, EF Core migrations, Identity and the catalog importer |
+| `catalog/` · `scripts/` | Product data, provenance, image tooling and shared PowerShell helpers |
+| `tests/` · `docs/` | Automated tests, engineering notes, screenshots and [brand assets](docs/brand/README.md) |
+
+## Manual setup
+
+Run these commands from the repository root if you prefer to set up each step
+yourself. Skip the secret command if already configured. Change the instance in
+the example to match your local server. Keep connection settings out of source
+control. The SQL certificate trust setting here applies only to local development.
+
+```powershell
+dotnet tool restore
+dotnet restore RigWorks.sln
+npm.cmd --prefix frontend ci
+
+dotnet dev-certs https --trust
+New-Item -ItemType Directory -Force frontend/.cert
+# Skip this export if the local PEM and key already work.
+dotnet dev-certs https --export-path frontend/.cert/localhost.pem --format Pem --no-password
+
+# Only for a missing connection
+dotnet user-secrets set "ConnectionStrings:RigWorks" "Server=.\SQLEXPRESS;Database=RigWorks;Integrated Security=True;Encrypt=True;TrustServerCertificate=True" --project backend/RigWorks.Api
+
+dotnet build RigWorks.sln -c Release
+dotnet ef database update --project backend/RigWorks.Infrastructure --startup-project backend/RigWorks.Api --configuration Release --no-build
+dotnet run --project backend/RigWorks.Api -c Release --no-build --launch-profile https -- --import-catalog --remove-samples
+```
+
+For manual startup, run each command in its own terminal from the repository root.
+
+```powershell
+# Terminal 1
+dotnet watch --project backend/RigWorks.Api --launch-profile https
+
+# Terminal 2
+npm.cmd --prefix frontend run dev
+```
+
+## Troubleshooting
+
+| Symptom | Next step |
+| --- | --- |
+| Launcher cannot find PowerShell | Use the winget prompt, install [PowerShell 7.4+](https://learn.microsoft.com/en-us/powershell/scripting/install/install-powershell-on-windows) and reopen the launcher, or follow the manual commands. |
+| SQL connection fails | Check `Get-Service 'MSSQL$SQLEXPRESS'`, instance name, Windows login and database permissions. Correct stale environment settings or update the specific user secret. |
+| Port 5173 or 7443 occupied | Run `Get-NetTCPConnection -State Listen -LocalPort 5173,7443`. Identify the owner with `Get-Process -Id <PID>` and stop the old session from its terminal. |
+| HTTPS warning | Run `dotnet dev-certs https --check --trust` and rerun setup. Restart Vite and the browser after refreshing certificates. See [development certificates](https://learn.microsoft.com/en-us/dotnet/core/tools/dotnet-dev-certs). |
+| Catalog empty or image missing | Verify the checkout includes `catalog/products.json` and `backend/RigWorks.Api/wwwroot/api/catalog-images/`. Restore missing tracked files and open **Seed.bat**. |
+| Restore or build fails | Check package registry access, stop the dev servers and rerun the failing manual command. After changing dependencies, rerun setup. |
+| Server exits or proxy fails | Inspect `artifacts/logs/api.log` and `web.log` plus `api.err.log` and `web.err.log` in the same folder. Startup replaces these logs each session. |
+
+Follow a running API with `Get-Content .\artifacts\logs\api.log -Tail 30 -Wait`.
+Set `$env:NO_COLOR = '1'` for plain console output.
+
+## Developer references
+
+[Development and tests](docs/development.md) · [API handoff](docs/api.md) ·
+[Architecture](docs/architecture.md) · [Database](docs/database.md) ·
+[Catalog maintenance](catalog/README.md) · [Development log](docs/development-log.md) ·
+[Design system](.claude/DESIGN.md) · [Engineering conventions](.claude/CLAUDE.md)
