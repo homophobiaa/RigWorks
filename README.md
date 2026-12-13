@@ -89,23 +89,29 @@ No separate global EF, Vite, SQL command-line client or image processor is requi
 
 ## What works today
 
-![RigWorks home screen with the interactive PC schematic](docs/screenshots/milestone-1.5/home-hero-desktop.png)
+![RigWorks home screen with the interactive PC schematic](docs/screenshots/milestone-1.6/home-hero-desktop.png)
 
-- Browse categories and individual parts. Search by model or brand, filter by price,
-  sort and page through results. Filters persist in the URL.
+- Browse 460 real parts from 43 brands in eight categories, each with its product
+  photograph. Search by model or brand, filter by price, sort and page through
+  results. Filters persist in the URL.
+- Open a part to see its recorded specifications, a dated EUR reference price and
+  links to its sources. Values the catalog does not hold are shown as not recorded.
 - Register, sign in and sign out with cookie sessions and antiforgery protection.
   Catalog editors and administrators can manage components through the API.
-- Explore the interactive home schematic and the builder preview. Manual builds,
+- Explore the interactive home schematic, the featured hardware for each category
+  and the builder preview. Manual builds,
   compatibility evaluation, budget calculations, saving, comparison and sharing
   are planned.
 
-| Catalog | Account access |
+| Catalog | Part page |
 | --- | --- |
-| [![Desktop catalog and filters](docs/screenshots/milestone-1.5/catalog-desktop.png)](docs/screenshots/milestone-1.5/catalog-desktop.png) | [![Sign-in screen](docs/screenshots/milestone-1.5/sign-in-desktop.png)](docs/screenshots/milestone-1.5/sign-in-desktop.png) |
+| [![Desktop catalog with product photographs and filters](docs/screenshots/milestone-1.6/catalog-desktop.png)](docs/screenshots/milestone-1.6/catalog-desktop.png) | [![Part page with specifications, reference price and sources](docs/screenshots/milestone-1.6/part-detail-desktop.png)](docs/screenshots/milestone-1.6/part-detail-desktop.png) |
 
-These [milestone screenshots](docs/screenshots/milestone-1.5) predate the real hardware import.
-The UI still uses category artwork and some sample labels. Product photos and the
-expanded specifications are available in the API for the next frontend update.
+| Featured hardware on the home page | Mobile |
+| --- | --- |
+| [![Home page with the featured hardware section](docs/screenshots/milestone-1.6/home-desktop.png)](docs/screenshots/milestone-1.6/home-desktop.png) | [![Part page on a phone](docs/screenshots/milestone-1.6/part-detail-mobile.png)](docs/screenshots/milestone-1.6/part-detail-mobile.png) |
+
+More captures are in the [milestone 1.6 screenshots](docs/screenshots/milestone-1.6).
 
 ## The hardware catalog
 
@@ -113,6 +119,12 @@ expanded specifications are available in the API for the next frontend update.
 memory, storage, power supplies, cases and cooling. The EUR references come from the
 dataset published **12 May 2026**. Actual offer dates and current availability are unknown.
 Missing specifications remain unknown.
+
+The app shows each price as a dated reference, never as a live offer, and every part
+page links to its original listing, specification source and the dataset snapshot.
+Catalog data includes the TechFuel HQ PC Builder Parts Dataset (CC BY 4.0); see the
+[catalog notes](catalog/README.md) for attribution and for the limits on product
+photographs, which belong to their owners.
 
 The [manifest](catalog/products.json) and [460 transparent WebPs](backend/RigWorks.Api/wwwroot/api/catalog-images)
 ship together. A normal import verifies the local files and needs no image downloads.

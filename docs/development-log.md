@@ -1,5 +1,20 @@
 # Development log
 
+## 2026-12-14 — Photographic image plate (design spec v2.2)
+
+- `DESIGN.md` v2.2 makes the photographic image plate an official pattern:
+  the plate has a photographic state (neutral stage light, 1px rim round the
+  product, contained and uncropped) and a glyph state for a missing image.
+  Photographs are shown as supplied. New colours: `plate-light`, `plate-rim`.
+- Dark hardware now separates from the plate: the stage light is brighter and
+  wider and a thin light rim follows each photograph's outline. Checked on
+  black cases in the catalog and on the part page.
+- The README shows the milestone 1.6 screenshots and describes the real
+  catalog, dated reference prices, sources and attribution.
+
+Validation: `npm run typecheck`, `lint`, `tokens:check` and `build` pass;
+screenshots in `docs/screenshots/milestone-1.6/` were recaptured.
+
 ## 2026-12-14 — Frontend milestone 1.6: real hardware presentation
 
 - Product photographs now appear on catalog cards, the part page, related
