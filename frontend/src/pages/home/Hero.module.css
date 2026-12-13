@@ -129,3 +129,4 @@
   .titleText span { white-space: normal; }
   .sheet { padding-inline: 0; }
 }
+.titleThumb { flex: none; width: 48px; }

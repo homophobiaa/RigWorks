@@ -7,7 +7,7 @@ import { MaskedLines, RevealGroup, RevealItem } from '../../components/Reveal/Re
 import { Annotation, Frame, SectionIndex } from '../../components/Showcase/Showcase'
 import { StatusBadge } from '../../components/StatusBadge/StatusBadge'
 import { fetchCatalogPage } from '../../features/catalog/catalogApi'
-import { CATEGORIES, CATEGORY_ORDER, type ComponentCategory } from '../../features/catalog/categories'
+import { CATEGORIES, CATEGORY_ORDER, type CatalogItem, type ComponentCategory } from '../../features/catalog/categories'
 import { PartCard, PartCardSkeleton } from '../../features/catalog/PartCard'
 import { useResource } from '../../hooks/useResource'
 import { formatCount, formatNumber } from '../../lib/format'
@@ -18,22 +18,28 @@ import styles from './CatalogShowcase.module.css'
 
 const PREVIEW_COUNT = 3
 
+interface CatalogShowcaseProps {
+  /** Parts already pictured in the featured section; their plates are shared there. */
+  featured: Record<ComponentCategory, CatalogItem | null> | null
+}
+
 /** A working slice of the real catalog: live parts, real cards, switchable by category. */
-export function CatalogShowcase() {
+export function CatalogShowcase({ featured }: CatalogShowcaseProps) {
   const [category, setCategory] = useState<ComponentCategory>('Cpu')
   const parts = useResource(`home-showcase:${category}`, (signal) =>
-    fetchCatalogPage({ category, pageSize: PREVIEW_COUNT, sort: 'NameAsc' }, signal))
+    fetchCatalogPage({ category, pageSize: PREVIEW_COUNT, sort: 'PriceAsc' }, signal))
   const info = CATEGORIES[category]
   const items = parts.data?.items ?? null
+  const featuredIds = new Set(featured ? Object.values(featured).map((part) => part?.id) : [])
 
   return (
     <RevealGroup as="section" className={`${layout.container} ${home.section}`}>
-      <SectionIndex index="01" label="Catalog" />
+      <SectionIndex index="02" label="Catalog" />
       <div className={home.split}>
         <div className={home.lead}>
           <h2 className={home.sectionTitle}><MaskedLines lines={['Eight categories.', 'One catalog.']} /></h2>
           <RevealItem as="p" className={home.sectionText}>
-            Everything a desktop PC is made of, with the specifications and prices the catalog records.
+            Everything a desktop PC is made of, with the specifications and reference prices the catalog records.
             This is the live catalog, not a mock-up: pick a category.
           </RevealItem>
           <RevealItem>
@@ -72,7 +78,7 @@ export function CatalogShowcase() {
                   <AnimatePresence mode="popLayout" initial={false}>
                     {items.map((item) => (
                       <motion.li key={item.id} layout transition={reflowTransition} {...reflowItem}>
-                        <PartCard item={item} to={`/catalog/${item.id}`} />
+                        <PartCard item={item} to={`/catalog/${item.id}`} sharedPlate={!featuredIds.has(item.id)} />
                       </motion.li>
                     ))}
                   </AnimatePresence>
@@ -83,7 +89,7 @@ export function CatalogShowcase() {
             <Link className={styles.more} to={`/catalog?category=${category}`} viewTransition>
               <span>
                 {parts.data && !parts.isFetching
-                  ? `Showing ${formatNumber(parts.data.items.length)} of ${formatCount(parts.data.totalCount, info.singular.toLowerCase())}`
+                  ? `${formatNumber(parts.data.items.length)} of ${formatCount(parts.data.totalCount, info.singular.toLowerCase())}, lowest reference price first`
                   : `Browse ${info.label.toLowerCase()}`}
               </span>
               <span className={styles.moreAction}>Browse all <ArrowRight aria-hidden="true" /></span>

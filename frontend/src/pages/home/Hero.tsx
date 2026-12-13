@@ -8,37 +8,39 @@ import { MaskedLines, RevealGroup, RevealItem } from '../../components/Reveal/Re
 import { RigSchematic } from '../../components/RigSchematic/RigSchematic'
 import { Annotation, BlueprintGrid, Corners } from '../../components/Showcase/Showcase'
 import { calloutNumber, CATEGORIES, CATEGORY_ORDER, type ComponentCategory } from '../../features/catalog/categories'
+import { PartImage } from '../../features/catalog/PartCard'
 import { formatCount, formatNumber } from '../../lib/format'
 import { motionTokens } from '../../lib/motion'
 import { followSpring, parallaxLimits, swapText } from '../../lib/transitions'
+import type { HomeCatalog } from './featured'
 import layout from '../../app/AppLayout.module.css'
 import styles from './Hero.module.css'
 
 const { duration, easing } = motionTokens
 const LIGHT_SIZE = 560
 
-export type CategoryCounts = Record<ComponentCategory, number>
-
 interface HeroProps {
-  counts: CategoryCounts | null
+  catalog: HomeCatalog | null
   brandCount: number | null
   signedIn: boolean
 }
 
 /** Title block under the drawing: names the highlighted part and links to it. */
-function TitleBlock({ active, counts }: { active: ComponentCategory; counts: CategoryCounts | null }) {
+function TitleBlock({ active, catalog }: { active: ComponentCategory; catalog: HomeCatalog | null }) {
   const category = CATEGORIES[active]
+  const part = catalog?.featured[active] ?? null
   return (
     <Link className={styles.titleBlock} to={`/catalog?category=${active}`} viewTransition>
       <AnimatePresence mode="wait" initial={false}>
         <motion.span key={active} className={styles.titleBlockInner} {...swapText}>
           <Annotation className={styles.titleNumber}>{calloutNumber(active)}</Annotation>
+          {part && <span className={styles.titleThumb}><PartImage item={part} size="bare" shared={false} eager /></span>}
           <span className={styles.titleText}>
             <strong>{category.label}</strong>
             <span>{category.description}</span>
           </span>
           <span className={styles.titleCount}>
-            {counts ? formatCount(counts[active], 'part') : 'Browse'}
+            {catalog ? formatCount(catalog.counts[active], 'part') : 'Browse'}
             <ArrowRight aria-hidden="true" />
           </span>
         </motion.span>
@@ -48,7 +50,7 @@ function TitleBlock({ active, counts }: { active: ComponentCategory; counts: Cat
 }
 
 /** The showcase hero: staged headline, the interactive rig schematic, live catalog figures. */
-export function Hero({ counts, brandCount, signedIn }: HeroProps) {
+export function Hero({ catalog, brandCount, signedIn }: HeroProps) {
   const [active, setActive] = useState<ComponentCategory>('Cpu')
   const reducedMotion = useReducedMotion()
   const heroRef = useRef<HTMLElement>(null)
@@ -80,12 +82,12 @@ export function Hero({ counts, brandCount, signedIn }: HeroProps) {
     pointerY.set(0)
   }
 
-  const total = counts ? CATEGORY_ORDER.reduce((sum, key) => sum + counts[key], 0) : null
+  const total = catalog ? catalog.total : null
   const stats = [
     { value: total === null ? null : formatNumber(total), label: 'Parts in the catalog' },
     { value: formatNumber(CATEGORY_ORDER.length), label: 'Hardware categories' },
     { value: brandCount === null ? null : formatNumber(brandCount), label: 'Brands recorded' },
-    { value: 'EUR', label: 'Entered prices, no live feeds' },
+    { value: 'EUR', label: 'Dated reference prices, no live feeds' },
   ]
 
   return (
@@ -112,8 +114,8 @@ export function Hero({ counts, brandCount, signedIn }: HeroProps) {
         <div className={styles.body}>
           <RevealGroup immediate delaySteps={4} className={styles.copy}>
             <RevealItem as="p" className={styles.text}>
-              RigWorks is a PC configurator. Browse components with their recorded specifications
-              and prices today. The builder, with compatibility checks and budget tracking, is in development.
+              RigWorks is a PC configurator. Browse real components with their recorded specifications
+              and dated reference prices today. The builder, with compatibility checks and budget tracking, is in development.
             </RevealItem>
             <RevealItem className={styles.actions}>
               <ButtonLink to="/catalog" variant="primary" iconAfter={<ArrowRight aria-hidden="true" />}>Browse the catalog</ButtonLink>
@@ -136,7 +138,7 @@ export function Hero({ counts, brandCount, signedIn }: HeroProps) {
                 <RigSchematic active={active} onActiveChange={setActive} />
                 <Annotation className={styles.note}>Fig. 1 · Schematic, not to scale</Annotation>
               </div>
-              <TitleBlock active={active} counts={counts} />
+              <TitleBlock active={active} catalog={catalog} />
             </motion.div>
           </div>
         </div>

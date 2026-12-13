@@ -15,7 +15,7 @@ interface Stage {
 }
 
 const AVAILABLE: Stage[] = [
-  { title: 'Component catalog', text: 'Eight hardware categories with the specifications and prices the catalog records.' },
+  { title: 'Component catalog', text: 'Real parts in eight categories, with recorded specifications, dated reference prices and sources.' },
   { title: 'Search, filters and sorting', text: 'Narrow by name, brand and price, then sort by name or price.' },
   { title: 'Accounts', text: 'Register and sign in. Your account will hold your saved builds.' },
 ]
@@ -55,7 +55,7 @@ export function Roadmap() {
 
   return (
     <RevealGroup as="section" className={`${layout.container} ${home.section}`}>
-      <SectionIndex index="02" label="Status" />
+      <SectionIndex index="03" label="Status" />
       <div className={home.split}>
         <div className={`${home.lead} ${home.sticky}`}>
           <h2 className={home.sectionTitle}><MaskedLines lines={['What works today,', 'and what comes next.']} /></h2>

@@ -1,0 +1,94 @@
+.head { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--spacing-xxl); align-items: end; }
+.frame { display: grid; }
+.body { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+
+/* The stage: a lit art zone with no small text over the light. */
+.stage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 460px;
+  border-right: 1px solid var(--colors-hairline);
+  border-radius: var(--rounded-xl) 0 0 0;
+  background:
+    radial-gradient(52% 58% at 50% 44%, rgb(from var(--colors-ink) r g b / 0.14), transparent 72%),
+    radial-gradient(60% 70% at 100% 0%, rgb(from var(--colors-spotlight-blue) r g b / 0.16), transparent 70%),
+    var(--colors-canvas);
+  overflow: hidden;
+}
+.grid { mask-image: radial-gradient(ellipse 75% 75% at 50% 50%, black 30%, transparent 82%); }
+.stageLabel { position: absolute; top: var(--spacing-lg); left: var(--spacing-lg); color: var(--colors-ink-muted); }
+.subject { position: relative; width: min(74%, 440px); }
+
+.info { display: grid; align-content: space-between; gap: var(--spacing-lg); min-width: 0; padding: var(--components-showcase-frame-padding); }
+.infoInner { display: grid; gap: var(--spacing-md); min-width: 0; }
+.name { composes: displayMd from '../../styles/type.module.css'; overflow-wrap: anywhere; }
+.specs { display: grid; }
+.spec {
+  composes: bodySm from '../../styles/type.module.css';
+  display: flex;
+  justify-content: space-between;
+  gap: var(--spacing-md);
+  padding: var(--components-spec-row-padding);
+  border-top: 1px solid var(--colors-hairline);
+}
+.spec:last-child { border-bottom: 1px solid var(--colors-hairline); }
+.spec dt { color: var(--colors-ink-subtle); }
+.spec dd { color: var(--colors-ink); font-variant-numeric: tabular-nums; text-align: right; }
+.buy { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--spacing-md); }
+.basis { font-size: var(--typography-caption-font-size); }
+
+.rail { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); border-top: 1px solid var(--colors-hairline); }
+.pick {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: var(--spacing-xs);
+  min-width: 0;
+  padding: var(--spacing-md) var(--spacing-xs);
+  color: var(--colors-ink-subtle);
+  transition:
+    background-color var(--motion-duration-quick) var(--motion-easing-productive-standard),
+    color var(--motion-duration-quick) var(--motion-easing-productive-standard);
+}
+.pick + .pick { border-left: 1px solid var(--colors-hairline); }
+.pick:first-child { border-radius: 0 0 0 var(--rounded-xl); }
+.pick:last-child { border-radius: 0 0 var(--rounded-xl) 0; }
+.pick:focus-visible { outline-offset: -2px; }
+.pick[aria-pressed='true'] { color: var(--colors-ink); background: var(--colors-surface-2); }
+.pickBar { position: absolute; inset: -1px 0 auto; height: 2px; background: var(--colors-primary); }
+.thumb {
+  width: 64px;
+  max-width: 100%;
+  opacity: 0.7;
+  transition:
+    opacity var(--motion-duration-short) var(--motion-easing-productive-standard),
+    transform var(--motion-duration-short) var(--motion-easing-productive-standard);
+}
+.pick[aria-pressed='true'] .thumb { opacity: 1; }
+.pickLabel {
+  composes: caption from '../../styles/type.module.css';
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+@media (hover: hover) and (pointer: fine) {
+  .pick:hover { color: var(--colors-ink); }
+  .pick:hover .thumb { opacity: 1; transform: translateY(-2px); }
+}
+
+@media (max-width: 1023px) {
+  .head { grid-template-columns: minmax(0, 1fr); gap: var(--spacing-lg); }
+  .body { grid-template-columns: minmax(0, 1fr); }
+  .stage { min-height: 340px; border-right: 0; border-bottom: 1px solid var(--colors-hairline); border-radius: var(--rounded-xl) var(--rounded-xl) 0 0; }
+  .info { padding: var(--spacing-lg); }
+}
+@media (max-width: 639px) {
+  .stage { min-height: 280px; }
+  /* Eight picks become one scrollable row instead of eight cramped columns. */
+  .rail { display: flex; overflow-x: auto; scrollbar-width: none; }
+  .rail::-webkit-scrollbar { display: none; }
+  .pick { flex: none; width: 96px; }
+  .pick:first-child, .pick:last-child { border-radius: 0; }
+}
