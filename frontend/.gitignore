@@ -22,3 +22,6 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Local HTTPS development certificate and private key (never commit)
+.cert

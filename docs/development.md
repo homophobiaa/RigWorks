@@ -58,14 +58,22 @@ cd frontend
 npm run dev
 ```
 
-Open `https://localhost:5173`. Vite generates its own local self-signed development
-certificate with `@vitejs/plugin-basic-ssl`; accept that certificate for localhost
-if the browser prompts. The API uses the ASP.NET development certificate. Vite's
-proxy accepts that local API certificate; this setting is development-only.
+Open `https://localhost:5173`. To avoid a browser certificate warning, export the
+trusted ASP.NET development certificate once for Vite (run from the repository
+root; the `frontend/.cert` folder is git-ignored and must never be committed):
 
-The development preview shows the actual API connection and anonymous session,
-initializes CSRF protection, and offers a working connection check. An API outage
-shows an explicit error. It is an initialization screen, not the finished product.
+```powershell
+dotnet dev-certs https --export-path frontend/.cert/localhost.pem --format Pem --no-password
+```
+
+Vite uses that certificate when the files exist. Without them it falls back to a
+self-signed certificate from `@vitejs/plugin-basic-ssl`, which the browser asks
+you to accept. Vite's proxy accepts the local API certificate; this setting is
+development-only.
+
+The site needs the API for the catalog and accounts. With the API stopped, the
+pages still render and each data area shows an explicit error with a retry.
+Run the optional catalog seed above to have parts to browse.
 
 ## Verify
 
