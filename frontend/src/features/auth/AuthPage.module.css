@@ -1,0 +1,64 @@
+.page {
+  flex: 1;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding-block: var(--spacing-xxl);
+}
+.card {
+  display: grid;
+  gap: var(--spacing-lg);
+  width: 100%;
+  max-width: 440px;
+  padding: var(--spacing-xl);
+  border: 1px solid var(--colors-hairline);
+  border-radius: var(--rounded-lg);
+  background: var(--colors-surface-1);
+}
+.header { display: grid; gap: var(--spacing-xs); }
+.intro { color: var(--colors-ink-muted); }
+.form { display: grid; gap: var(--spacing-md); }
+.submit { margin-top: var(--spacing-xs); }
+.checking { display: flex; align-items: center; gap: var(--spacing-xs); color: var(--colors-ink-muted); }
+
+.footer {
+  composes: bodySm from '../../styles/type.module.css';
+  padding-top: var(--spacing-md);
+  border-top: 1px solid var(--colors-hairline);
+  color: var(--colors-ink-subtle);
+}
+.footer a, .link {
+  color: var(--colors-link);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.error, .info {
+  font-size: var(--typography-body-sm-font-size); line-height: var(--typography-body-sm-line-height);
+  display: flex;
+  align-items: flex-start;
+  gap: var(--spacing-xs);
+  padding: var(--spacing-sm);
+  border-radius: var(--rounded-md);
+}
+.error svg, .info svg { flex: none; width: 16px; height: 16px; margin-top: 1px; }
+.error { background: var(--colors-semantic-danger-tint); color: var(--colors-semantic-danger); }
+.info { background: var(--colors-semantic-info-tint); color: var(--colors-semantic-info); }
+
+/* Password requirements: each line says in words whether it is met. */
+.rules { display: grid; gap: var(--spacing-xxs); }
+.rule { display: flex; align-items: center; gap: var(--spacing-xs); color: var(--colors-ink-subtle); }
+.rule svg { flex: none; width: 14px; height: 14px; }
+.rule[data-met='true'] { color: var(--colors-ink-muted); }
+.rule[data-met='true'] svg { color: var(--colors-semantic-success); }
+
+.success { display: grid; gap: var(--spacing-md); }
+.successTitle { display: flex; align-items: center; gap: var(--spacing-xs); color: var(--colors-semantic-success); }
+.successTitle svg { flex: none; width: 20px; height: 20px; }
+.successText { color: var(--colors-ink-muted); overflow-wrap: anywhere; }
+.successText strong { color: var(--colors-ink); font-weight: var(--typography-button-font-weight); }
+
+@media (max-width: 479px) {
+  .page { padding-block: var(--spacing-lg); }
+  .card { padding: var(--spacing-lg); }
+}
