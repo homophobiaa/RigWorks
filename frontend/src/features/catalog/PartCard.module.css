@@ -57,12 +57,13 @@ a.card:active { transform: none; }
 .imageBare .glyph { width: 40%; height: 40%; }
 
 /*
- * With a photograph the plate becomes a lit stage: a soft neutral light from
- * above so dark hardware separates from the graphite, over the same grid.
+ * Photographic plate (DESIGN.md, Shapes & Imagery): a neutral stage light
+ * behind the product, over the same grid, and a rim that follows the
+ * photograph's outline so black hardware separates from the graphite.
  */
 .image[data-photo='true'], .imageLarge[data-photo='true'] {
   background:
-    radial-gradient(62% 58% at 50% 40%, rgb(from var(--colors-ink) r g b / 0.13), transparent 74%),
+    radial-gradient(72% 68% at 50% 44%, var(--colors-plate-light), transparent 78%),
     linear-gradient(var(--colors-hairline) 1px, transparent 1px) 0 0 / 24px 24px,
     linear-gradient(90deg, var(--colors-hairline) 1px, transparent 1px) 0 0 / 24px 24px,
     var(--colors-canvas);
@@ -74,6 +75,7 @@ a.card:active { transform: none; }
   padding: 6%;
   object-fit: contain;
   opacity: 0;
+  filter: drop-shadow(0 0 1px var(--colors-plate-rim));
   user-select: none;
   transition:
     opacity var(--motion-duration-standard) var(--motion-easing-productive-enter),

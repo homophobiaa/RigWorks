@@ -1,5 +1,5 @@
 ---
-version: "2.1"
+version: "2.2"
 name: RigWorks
 status: "Project-specific design system, synthesized from public design analyses"
 description: >-
@@ -56,6 +56,9 @@ colors:
   # Atmosphere: showcase art only
   spotlight-lime: "#a3e635"
   spotlight-blue: "#2563eb"
+  # Photographic image plate: neutral light only, never tinted
+  plate-light: "rgba(244, 244, 245, 0.24)"   # peak of the stage light behind a product photograph
+  plate-rim: "rgba(244, 244, 245, 0.38)"     # 1px rim traced round the product silhouette
   overlay: "rgba(0, 0, 0, 0.64)"
 fonts:
   ui: "Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
@@ -361,6 +364,9 @@ components:
     glyphHoverColor: "{colors.ink-muted}"
     corners: "{effects.registration-mark}"
     code: "{typography.annotation}, {colors.ink-subtle}"
+    photoLight: "radial-gradient from {colors.plate-light} to transparent, centred slightly above the middle, over the grid; neutral, static, no colour tint"
+    photoRim: "1px drop-shadow in {colors.plate-rim} following the photograph's alpha edge, so black hardware keeps its outline"
+    photoFit: "contain with 6–8% padding; the photograph keeps its proportions and transparency and is never cropped"
   power-estimate:
     backgroundColor: "{colors.surface-1}"
     textColor: "{colors.ink}"
@@ -678,7 +684,10 @@ Use `{fonts.mono}` sparingly for part numbers, code-like identifiers, keyboard h
 - Default controls and compact rows: `{rounded.sm}`–`{rounded.md}` (6–8px). Feature cards/panels: `{rounded.lg}` (12px). Showcase art: `{rounded.xl}` (16px). Pills are reserved for chips, badges and the occasional isolated marketing CTA.
 - Use **real, accurate component product images** when available, on neutral backgrounds with consistent containment. Never crop a GPU, CPU cooler, or motherboard so aggressively that it is difficult to identify.
 - Distinguish real photographs from stylized renders. Do not fabricate product models, branding, ports, RGB layouts, or compatibility proof as decorative content.
-- An unavailable image gets an `image-plate`: the category glyph on a blueprint grid with registration marks and a short category code. It is an intentional neutral placeholder, not a misleading random PC part.
+- Every product image sits on an `image-plate`: `{colors.canvas}`, the blueprint grid, registration marks and a short category code. It has two states.
+  - **Photographic plate** (a product photograph exists): the plate becomes a lit stage. A neutral `{colors.plate-light}` radial light sits behind the product and a 1px `{colors.plate-rim}` rim follows its silhouette, so dark and black hardware separates from the graphite. The photograph is contained, never cropped, and keeps its transparency. The light is neutral and static: no lime or blue tint on application surfaces, no glow, no animation. On showcase surfaces the plate may sit inside a stage that also uses `{effects.spotlight-art-zone}`.
+  - **Glyph plate** (no photograph, or it failed to load): the category glyph in `{colors.ink-tertiary}`. It is an intentional neutral placeholder, not a misleading random PC part.
+- A photograph is shown as supplied. Do not retouch it, recolour it, remove packaging from it or apply filters beyond the rim. A photograph that shows retail packaging or has poor edges is a catalog data issue to report, not something the UI disguises.
 - Schematic illustration (the rig schematic and smaller diagrams in the same line style) is the approved illustration language. It is drawn in SVG with `{effects.schematic-stroke}`, stays generic, and never depicts a real product's layout, ports or branding.
 - Feature sections can frame screenshots or faithful build previews as heroes, in the Linear/Raycast tradition. Do not automatically invent a full 3D viewer or require WebGL just for appearance.
 
@@ -712,7 +721,7 @@ Use `{fonts.mono}` sparingly for part numbers, code-like identifiers, keyboard h
 
 **`part-card-hover`** — Border strengthens to `hairline-strong` and the card gains `edge-highlight`; the surface does not change, so hover never resembles selection. The image plate's glyph brightens one step, its registration marks appear, and the "View details" affordance gains its arrow.
 
-**`image-plate`** — The image region when no product photograph exists (see Shapes & Imagery). In catalog cards and on the part page it is the shared visual anchor for the part-detail transition.
+**`image-plate`** — The image region of a part, as a photographic plate or a glyph plate (see Shapes & Imagery). Photographs load lazily with their recorded dimensions and fade in (`{motion.duration-standard}`); on card hover the photograph may scale up to 4%, inside the plate, with nothing else moving. In catalog cards and on the part page the plate is the shared visual anchor for the part-detail transition, so only one plate per part may carry that role on a page.
 
 **`part-card-selected`** — The same geometry, one surface notch higher, a lime `primary` border (11.4:1), and a plain check glyph with a visible "Selected" label. The plain check is reserved for selection; compatibility uses the circle-check inside a status pill. Do not enlarge selected cards enough to reflow a whole catalog.
 
@@ -969,6 +978,7 @@ These are layout **guides**, not a mandate to implement brittle device categorie
 - Source documents predominantly analyze **marketing pages**. RigWorks-specific configurator controls and their choreography are explicitly derived adaptations, not source-company components.
 - **RigWorks decisions from v1.1 that remain in force:** `control-border`, the 14% semantic tints, the overlay opacity, both `elevation` shadows, the interaction-state model, the easing-assignment table (it applies Carbon's standard/enter/exit rule, but the event mapping is RigWorks'), the productive signature motions and the 30ms stagger, and em-based tracking. Their v1.1 colour values were superseded in v2.0.
 - **RigWorks decisions in v2.0:** the lime brand palette and its states, the graphite neutral ladder, the semantic hues (chosen for contrast and colour-vision separation from lime; the hex values coincide with steps of Tailwind CSS's default palette, but no Tailwind system is implied), the spotlight colours and caps, `brand-edge`, the lime budget, the brand-lime-versus-success rules, the Brand Identity section, the provisional Archivo display tokens, and the brand-assembly and build-validated moments. Contrast figures in this file were computed for these values.
+- **RigWorks decisions in v2.2:** the photographic image plate (lit stage, rim light, containment rules) and its `plate-light` and `plate-rim` colours. v2.1 defined the image plate only as a placeholder for a missing photograph; the real catalog made the photographic state the normal one.
 - **RigWorks decisions in v2.1:** the two surface classes; the schematic visual identity (rig schematic, callouts, registration marks, blueprint grid, image plate); the `display-hero` and `annotation` type roles; the edge highlights; the scrolled `top-nav`; Showcase choreography with its draw, signal, ambient and stagger tokens and the parallax limits; and the productive additions (results reflow, navigation indicator, count change, exits, inline messages). v2.0 limited expressive motion to a single restrained hero reveal and banned parallax, pointer light and scroll-linked animation outright. That kept the application calm but left showcase pages indistinct, so v2.1 lifts those limits for showcase surfaces only and keeps them for application surfaces.
 - Some component fields are descriptions rather than values (for example `selectionMark`, `indicator`, `track`, `fill`). They tell implementers what to build; they are not machine-readable tokens.
 - This file defines appearance and interaction behavior, **not** compatibility algorithms, application architecture, feature completion, or test assertions. Those belong in product specifications and engineering documentation.
