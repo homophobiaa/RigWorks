@@ -16,5 +16,13 @@ public sealed class Component
     public MotherboardSpecifications? Motherboard { get; set; }
     public MemorySpecifications? Memory { get; set; }
 
+    public GpuSpecifications? Gpu { get; set; }
+    public StorageSpecifications? Storage { get; set; }
+    public PowerSupplySpecifications? PowerSupply { get; set; }
+    public CaseSpecifications? Case { get; set; }
+    public CoolingSpecifications? Cooling { get; set; }
+    public CatalogOrigin? Origin { get; set; }
+    public ProductImage? Image { get; set; }
+
     public Brand Brand { get; set; } = null!;
 }

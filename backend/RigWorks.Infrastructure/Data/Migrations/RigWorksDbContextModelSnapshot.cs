@@ -379,6 +379,113 @@ namespace RigWorks.Infrastructure.Data.Migrations
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
+                    b.OwnsOne("RigWorks.Domain.Entities.CaseSpecifications", "Case", b1 =>
+                        {
+                            b1.Property<int>("ComponentId")
+                                .HasColumnType("int");
+
+                            b1.Property<string>("CaseType")
+                                .HasMaxLength(60)
+                                .HasColumnType("nvarchar(60)");
+
+                            b1.Property<string>("ClearanceNote")
+                                .HasMaxLength(500)
+                                .HasColumnType("nvarchar(500)");
+
+                            b1.Property<int?>("MaxCpuCoolerHeightMm")
+                                .HasColumnType("int");
+
+                            b1.Property<int?>("MaxFrontRadiatorMm")
+                                .HasColumnType("int");
+
+                            b1.Property<decimal?>("MaxGpuLengthMm")
+                                .HasPrecision(7, 2)
+                                .HasColumnType("decimal(7,2)");
+
+                            b1.Property<int?>("MaxPsuLengthMm")
+                                .HasColumnType("int");
+
+                            b1.Property<int?>("MaxTopRadiatorMm")
+                                .HasColumnType("int");
+
+                            b1.PrimitiveCollection<string>("MotherboardFormFactors")
+                                .HasColumnType("nvarchar(max)");
+
+                            b1.HasKey("ComponentId");
+
+                            b1.ToTable("CaseSpecifications", (string)null);
+
+                            b1.WithOwner()
+                                .HasForeignKey("ComponentId");
+                        });
+
+                    b.OwnsOne("RigWorks.Domain.Entities.CatalogOrigin", "Origin", b1 =>
+                        {
+                            b1.Property<int>("ComponentId")
+                                .HasColumnType("int");
+
+                            b1.Property<string>("DatasetUrl")
+                                .IsRequired()
+                                .HasColumnType("nvarchar(max)");
+
+                            b1.Property<string>("ExternalId")
+                                .IsRequired()
+                                .HasMaxLength(100)
+                                .HasColumnType("nvarchar(100)")
+                                .UseCollation("Latin1_General_100_BIN2");
+
+                            b1.Property<bool>("IsLocallyEdited")
+                                .HasColumnType("bit");
+
+                            b1.Property<string>("ProductUrl")
+                                .IsRequired()
+                                .HasColumnType("nvarchar(max)");
+
+                            b1.Property<DateOnly?>("ReferencePriceDate")
+                                .HasColumnType("date");
+
+                            b1.Property<string>("ReferencePriceSourceUrl")
+                                .HasColumnType("nvarchar(max)");
+
+                            b1.Property<string>("SpecificationSourceUrl")
+                                .HasColumnType("nvarchar(max)");
+
+                            b1.HasKey("ComponentId");
+
+                            b1.HasIndex("ExternalId")
+                                .IsUnique();
+
+                            b1.ToTable("CatalogOrigins", (string)null);
+
+                            b1.WithOwner()
+                                .HasForeignKey("ComponentId");
+                        });
+
+                    b.OwnsOne("RigWorks.Domain.Entities.CoolingSpecifications", "Cooling", b1 =>
+                        {
+                            b1.Property<int>("ComponentId")
+                                .HasColumnType("int");
+
+                            b1.Property<int?>("HeightMm")
+                                .HasColumnType("int");
+
+                            b1.Property<int?>("MaxFanRpm")
+                                .HasColumnType("int");
+
+                            b1.Property<int?>("RadiatorSizeMm")
+                                .HasColumnType("int");
+
+                            b1.PrimitiveCollection<string>("SupportedSockets")
+                                .HasColumnType("nvarchar(max)");
+
+                            b1.HasKey("ComponentId");
+
+                            b1.ToTable("CoolingSpecifications", (string)null);
+
+                            b1.WithOwner()
+                                .HasForeignKey("ComponentId");
+                        });
+
                     b.OwnsOne("RigWorks.Domain.Entities.CpuSpecifications", "Cpu", b1 =>
                         {
                             b1.Property<int>("ComponentId")
@@ -407,12 +514,41 @@ namespace RigWorks.Infrastructure.Data.Migrations
                                 .HasForeignKey("ComponentId");
                         });
 
+                    b.OwnsOne("RigWorks.Domain.Entities.GpuSpecifications", "Gpu", b1 =>
+                        {
+                            b1.Property<int>("ComponentId")
+                                .HasColumnType("int");
+
+                            b1.Property<string>("Chipset")
+                                .HasMaxLength(100)
+                                .HasColumnType("nvarchar(100)");
+
+                            b1.Property<int?>("LengthMm")
+                                .HasColumnType("int");
+
+                            b1.Property<int?>("MemoryGB")
+                                .HasColumnType("int");
+
+                            b1.Property<int?>("ReferenceBoardPowerWatts")
+                                .HasColumnType("int");
+
+                            b1.HasKey("ComponentId");
+
+                            b1.ToTable("GpuSpecifications", (string)null);
+
+                            b1.WithOwner()
+                                .HasForeignKey("ComponentId");
+                        });
+
                     b.OwnsOne("RigWorks.Domain.Entities.MemorySpecifications", "Memory", b1 =>
                         {
                             b1.Property<int>("ComponentId")
                                 .HasColumnType("int");
 
                             b1.Property<int?>("CapacityPerModuleGiB")
+                                .HasColumnType("int");
+
+                            b1.Property<int?>("CasLatency")
                                 .HasColumnType("int");
 
                             b1.Property<string>("Generation")
@@ -448,6 +584,10 @@ namespace RigWorks.Infrastructure.Data.Migrations
                             b1.Property<int>("ComponentId")
                                 .HasColumnType("int");
 
+                            b1.Property<string>("FormFactor")
+                                .HasMaxLength(40)
+                                .HasColumnType("nvarchar(40)");
+
                             b1.Property<int?>("MaxMemoryGiB")
                                 .HasColumnType("int");
 
@@ -478,13 +618,138 @@ namespace RigWorks.Infrastructure.Data.Migrations
                                 .HasForeignKey("ComponentId");
                         });
 
+                    b.OwnsOne("RigWorks.Domain.Entities.PowerSupplySpecifications", "PowerSupply", b1 =>
+                        {
+                            b1.Property<int>("ComponentId")
+                                .HasColumnType("int");
+
+                            b1.Property<string>("Efficiency")
+                                .HasMaxLength(40)
+                                .HasColumnType("nvarchar(40)");
+
+                            b1.Property<string>("FormFactor")
+                                .HasMaxLength(40)
+                                .HasColumnType("nvarchar(40)");
+
+                            b1.Property<string>("Modularity")
+                                .HasMaxLength(40)
+                                .HasColumnType("nvarchar(40)");
+
+                            b1.Property<int?>("PcieSixPlusTwoPinCount")
+                                .HasColumnType("int");
+
+                            b1.Property<int?>("PcieSixteenPinCount")
+                                .HasColumnType("int");
+
+                            b1.Property<int?>("WattageWatts")
+                                .HasColumnType("int");
+
+                            b1.HasKey("ComponentId");
+
+                            b1.ToTable("PowerSupplySpecifications", (string)null);
+
+                            b1.WithOwner()
+                                .HasForeignKey("ComponentId");
+                        });
+
+                    b.OwnsOne("RigWorks.Domain.Entities.ProductImage", "Image", b1 =>
+                        {
+                            b1.Property<int>("ComponentId")
+                                .HasColumnType("int");
+
+                            b1.Property<int>("BackgroundThreshold")
+                                .HasColumnType("int");
+
+                            b1.Property<int>("Bytes")
+                                .HasColumnType("int");
+
+                            b1.Property<int>("HeightPx")
+                                .HasColumnType("int");
+
+                            b1.Property<string>("OriginalSha256")
+                                .IsRequired()
+                                .HasMaxLength(64)
+                                .IsUnicode(false)
+                                .HasColumnType("varchar(64)");
+
+                            b1.Property<string>("Path")
+                                .IsRequired()
+                                .HasMaxLength(160)
+                                .HasColumnType("nvarchar(160)");
+
+                            b1.Property<string>("Sha256")
+                                .IsRequired()
+                                .HasMaxLength(64)
+                                .IsUnicode(false)
+                                .HasColumnType("varchar(64)");
+
+                            b1.Property<string>("SourceUrl")
+                                .IsRequired()
+                                .HasColumnType("nvarchar(max)");
+
+                            b1.Property<int>("WidthPx")
+                                .HasColumnType("int");
+
+                            b1.HasKey("ComponentId");
+
+                            b1.ToTable("ProductImages", (string)null);
+
+                            b1.WithOwner()
+                                .HasForeignKey("ComponentId");
+                        });
+
+                    b.OwnsOne("RigWorks.Domain.Entities.StorageSpecifications", "Storage", b1 =>
+                        {
+                            b1.Property<int>("ComponentId")
+                                .HasColumnType("int");
+
+                            b1.Property<int?>("CapacityGB")
+                                .HasColumnType("int");
+
+                            b1.Property<string>("DriveType")
+                                .HasMaxLength(40)
+                                .HasColumnType("nvarchar(40)");
+
+                            b1.Property<string>("FormFactor")
+                                .HasMaxLength(40)
+                                .HasColumnType("nvarchar(40)");
+
+                            b1.Property<string>("Interface")
+                                .HasMaxLength(80)
+                                .HasColumnType("nvarchar(80)");
+
+                            b1.Property<int?>("SpindleRpm")
+                                .HasColumnType("int");
+
+                            b1.HasKey("ComponentId");
+
+                            b1.ToTable("StorageSpecifications", (string)null);
+
+                            b1.WithOwner()
+                                .HasForeignKey("ComponentId");
+                        });
+
                     b.Navigation("Brand");
 
+                    b.Navigation("Case");
+
+                    b.Navigation("Cooling");
+
                     b.Navigation("Cpu");
+
+                    b.Navigation("Gpu");
+
+                    b.Navigation("Image");
 
                     b.Navigation("Memory");
 
                     b.Navigation("Motherboard");
+
+                    b.Navigation("Origin");
+
+                    b.Navigation("PowerSupply");
+
+                    b.Navigation("Storage");
                 });
 
             modelBuilder.Entity("RigWorks.Domain.Entities.PcBuild", b =>

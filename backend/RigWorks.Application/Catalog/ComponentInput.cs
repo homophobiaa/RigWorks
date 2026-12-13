@@ -4,17 +4,34 @@ using RigWorks.Domain.Enums;
 
 namespace RigWorks.Application.Catalog;
 
-public sealed class ComponentInput : IValidatableObject
+public sealed class ComponentInput : CatalogFields
+{
+    [Range(1, int.MaxValue)]
+    public required int BrandId { get; init; }
+
+    public void ApplyTo(Component component)
+    {
+        component.BrandId = BrandId;
+        ApplyFacts(component);
+    }
+}
+
+// Both the HTTP input and offline catalog pass through the same unit and category checks.
+public abstract class CatalogFields : IValidatableObject
 {
     [Required, MaxLength(200)]
     public required string Name { get; init; }
-    [Range(1, int.MaxValue)]
-    public required int BrandId { get; init; }
     public required ComponentCategory Category { get; init; }
     public decimal? Price { get; init; }
     public CpuSpecifications? Cpu { get; init; }
     public MotherboardSpecifications? Motherboard { get; init; }
     public MemorySpecifications? Memory { get; init; }
+
+    public GpuSpecifications? Gpu { get; init; }
+    public StorageSpecifications? Storage { get; init; }
+    public PowerSupplySpecifications? PowerSupply { get; init; }
+    public CaseSpecifications? Case { get; init; }
+    public CoolingSpecifications? Cooling { get; init; }
 
     internal const string PriceError = "Use an EUR amount from 0 to 9999999999.99 with at most two decimal places.";
 
@@ -41,15 +58,57 @@ public sealed class ComponentInput : IValidatableObject
         if (Memory?.ModuleCount is <= 0 || Memory?.CapacityPerModuleGiB is <= 0 || Memory?.SpeedMTs is <= 0)
             yield return new("Module count, module capacity and speed must be positive.", [nameof(Memory)]);
 
+        if (Gpu != null && Category != ComponentCategory.Gpu ||
+            Case != null && Category != ComponentCategory.Case ||
+            Storage != null && Category != ComponentCategory.Storage ||
+            Cooling != null && Category != ComponentCategory.Cooling ||
+            PowerSupply != null && Category != ComponentCategory.PowerSupply)
+            yield return new("Specifications must match the component category.", [nameof(Category)]);
+
+        if (Gpu?.MemoryGB is <= 0 || Gpu?.LengthMm is <= 0 || Gpu?.ReferenceBoardPowerWatts is <= 0 ||
+            InvalidText(Gpu?.Chipset, 100))
+            yield return new("Invalid graphics card specifications.", [nameof(Gpu)]);
+        if (Storage?.CapacityGB is <= 0 || Storage?.SpindleRpm is <= 0 ||
+            InvalidText(Storage?.Interface, 80) || InvalidText(Storage?.DriveType) || InvalidText(Storage?.FormFactor))
+            yield return new("Invalid storage specifications.", [nameof(Storage)]);
+        if (PowerSupply?.WattageWatts is <= 0 || PowerSupply?.PcieSixteenPinCount is < 0 ||
+            PowerSupply?.PcieSixPlusTwoPinCount is < 0 || InvalidText(PowerSupply?.FormFactor) ||
+            InvalidText(PowerSupply?.Efficiency) || InvalidText(PowerSupply?.Modularity))
+            yield return new("Invalid power supply specifications.", [nameof(PowerSupply)]);
+        if (Case?.MaxGpuLengthMm is <= 0 or > 99999.99m ||
+            Case?.MaxGpuLengthMm is decimal length && decimal.Round(length, 2) != length ||
+            Case?.MaxCpuCoolerHeightMm is <= 0 || Case?.MaxPsuLengthMm is <= 0 ||
+            Case?.MaxFrontRadiatorMm is <= 0 || Case?.MaxTopRadiatorMm is <= 0 ||
+            InvalidList(Case?.MotherboardFormFactors) || InvalidText(Case?.CaseType, 60) ||
+            InvalidText(Case?.ClearanceNote, 500))
+            yield return new("Invalid case specifications.", [nameof(Case)]);
+        if (Cooling?.HeightMm is <= 0 || Cooling?.RadiatorSizeMm is <= 0 ||
+            Cooling?.MaxFanRpm is <= 0 || InvalidList(Cooling?.SupportedSockets))
+            yield return new("Invalid cooling specifications.", [nameof(Cooling)]);
+        if (InvalidText(Motherboard?.FormFactor))
+            yield return new("Invalid form factor.", [nameof(Motherboard)]);
+        if (Memory?.CasLatency is <= 0)
+            yield return new("CAS latency must be positive.", [nameof(Memory)]);
+
         var socket = Cpu?.Socket ?? Motherboard?.Socket;
         if (socket != null && (string.IsNullOrWhiteSpace(socket) || socket.Length > 32))
             yield return new("Use a socket code of 1–32 characters or null.", [Cpu != null ? nameof(Cpu) : nameof(Motherboard)]);
     }
 
-    public void ApplyTo(Component component)
+    private static bool InvalidText(string? value, int max = 40) =>
+        value != null && (string.IsNullOrWhiteSpace(value) || value.Length > max);
+
+    private static bool InvalidList(string[]? values) =>
+        values != null && (values.Length is 0 or > 32 || values.Any(x => x == null || InvalidText(x)));
+
+    public void ApplyFacts(Component component)
     {
         component.Name = Name.Trim();
-        component.BrandId = BrandId;
+        component.Gpu = Gpu;
+        component.PowerSupply = PowerSupply;
+        component.Storage = Storage;
+        component.Case = Case;
+        component.Cooling = Cooling;
         component.Category = Category;
         component.Price = Price;
         component.Cpu = Cpu is null ? null : Cpu with { Socket = Cpu.Socket?.Trim().ToUpperInvariant() };

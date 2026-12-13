@@ -654,6 +654,21 @@ export interface components {
             id: number;
             name: string;
         };
+        CaseSpecifications: {
+            caseType: null | string;
+            motherboardFormFactors: null | string[];
+            /** Format: double */
+            maxGpuLengthMm: null | number;
+            /** Format: int32 */
+            maxCpuCoolerHeightMm: null | number;
+            /** Format: int32 */
+            maxPsuLengthMm: null | number;
+            /** Format: int32 */
+            maxFrontRadiatorMm: null | number;
+            /** Format: int32 */
+            maxTopRadiatorMm: null | number;
+            clearanceNote: null | string;
+        };
         CatalogItem: {
             /** Format: int32 */
             id: number;
@@ -665,6 +680,24 @@ export interface components {
             cpu: null | components["schemas"]["CpuSpecifications"];
             motherboard: null | components["schemas"]["MotherboardSpecifications"];
             memory: null | components["schemas"]["MemorySpecifications"];
+            gpu: null | components["schemas"]["GpuSpecifications"];
+            storage: null | components["schemas"]["StorageSpecifications"];
+            powerSupply: null | components["schemas"]["PowerSupplySpecifications"];
+            case: null | components["schemas"]["CaseSpecifications"];
+            cooling: null | components["schemas"]["CoolingSpecifications"];
+            origin: null | components["schemas"]["CatalogOrigin"];
+            image: null | components["schemas"]["ProductImage"];
+        };
+        CatalogOrigin: {
+            externalId: string;
+            productUrl: string;
+            datasetUrl: string;
+            specificationSourceUrl: null | string;
+            referencePriceSourceUrl: null | string;
+            /** Format: date */
+            referencePriceDate: null | string;
+            /** @default false */
+            isLocallyEdited: boolean;
         };
         CatalogPage: {
             items: components["schemas"]["CatalogItem"][];
@@ -678,18 +711,32 @@ export interface components {
         /** @enum {unknown} */
         ComponentCategory: "Cpu" | "Gpu" | "Motherboard" | "Memory" | "Storage" | "PowerSupply" | "Case" | "Cooling";
         ComponentInput: {
-            name: string;
             /** Format: int32 */
             brandId: number;
+            name: string;
             category: components["schemas"]["ComponentCategory"];
             /** Format: double */
             price?: null | number;
             cpu?: null | components["schemas"]["CpuSpecifications"];
             motherboard?: null | components["schemas"]["MotherboardSpecifications"];
             memory?: null | components["schemas"]["MemorySpecifications"];
+            gpu?: null | components["schemas"]["GpuSpecifications"];
+            storage?: null | components["schemas"]["StorageSpecifications"];
+            powerSupply?: null | components["schemas"]["PowerSupplySpecifications"];
+            case?: null | components["schemas"]["CaseSpecifications"];
+            cooling?: null | components["schemas"]["CoolingSpecifications"];
         };
         /** @enum {unknown} */
         ComponentSort: "NameAsc" | "NameDesc" | "PriceAsc" | "PriceDesc";
+        CoolingSpecifications: {
+            supportedSockets: null | string[];
+            /** Format: int32 */
+            heightMm: null | number;
+            /** Format: int32 */
+            radiatorSizeMm: null | number;
+            /** Format: int32 */
+            maxFanRpm: null | number;
+        };
         CpuSpecifications: {
             socket: null | string;
             /** Format: int32 */
@@ -706,6 +753,15 @@ export interface components {
             userName: string;
             roles: string[];
         };
+        GpuSpecifications: {
+            chipset: null | string;
+            /** Format: int32 */
+            memoryGB: null | number;
+            /** Format: int32 */
+            lengthMm: null | number;
+            /** Format: int32 */
+            referenceBoardPowerWatts: null | number;
+        };
         HealthResponse: {
             status: string;
         };
@@ -719,6 +775,8 @@ export interface components {
             capacityPerModuleGiB: null | number;
             /** Format: int32 */
             speedMTs: null | number;
+            /** Format: int32 */
+            casLatency?: null | number;
         };
         MotherboardSpecifications: {
             socket: null | string;
@@ -727,6 +785,18 @@ export interface components {
             memorySlots: null | number;
             /** Format: int32 */
             maxMemoryGiB: null | number;
+            formFactor?: null | string;
+        };
+        PowerSupplySpecifications: {
+            /** Format: int32 */
+            wattageWatts: null | number;
+            formFactor: null | string;
+            efficiency: null | string;
+            modularity: null | string;
+            /** Format: int32 */
+            pcieSixPlusTwoPinCount: null | number;
+            /** Format: int32 */
+            pcieSixteenPinCount: null | number;
         };
         ProblemDetails: {
             type?: null | string;
@@ -735,6 +805,29 @@ export interface components {
             status?: null | number;
             detail?: null | string;
             instance?: null | string;
+        };
+        ProductImage: {
+            path: string;
+            sourceUrl: string;
+            /** Format: int32 */
+            widthPx: number;
+            /** Format: int32 */
+            heightPx: number;
+            /** Format: int32 */
+            bytes: number;
+            sha256: string;
+            originalSha256: string;
+            /** Format: int32 */
+            backgroundThreshold: number;
+        };
+        StorageSpecifications: {
+            /** Format: int32 */
+            capacityGB: null | number;
+            interface: null | string;
+            formFactor: null | string;
+            driveType: null | string;
+            /** Format: int32 */
+            spindleRpm: null | number;
         };
         ValidationProblemDetails: {
             type?: null | string;

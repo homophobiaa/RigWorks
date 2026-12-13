@@ -44,6 +44,7 @@ public sealed class ComponentConfiguration : IEntityTypeConfiguration<Component>
                 table.HasCheckConstraint("CK_Board_MaxMemoryGiB", "[MaxMemoryGiB] > 0");
                 table.HasCheckConstraint("CK_Board_MemoryGeneration", "[MemoryGeneration] IN ('Ddr3','Ddr4','Ddr5')");
             });
+            board.Property(x => x.FormFactor).HasMaxLength(40);
             board.Property(x => x.Socket).HasMaxLength(32);
             board.Property(x => x.MemoryGeneration).HasConversion<string>().HasMaxLength(16).IsUnicode(false);
         });
@@ -57,6 +58,47 @@ public sealed class ComponentConfiguration : IEntityTypeConfiguration<Component>
                 table.HasCheckConstraint("CK_Memory_SpeedMTs", "[SpeedMTs] > 0");
             });
             memory.Property(x => x.Generation).HasConversion<string>().HasMaxLength(16).IsUnicode(false);
+        });
+
+        builder.OwnsOne(c => c.Gpu, spec =>
+        {
+            spec.ToTable("GpuSpecifications");
+            spec.Property(x => x.Chipset).HasMaxLength(100);
+        });
+        builder.OwnsOne(c => c.Storage, spec =>
+        {
+            spec.ToTable("StorageSpecifications");
+            spec.Property(x => x.Interface).HasMaxLength(80);
+            spec.Property(x => x.FormFactor).HasMaxLength(40);
+            spec.Property(x => x.DriveType).HasMaxLength(40);
+        });
+        builder.OwnsOne(c => c.PowerSupply, spec =>
+        {
+            spec.ToTable("PowerSupplySpecifications");
+            spec.Property(x => x.FormFactor).HasMaxLength(40);
+            spec.Property(x => x.Modularity).HasMaxLength(40);
+            spec.Property(x => x.Efficiency).HasMaxLength(40);
+        });
+        builder.OwnsOne(c => c.Case, spec =>
+        {
+            spec.ToTable("CaseSpecifications");
+            spec.Property(x => x.CaseType).HasMaxLength(60);
+            spec.Property(x => x.MaxGpuLengthMm).HasPrecision(7, 2);
+            spec.Property(x => x.ClearanceNote).HasMaxLength(500);
+        });
+        builder.OwnsOne(c => c.Cooling, spec => spec.ToTable("CoolingSpecifications"));
+        builder.OwnsOne(c => c.Image, image =>
+        {
+            image.ToTable("ProductImages");
+            image.Property(x => x.Path).HasMaxLength(160);
+            image.Property(x => x.Sha256).HasMaxLength(64).IsUnicode(false);
+            image.Property(x => x.OriginalSha256).HasMaxLength(64).IsUnicode(false);
+        });
+        builder.OwnsOne(c => c.Origin, origin =>
+        {
+            origin.ToTable("CatalogOrigins");
+            origin.Property(x => x.ExternalId).HasMaxLength(100).UseCollation("Latin1_General_100_BIN2");
+            origin.HasIndex(x => x.ExternalId).IsUnique();
         });
     }
 }

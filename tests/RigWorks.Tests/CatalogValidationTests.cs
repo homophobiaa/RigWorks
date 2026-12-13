@@ -11,6 +11,29 @@ public sealed class CatalogValidationTests
         Validator.TryValidateObject(value, new ValidationContext(value), new List<ValidationResult>(), true);
 
     [Fact]
+    public void Hardware_dimensions_lists_and_connectors_are_validated()
+    {
+        static ComponentInput Sample(CaseSpecifications specs) => new()
+        {
+            BrandId = 1, Name = "Case", Category = ComponentCategory.Case, Case = specs
+        };
+        var spec = new CaseSpecifications(null, ["Mini ITX"], 300.5m, null, null, null, null, null);
+        Assert.True(Valid(Sample(spec)));
+        Assert.False(Valid(Sample(spec with { MaxGpuLengthMm = 1.234m })));
+        Assert.False(Valid(Sample(spec with { MotherboardFormFactors = [" "] })));
+        Assert.False(Valid(new ComponentInput
+        {
+            BrandId = 1, Name = "PSU", Category = ComponentCategory.PowerSupply,
+            PowerSupply = new(750, "ATX", null, null, -1, null)
+        }));
+        Assert.False(Valid(new ComponentInput
+        {
+            BrandId = 1, Name = "GPU", Category = ComponentCategory.Gpu,
+            Cooling = new(["AM5"], 100, null, null)
+        }));
+    }
+
+    [Fact]
     public void Query_requires_ordered_prices_and_bounded_pages()
     {
         Assert.True(Valid(new CatalogQuery { MinPrice = 0, MaxPrice = 0, PageSize = 100 }));

@@ -6,7 +6,9 @@ namespace RigWorks.Application.Catalog;
 public sealed record BrandSummary(int Id, string Name);
 
 public sealed record CatalogItem(int Id, string Name, BrandSummary Brand, ComponentCategory Category,
-    decimal? Price, CpuSpecifications? Cpu, MotherboardSpecifications? Motherboard, MemorySpecifications? Memory);
+    decimal? Price, CpuSpecifications? Cpu, MotherboardSpecifications? Motherboard, MemorySpecifications? Memory,
+    GpuSpecifications? Gpu, StorageSpecifications? Storage, PowerSupplySpecifications? PowerSupply,
+    CaseSpecifications? Case, CoolingSpecifications? Cooling, CatalogOrigin? Origin, ProductImage? Image);
 
 public sealed record CatalogPage(IReadOnlyList<CatalogItem> Items, int Page, int PageSize, int TotalCount);
 

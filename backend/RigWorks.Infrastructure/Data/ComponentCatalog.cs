@@ -15,7 +15,8 @@ public sealed class ComponentCatalog(RigWorksDbContext db) : IComponentCatalog
 
     private static IQueryable<CatalogItem> Project(IQueryable<Component> query) =>
         query.AsNoTracking().Select(c => new CatalogItem(c.Id, c.Name,
-            new BrandSummary(c.BrandId, c.Brand.Name), c.Category, c.Price, c.Cpu, c.Motherboard, c.Memory));
+            new BrandSummary(c.BrandId, c.Brand.Name), c.Category, c.Price, c.Cpu, c.Motherboard, c.Memory,
+            c.Gpu, c.Storage, c.PowerSupply, c.Case, c.Cooling, c.Origin, c.Image));
 
     public Task<CatalogItem?> FindAsync(int id, CancellationToken ct) =>
         Project(db.Components.Where(c => c.Id == id)).SingleOrDefaultAsync(ct);
@@ -58,6 +59,17 @@ public sealed class ComponentCatalog(RigWorksDbContext db) : IComponentCatalog
     {
         var component = await db.Components.SingleOrDefaultAsync(c => c.Id == id, ct);
         if (component is null) return null;
+        if (component.Origin is { } source)
+        {
+            // Keep the import key reserved. Never attribute a manual revision to the dataset.
+            if (component.BrandId != input.BrandId || component.Category != input.Category ||
+                component.Name != input.Name.Trim()) component.Image = null;
+            component.Origin = source with
+            {
+                IsLocallyEdited = true, SpecificationSourceUrl = null,
+                ReferencePriceDate = null, ReferencePriceSourceUrl = null
+            };
+        }
         input.ApplyTo(component);
         await db.SaveChangesAsync(ct);
         return await FindAsync(id, ct);
