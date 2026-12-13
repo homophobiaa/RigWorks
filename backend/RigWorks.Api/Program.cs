@@ -64,6 +64,19 @@ builder.Services.AddAntiforgery(options =>
 
 var app = builder.Build();
 
+if (args.Contains("--import-catalog"))
+{
+    if (!app.Environment.IsDevelopment() || args.Contains("--seed-catalog"))
+        throw new InvalidOperationException("Run the catalog import separately in Development.");
+
+    await using var scope = app.Services.CreateAsyncScope();
+    var result = await CatalogImport.RunAsync(scope.ServiceProvider.GetRequiredService<RigWorksDbContext>(),
+        Path.Combine(app.Environment.ContentRootPath, "../../catalog/products.json"),
+        app.Environment.WebRootPath, args.Contains("--remove-samples"));
+    app.Logger.LogInformation("Catalog import {Result}", result);
+    return;
+}
+
 if (args.Contains("--seed-catalog"))
 {
     if (!app.Environment.IsDevelopment())
@@ -78,6 +91,7 @@ if (args.Contains("--seed-catalog"))
 app.UseExceptionHandler();
 app.UseStatusCodePages();
 app.UseHttpsRedirection();
+app.UseStaticFiles();
 app.UseAuthentication();
 app.UseAuthorization();
 

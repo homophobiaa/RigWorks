@@ -6,25 +6,76 @@ namespace RigWorks.Infrastructure.Data;
 
 public static class DevelopmentCatalog
 {
+    private static readonly string[] Names = ["Sample Brand Alpha", "Sample Brand Beta", "Sample Brand Gamma"];
+
     // Fictional teaching data. No product, socket or price is a manufacturer claim.
     public static async Task<int> SeedAsync(RigWorksDbContext db, CancellationToken ct = default)
     {
-        string[] names = ["Sample Brand Alpha", "Sample Brand Beta", "Sample Brand Gamma"];
-        var brands = await db.Brands.Where(b => names.Contains(b.Name))
+        var brands = await db.Brands.Where(b => Names.Contains(b.Name))
             .ToDictionaryAsync(b => b.Name, StringComparer.OrdinalIgnoreCase, ct);
-        foreach (var name in names)
+        foreach (var name in Names)
             brands.TryAdd(name, new Brand { Name = name });
 
-        var existing = await db.Components.Where(c => names.Contains(c.Brand.Name))
+        var existing = await db.Components.Where(c => Names.Contains(c.Brand.Name))
             .Select(c => new { Brand = c.Brand.Name, c.Name }).ToListAsync(ct);
         var added = 0;
+        foreach (var component in Fixtures(brands))
+        {
+            if (existing.Any(x => x.Brand == component.Brand.Name && x.Name == component.Name)) continue;
+            db.Components.Add(component);
+            added++;
+        }
+        await db.SaveChangesAsync(ct);
+        return added;
+    }
+
+    internal static async Task<int> RemoveFixturesAsync(RigWorksDbContext db, CancellationToken ct)
+    {
+        var brands = await db.Brands.Where(b => Names.Contains(b.Name))
+            .Include(b => b.Components).ToListAsync(ct);
+        if (brands.Count == 0) return 0;
+
+        // Fail closed if a subsequent migration introduces references such as build items.
+        var dependencies = await db.Database.SqlQueryRaw<int>("""
+            SELECT COUNT(*) AS [Value] FROM sys.foreign_keys
+            WHERE (referenced_object_id = OBJECT_ID('dbo.Components')
+                AND OBJECT_NAME(parent_object_id) NOT IN
+                    ('CpuSpecifications', 'MemorySpecifications', 'MotherboardSpecifications',
+                     'CaseSpecifications', 'GpuSpecifications', 'PowerSupplySpecifications',
+                     'StorageSpecifications', 'CoolingSpecifications', 'ProductImages', 'CatalogOrigins'))
+                OR (referenced_object_id = OBJECT_ID('dbo.Brands')
+                    AND parent_object_id <> OBJECT_ID('dbo.Components'))
+            """).SingleAsync(ct);
+        if (dependencies != 0)
+            throw new InvalidOperationException("Check new catalog references before removing fixtures.");
+
+        var originals = Fixtures(Names.ToDictionary(name => name, name => new Brand { Name = name }))
+            .ToDictionary(c => (c.Brand.Name, c.Name));
+        var removed = 0;
+        foreach (var brand in brands)
+        {
+            var matches = brand.Components.Where(c =>
+                originals.TryGetValue((brand.Name, c.Name), out var fixture) &&
+                c.Price == fixture.Price && c.Category == fixture.Category &&
+                c.Cpu == fixture.Cpu && c.Motherboard == fixture.Motherboard && c.Memory == fixture.Memory &&
+                c.Cooling == null && c.Case == null && c.Gpu == null && c.Storage == null &&
+                c.PowerSupply == null && c.Image == null && c.Origin == null).ToList();
+            var removeBrand = matches.Count > 0 && matches.Count == brand.Components.Count;
+            db.Components.RemoveRange(matches);
+            if (removeBrand) db.Brands.Remove(brand);
+            removed += matches.Count;
+        }
+        return removed;
+    }
+
+    private static IEnumerable<Component> Fixtures(Dictionary<string, Brand> brands)
+    {
         foreach (var category in Enum.GetValues<ComponentCategory>())
         {
             for (var index = 0; index < 5; index++)
             {
-                var brand = brands[names[index % names.Length]];
+                var brand = brands[Names[index % Names.Length]];
                 var name = $"Sample {category} {(char)('A' + index)}";
-                if (existing.Any(x => x.Brand == brand.Name && x.Name == name)) continue;
 
                 var component = new Component
                 {
@@ -45,12 +96,9 @@ public static class DevelopmentCatalog
                         component.Memory = Kits[index];
                         break;
                 }
-                db.Components.Add(component);
-                added++;
+                yield return component;
             }
         }
-        await db.SaveChangesAsync(ct);
-        return added;
     }
 
     private static readonly CpuSpecifications[] Processors =
