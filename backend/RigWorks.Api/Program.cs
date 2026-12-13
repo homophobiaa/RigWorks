@@ -1,19 +1,39 @@
+using System.Text.Json;
 using System.Text.Json.Serialization;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.ModelBinding.Metadata;
+using Microsoft.OpenApi;
+using RigWorks.Api;
 using RigWorks.Infrastructure;
+using RigWorks.Infrastructure.Identity;
 
 var builder = WebApplication.CreateBuilder(args);
 
 // MVC's antiforgery filter is registered by ViewFeatures. No views are served.
 builder.Services.AddMvcCore().AddViews();
 builder.Services.AddControllers(options =>
-    options.Filters.Add(new AutoValidateAntiforgeryTokenAttribute()))
-    .AddJsonOptions(options =>
-        options.JsonSerializerOptions.Converters.Add(new JsonStringEnumConverter()));
+{
+    options.Filters.Add(new AutoValidateAntiforgeryTokenAttribute());
+    // Run before MVC replaces the antiforgery result with a generic client error.
+    options.Filters.Add<AntiforgeryProblemFilter>(int.MinValue);
+    options.ModelMetadataDetailsProviders.Add(new SystemTextJsonValidationMetadataProvider());
+}).AddJsonOptions(options => ConfigureJson(options.JsonSerializerOptions));
+// The OpenAPI generator uses HTTP JSON options separately from MVC.
+builder.Services.ConfigureHttpJsonOptions(options => ConfigureJson(options.SerializerOptions));
 builder.Services.AddProblemDetails();
-builder.Services.AddOpenApi();
+builder.Services.AddOpenApi(options => options.AddOperationTransformer((operation, _, _) =>
+{
+    // MVC binds query keys case-insensitively. Publish the same casing as our JSON properties.
+    foreach (var parameter in operation.Parameters?.OfType<OpenApiParameter>() ?? [])
+    {
+        if (parameter.In == ParameterLocation.Query && parameter.Name is { } name)
+            parameter.Name = JsonNamingPolicy.CamelCase.ConvertName(name);
+    }
+    return Task.CompletedTask;
+}));
 builder.Services.AddInfrastructure(builder.Configuration);
-builder.Services.AddAuthorization();
+builder.Services.AddAuthorizationBuilder()
+    .AddPolicy("ManageCatalog", policy => policy.RequireRole(RigWorksRoles.CatalogEditor, RigWorksRoles.Admin));
 builder.Services.ConfigureApplicationCookie(options =>
 {
     options.Cookie.Name = "RigWorks.Auth";
@@ -56,6 +76,12 @@ if (app.Environment.IsDevelopment())
 
 app.MapControllers();
 app.Run();
+
+static void ConfigureJson(JsonSerializerOptions options)
+{
+    options.NumberHandling = JsonNumberHandling.Strict;
+    options.Converters.Add(new JsonStringEnumConverter(allowIntegerValues: false));
+}
 
 // Allows WebApplicationFactory to exercise the actual HTTP pipeline.
 public partial class Program;
