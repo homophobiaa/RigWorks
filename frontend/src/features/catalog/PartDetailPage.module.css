@@ -21,7 +21,7 @@
 }
 
 .detail { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: var(--spacing-xl); align-items: start; }
-.detail > :first-child { position: sticky; top: calc(var(--components-top-nav-height) + var(--spacing-lg)); aspect-ratio: 4 / 3; }
+.detail > :first-child { position: sticky; top: calc(var(--components-top-nav-height) + var(--spacing-lg)); }
 .info { display: grid; gap: var(--spacing-lg); min-width: 0; }
 
 .header { display: grid; gap: var(--spacing-xs); }
@@ -56,6 +56,31 @@
 .specRow dd.unknown { color: var(--colors-ink-subtle); }
 .note { composes: caption from '../../styles/type.module.css'; color: var(--colors-ink-subtle); }
 
+.sources { display: grid; }
+.sources li + li { border-top: 1px solid var(--colors-hairline); }
+.source {
+  composes: bodySm from '../../styles/type.module.css';
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--spacing-xxs) var(--spacing-md);
+  padding: var(--components-spec-row-padding);
+  color: var(--colors-ink-subtle);
+  transition: color var(--motion-duration-quick) var(--motion-easing-productive-standard);
+}
+.sourceHost { display: inline-flex; align-items: center; gap: var(--spacing-xxs); color: var(--colors-ink); overflow-wrap: anywhere; }
+.sourceHost svg {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  color: var(--colors-ink-subtle);
+  transition: transform var(--motion-duration-short) var(--motion-easing-productive-standard);
+}
+@media (hover: hover) and (pointer: fine) {
+  .source:hover { color: var(--colors-ink); }
+  .source:hover .sourceHost svg { transform: translate(2px, -2px); color: var(--colors-ink); }
+}
+
 .builderNote {
   display: flex;
   gap: var(--spacing-sm);
@@ -81,5 +106,6 @@
 
 @media (max-width: 899px) {
   .detail { grid-template-columns: minmax(0, 1fr); gap: var(--spacing-lg); }
-  .detail > :first-child { position: static; aspect-ratio: 16 / 9; }
+  /* Relative, not static: the plate still anchors its own label and corner marks. */
+  .detail > :first-child { position: relative; top: auto; aspect-ratio: 4 / 3; }
 }

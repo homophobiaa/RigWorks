@@ -44,3 +44,4 @@
 @media (pointer: coarse) {
   .link { min-height: 36px; }
 }
+.credit { color: var(--colors-ink-muted); text-decoration: underline; text-underline-offset: 3px; }

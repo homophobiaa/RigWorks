@@ -1,17 +1,19 @@
 import { Link, useLocation, useParams } from 'react-router'
 import { motion } from 'motion/react'
-import { ChevronLeft, ChevronRight, PackageSearch, Wrench } from 'lucide-react'
+import { ArrowUpRight, ChevronLeft, ChevronRight, PackageSearch, Wrench } from 'lucide-react'
 import { ButtonLink } from '../../components/Button/Button'
 import { Skeleton } from '../../components/Skeleton/Skeleton'
 import { StatusBadge } from '../../components/StatusBadge/StatusBadge'
 import { ErrorState, StateMessage } from '../../components/StateMessage/StateMessage'
 import { useDocumentTitle } from '../../hooks/useDocumentTitle'
 import { useResource } from '../../hooks/useResource'
+import { formatDate } from '../../lib/format'
 import { productiveGroupVariants, productiveItemVariants } from '../../lib/transitions'
 import { fetchCatalogPage, fetchComponent } from './catalogApi'
 import { CATEGORIES, type CatalogItem } from './categories'
 import { PartCard, PartImage, PartPrice } from './PartCard'
-import { specsFor } from './specs'
+import { referencePriceDate, sourcesFor } from './origin'
+import { specNotesFor, specsFor } from './specs'
 import layout from '../../app/AppLayout.module.css'
 import styles from './PartDetailPage.module.css'
 
@@ -23,6 +25,44 @@ function SpecRow({ label, value }: { label: string; value: string | null }) {
       <dt>{label}</dt>
       {value === null ? <dd className={styles.unknown}>Not recorded</dd> : <dd>{value}</dd>}
     </div>
+  )
+}
+
+/** Where the listing, specifications, price and image were taken from. */
+function Sources({ item }: { item: CatalogItem }) {
+  const sources = sourcesFor(item)
+  if (sources.length === 0) {
+    return (
+      <section className={styles.panel} aria-labelledby="sources-title">
+        <h2 id="sources-title">Sources</h2>
+        <p className={styles.note}>No source is recorded for this part. It may have been entered by hand.</p>
+      </section>
+    )
+  }
+  return (
+    <section className={styles.panel} aria-labelledby="sources-title">
+      <h2 id="sources-title">Sources</h2>
+      {item.origin?.isLocallyEdited && (
+        <p className={styles.note}>
+          This part was edited in RigWorks after it was imported, so the links below describe the
+          original listing and may not match the current values.
+        </p>
+      )}
+      <ul className={styles.sources}>
+        {sources.map((source) => (
+          <li key={source.label}>
+            <a className={styles.source} href={source.url} target="_blank" rel="noopener noreferrer">
+              <span>{source.label}</span>
+              <span className={styles.sourceHost}>{source.host} <ArrowUpRight aria-hidden="true" /></span>
+              <span className="visually-hidden">(opens in a new tab)</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+      <p className={styles.note}>
+        Sources are third-party pages and can change after the snapshot. Product photographs belong to their owners.
+      </p>
+    </section>
   )
 }
 
@@ -113,6 +153,8 @@ export function PartDetailPage() {
 
   const category = CATEGORIES[item.category]
   const specs = specsFor(item)
+  const notes = specNotesFor(item)
+  const priceDate = referencePriceDate(item)
   return (
     <div className={`${layout.container} ${styles.page}`}>
       <nav className={styles.breadcrumb} aria-label="Breadcrumb">
@@ -122,14 +164,13 @@ export function PartDetailPage() {
       </nav>
 
       <article className={styles.detail}>
-        <PartImage item={item} large />
+        <PartImage item={item} size="large" eager alt={`${item.brand.name} ${item.name}`} />
         <motion.div className={styles.info} variants={productiveGroupVariants} initial="hidden" animate="shown">
           <motion.header className={styles.header} variants={productiveItemVariants}>
             <p className={styles.meta}>{item.brand.name}</p>
             <h1 className={styles.name}>{item.name}</h1>
             <div className={styles.badges}>
               <StatusBadge>{category.singular}</StatusBadge>
-              <StatusBadge>Sample data</StatusBadge>
             </div>
           </motion.header>
 
@@ -138,7 +179,9 @@ export function PartDetailPage() {
             <p className={styles.priceNote}>
               {item.price === null
                 ? 'No price is recorded for this part. It is not treated as free anywhere in RigWorks.'
-                : 'Entered catalog price in EUR, not a live retail offer.'}
+                : priceDate
+                  ? `Reference price in EUR from a dataset published on ${formatDate(priceDate)}. It is not a live price and says nothing about availability.`
+                  : 'Entered catalog price in EUR. It is not a live price and says nothing about availability.'}
             </p>
           </motion.div>
 
@@ -159,7 +202,10 @@ export function PartDetailPage() {
                 “Not recorded” means the catalog has no value for that fact. It is unknown, not zero.
               </p>
             )}
+            {notes.map((note) => <p key={note} className={styles.note}>{note}</p>)}
           </motion.section>
+
+          <motion.div variants={productiveItemVariants}><Sources item={item} /></motion.div>
 
           <motion.aside className={styles.builderNote} variants={productiveItemVariants}>
             <Wrench aria-hidden="true" />

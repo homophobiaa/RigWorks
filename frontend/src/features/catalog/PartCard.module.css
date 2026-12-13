@@ -19,13 +19,14 @@
   a.card:hover .more { color: var(--colors-ink); }
   a.card:hover .more svg { opacity: 1; transform: none; }
   a.card:hover .image { color: var(--colors-ink-subtle); }
+  a.card:hover .photo { transform: scale(1.04); }
   a.card:hover .image > :first-child { opacity: 1; }
   a.card .more svg { opacity: 0; transform: translateX(-4px); }
   a.card .image > :first-child { opacity: 0; }
 }
 a.card:active { transform: none; }
 
-.image, .imageLarge {
+.image, .imageLarge, .imageBare {
   position: relative;
   display: flex;
   align-items: center;
@@ -48,10 +49,39 @@ a.card:active { transform: none; }
 }
 .plateCode { left: var(--spacing-md); }
 .plateNote { right: var(--spacing-md); }
-.image { aspect-ratio: 2 / 1; border-bottom: 1px solid var(--colors-hairline); }
-.image svg { width: 44px; height: 44px; }
-.imageLarge { aspect-ratio: 4 / 3; border: 1px solid var(--colors-hairline); border-radius: var(--rounded-lg); }
-.imageLarge svg { width: 96px; height: 96px; }
+.image { aspect-ratio: 4 / 3; border-bottom: 1px solid var(--colors-hairline); }
+.image .glyph { width: 44px; height: 44px; }
+.imageLarge { aspect-ratio: 1; border: 1px solid var(--colors-hairline); border-radius: var(--rounded-lg); overflow: hidden; }
+.imageLarge .glyph { width: 96px; height: 96px; }
+.imageBare { background: none; aspect-ratio: 1; }
+.imageBare .glyph { width: 40%; height: 40%; }
+
+/*
+ * With a photograph the plate becomes a lit stage: a soft neutral light from
+ * above so dark hardware separates from the graphite, over the same grid.
+ */
+.image[data-photo='true'], .imageLarge[data-photo='true'] {
+  background:
+    radial-gradient(62% 58% at 50% 40%, rgb(from var(--colors-ink) r g b / 0.13), transparent 74%),
+    linear-gradient(var(--colors-hairline) 1px, transparent 1px) 0 0 / 24px 24px,
+    linear-gradient(90deg, var(--colors-hairline) 1px, transparent 1px) 0 0 / 24px 24px,
+    var(--colors-canvas);
+}
+/* The whole product stays visible: contained, never cropped. */
+.photo {
+  width: 100%;
+  height: 100%;
+  padding: 6%;
+  object-fit: contain;
+  opacity: 0;
+  user-select: none;
+  transition:
+    opacity var(--motion-duration-standard) var(--motion-easing-productive-enter),
+    transform var(--motion-duration-standard) var(--motion-easing-productive-standard);
+}
+.photo[data-loaded='true'] { opacity: 1; }
+.imageLarge .photo { padding: 8%; }
+.imageBare .photo { padding: 0; }
 
 .body { flex: 1; display: flex; flex-direction: column; gap: var(--spacing-xs); padding: var(--components-part-card-padding); padding-bottom: var(--spacing-sm); }
 .meta { composes: caption from '../../styles/type.module.css'; color: var(--colors-ink-subtle); }
@@ -67,7 +97,17 @@ a.card:active { transform: none; }
   border-top: 1px solid var(--colors-hairline);
 }
 .spec dt { color: var(--colors-ink-subtle); }
-.spec dd { color: var(--colors-ink); font-variant-numeric: tabular-nums; text-align: right; overflow-wrap: anywhere; }
+/* Values stay on one line so a figure never separates from its unit. */
+.spec dd {
+  flex: none;
+  max-width: 62%;
+  color: var(--colors-ink);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
 .specs > span { margin: var(--spacing-xxs) 0; }
 .noSpecs { composes: bodySm from '../../styles/type.module.css'; margin-top: var(--spacing-xxs); color: var(--colors-ink-subtle); }
 
@@ -85,6 +125,8 @@ a.card:active { transform: none; }
   font-variant-numeric: tabular-nums;
 }
 .priceLarge { composes: headline from '../../styles/type.module.css'; font-variant-numeric: tabular-nums; }
+.priceTag { display: grid; gap: 2px; }
+.priceRef { composes: annotation from '../../styles/type.module.css'; font-size: var(--typography-caption-font-size); color: var(--colors-ink-subtle); white-space: nowrap; }
 .priceUnknown { color: var(--colors-ink-subtle); font-weight: var(--typography-body-font-weight); }
 .price.priceUnknown { font-size: var(--typography-body-font-size); }
 .more {
@@ -93,6 +135,7 @@ a.card:active { transform: none; }
   align-items: center;
   gap: var(--spacing-xxs);
   color: var(--colors-ink-subtle);
+  white-space: nowrap;
   transition: color var(--motion-duration-quick) var(--motion-easing-productive-standard);
 }
 .more svg {

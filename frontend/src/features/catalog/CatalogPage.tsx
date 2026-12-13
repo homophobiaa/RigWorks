@@ -72,7 +72,7 @@ export function CatalogPage() {
         <h1>{category ? category.label : 'All parts'}</h1>
         <p className={styles.intro}>
           {category ? category.description : 'Every part RigWorks knows about, across all eight hardware categories.'}
-          {' '}The current catalog is fictional sample data.
+          {' '}Prices are dated EUR references, not live offers.
         </p>
       </header>
 

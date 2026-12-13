@@ -20,3 +20,12 @@ export const formatQuantity = (value: number, unitLabel: string) =>
 /** "1 part" / "40 parts", with the count locale-formatted. */
 export const formatCount = (count: number, singular: string, plural = `${singular}s`) =>
   `${formatNumber(count)} ${count === 1 ? singular : plural}`
+
+const dateFormatter = new Intl.DateTimeFormat(FORMAT_LOCALE, { dateStyle: 'long', timeZone: 'UTC' })
+const monthFormatter = new Intl.DateTimeFormat(FORMAT_LOCALE, { month: 'short', year: 'numeric', timeZone: 'UTC' })
+const isoDay = (iso: string) => new Date(`${iso.slice(0, 10)}T00:00:00Z`)
+
+/** "12 May 2026" from an ISO date. Dates are calendar days, so no time zone shift. */
+export const formatDate = (iso: string) => dateFormatter.format(isoDay(iso))
+/** "May 2026" from an ISO date, for compact labels. */
+export const formatMonth = (iso: string) => monthFormatter.format(isoDay(iso))

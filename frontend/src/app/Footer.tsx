@@ -46,7 +46,12 @@ export function Footer() {
       </div>
       <div className={`${layout.container} ${styles.legal}`}>
         <p>Diploma project · SoftUni Buditel, 2026–2027</p>
-        <p>The current catalog is fictional sample data. Prices are in EUR.</p>
+        <p>
+          Catalog data includes the{' '}
+          <a className={styles.credit} href="https://techfuelhq.com/tools/pc-builder/" target="_blank" rel="noopener noreferrer">TechFuel HQ PC Builder Parts Dataset</a>
+          {' '}(<a className={styles.credit} href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>).
+          Prices are dated EUR references, not live offers.
+        </p>
       </div>
     </footer>
   )
