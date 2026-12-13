@@ -1,4 +1,13 @@
 /* DESIGN.md typography roles. Compose these; never restate the values. */
+.displayHero {
+  font-family: var(--typography-display-hero-font-family);
+  font-size: clamp(40px, 7.4vw, var(--typography-display-hero-font-size));
+  font-weight: var(--typography-display-hero-font-weight);
+  font-stretch: var(--typography-display-hero-font-stretch);
+  line-height: var(--typography-display-hero-line-height);
+  letter-spacing: var(--typography-display-hero-letter-spacing);
+  overflow-wrap: break-word;
+}
 .displayXl {
   font-family: var(--typography-display-xl-font-family);
   font-size: clamp(36px, 7vw, var(--typography-display-xl-font-size));
@@ -83,4 +92,12 @@
   font-size: var(--typography-mono-font-size);
   font-weight: var(--typography-mono-font-weight);
   line-height: var(--typography-mono-line-height);
+}
+.annotation {
+  font-family: var(--typography-annotation-font-family);
+  font-size: var(--typography-annotation-font-size);
+  font-weight: var(--typography-annotation-font-weight);
+  line-height: var(--typography-annotation-line-height);
+  letter-spacing: var(--typography-annotation-letter-spacing);
+  text-transform: uppercase;
 }

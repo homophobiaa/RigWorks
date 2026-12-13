@@ -6,7 +6,14 @@ export const motionTokens = {
     "short": 0.15,
     "standard": 0.24,
     "emphasis": 0.4,
-    "atmosphere": 0.7
+    "atmosphere": 0.7,
+    "draw": 1.1,
+    "signal": 3.6,
+    "ambient": 16
+  },
+  "stagger": {
+    "productive": 0.03,
+    "showcase": 0.07
   },
   "easing": {
     "productiveStandard": [

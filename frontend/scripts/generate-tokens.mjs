@@ -36,14 +36,16 @@ for (const [name, component] of Object.entries(design.components)) {
 }
 
 const css = `/* Generated from .claude/DESIGN.md. Run npm run tokens:generate. */\n:root {\n${declarations.join('\n')}\n}\n`
+const camel = (key) => key.replace(/-([a-z])/g, (_, letter) => letter.toUpperCase())
 const seconds = (key) => Number.parseFloat(design.motion[key]) / 1000
 const bezier = (key) => design.motion[key].match(/[\d.]+/g).map(Number)
+const group = (prefix, convert) => Object.fromEntries(Object.keys(design.motion)
+  .filter((key) => key.startsWith(prefix))
+  .map((key) => [camel(key.slice(prefix.length)), convert(key)]))
 const motion = {
-  duration: Object.fromEntries(['instant', 'quick', 'short', 'standard', 'emphasis', 'atmosphere']
-    .map((key) => [key, seconds(`duration-${key}`)])),
-  easing: Object.fromEntries(['productive-standard', 'productive-enter', 'productive-exit',
-    'expressive-standard', 'expressive-enter', 'expressive-exit'].map((key) =>
-    [key.replace(/-([a-z])/g, (_, letter) => letter.toUpperCase()), bezier(`easing-${key}`)])),
+  duration: group('duration-', seconds),
+  stagger: group('stagger-', seconds),
+  easing: group('easing-', bezier),
 }
 const ts = `// Generated from .claude/DESIGN.md. Run npm run tokens:generate.\nexport const motionTokens = ${JSON.stringify(motion, null, 2)} as const\n`
 for (const [relative, content] of [['../src/styles/tokens.css', css], ['../src/lib/motion.ts', ts]]) {

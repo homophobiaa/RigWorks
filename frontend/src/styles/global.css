@@ -17,6 +17,15 @@
   src: url('@fontsource-variable/archivo/files/archivo-latin-wdth-normal.woff2') format('woff2');
 }
 
+/* JetBrains Mono carries the short technical annotations. */
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 100 800;
+  font-display: swap;
+  src: url('@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2') format('woff2');
+}
+
 :root {
   color-scheme: dark;
   font-family: var(--fonts-ui);
@@ -69,4 +78,32 @@ button { background: none; border: 0; padding: 0; cursor: pointer; }
     animation-iteration-count: 1 !important;
     scroll-behavior: auto !important;
   }
+}
+
+/*
+ * Page transitions (DESIGN.md Motion): the page content crossfades with a 6px
+ * rise, the navigation bar stays put, and a part's image plate travels from its
+ * card to the part page. Browsers without view transitions swap pages with the
+ * fade in AppLayout.module.css instead.
+ */
+::view-transition-old(root) {
+  animation: page-out var(--motion-duration-quick) var(--motion-easing-productive-exit) both;
+}
+::view-transition-new(root) {
+  animation: page-in var(--motion-duration-standard) var(--motion-easing-productive-enter) both;
+}
+::view-transition-old(top-nav) { display: none; }
+::view-transition-new(top-nav) { animation: none; }
+::view-transition-group(*) {
+  animation-duration: var(--motion-duration-standard);
+  animation-timing-function: var(--motion-easing-productive-standard);
+}
+@keyframes page-out {
+  to { opacity: 0; }
+}
+@keyframes page-in {
+  from { opacity: 0; transform: translateY(6px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
 }
