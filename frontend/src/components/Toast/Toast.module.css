@@ -1,0 +1,47 @@
+.region {
+  position: fixed;
+  z-index: 80;
+  right: var(--spacing-lg);
+  bottom: var(--spacing-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+  width: min(360px, calc(100vw - 2 * var(--spacing-md)));
+  pointer-events: none;
+}
+.toast {
+  composes: bodySm from '../../styles/type.module.css';
+  display: flex;
+  align-items: flex-start;
+  gap: var(--spacing-sm);
+  padding: var(--components-toast-padding);
+  border: 1px solid var(--colors-hairline-strong);
+  border-radius: var(--rounded-md);
+  background: var(--colors-surface-3);
+  box-shadow: var(--elevation-shadow-popover);
+  color: var(--colors-ink);
+  pointer-events: auto;
+}
+.success, .info { flex: none; display: flex; margin-top: 1px; }
+.success { color: var(--colors-semantic-success); }
+.info { color: var(--colors-semantic-info); }
+.success svg, .info svg { width: 16px; height: 16px; }
+.message { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.dismiss {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  margin: -3px -6px -3px 0;
+  border-radius: var(--rounded-xs);
+  color: var(--colors-ink-subtle);
+}
+.dismiss svg { width: 14px; height: 14px; }
+@media (hover: hover) and (pointer: fine) {
+  .dismiss:hover { background: var(--colors-surface-2); color: var(--colors-ink); }
+}
+@media (max-width: 479px) {
+  .region { right: var(--spacing-md); bottom: var(--spacing-md); }
+}

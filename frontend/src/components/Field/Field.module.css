@@ -1,0 +1,76 @@
+.field { display: grid; gap: var(--spacing-xs); min-width: 0; }
+.label {
+  composes: bodySm from '../../styles/type.module.css';
+  font-weight: var(--typography-button-font-weight);
+  color: var(--colors-ink-muted);
+}
+.hint { composes: caption from '../../styles/type.module.css'; color: var(--colors-ink-subtle); }
+
+.control { position: relative; display: flex; align-items: center; }
+.input {
+  composes: body from '../../styles/type.module.css';
+  width: 100%;
+  min-width: 0;
+  min-height: var(--components-text-input-min-height);
+  padding: var(--components-text-input-padding);
+  border: 1px solid var(--colors-control-border);
+  border-radius: var(--rounded-md);
+  background: var(--colors-surface-2);
+  color: var(--colors-ink);
+  transition: border-color var(--motion-duration-quick) var(--motion-easing-productive-standard);
+}
+.input::placeholder { color: var(--colors-ink-subtle); opacity: 1; }
+.input:focus-visible { border-color: var(--colors-primary); }
+.input[aria-invalid='true'] { border-color: var(--colors-semantic-danger); }
+.input:disabled {
+  cursor: not-allowed;
+  color: var(--colors-ink-tertiary);
+  background: var(--colors-surface-1);
+  border-color: var(--colors-hairline);
+}
+@media (hover: hover) and (pointer: fine) {
+  .input:hover:not(:disabled, :focus-visible, [aria-invalid='true']) { border-color: var(--colors-ink-subtle); }
+}
+/* Number fields show their value as text; the spin buttons add nothing. */
+.input[type='number'] { appearance: textfield; font-variant-numeric: tabular-nums; }
+.input[type='number']::-webkit-inner-spin-button,
+.input[type='number']::-webkit-outer-spin-button { appearance: none; margin: 0; }
+.input[type='search']::-webkit-search-cancel-button { appearance: none; }
+
+.withLeading { padding-left: 36px; }
+.withTrailing { padding-right: 44px; }
+.leading {
+  position: absolute;
+  left: var(--spacing-sm);
+  display: flex;
+  color: var(--colors-ink-subtle);
+  pointer-events: none;
+}
+.leading svg { width: 16px; height: 16px; }
+.trailing { position: absolute; right: var(--spacing-xxs); display: flex; }
+
+.iconButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--rounded-sm);
+  color: var(--colors-ink-subtle);
+  transition:
+    background-color var(--motion-duration-quick) var(--motion-easing-productive-standard),
+    color var(--motion-duration-quick) var(--motion-easing-productive-standard);
+}
+.iconButton svg { width: 16px; height: 16px; }
+@media (hover: hover) and (pointer: fine) {
+  .iconButton:hover { background: var(--colors-surface-3); color: var(--colors-ink); }
+}
+
+.message {
+  composes: bodySm from '../../styles/type.module.css';
+  display: flex;
+  gap: var(--spacing-xs);
+  align-items: flex-start;
+  color: var(--colors-semantic-danger);
+}
+.message svg { flex: none; width: 16px; height: 16px; margin-top: 1px; }

@@ -1,0 +1,12 @@
+.skeleton { display: block; max-width: 100%; background: var(--colors-surface-2); animation: pulse 1.6s var(--motion-easing-productive-standard) infinite alternate; }
+.sm { border-radius: var(--rounded-sm); }
+.md { border-radius: var(--rounded-md); }
+.lg { border-radius: var(--rounded-lg); }
+
+/* Opacity-free pulse between the two skeleton surfaces; static under reduced motion. */
+@keyframes pulse {
+  to { background: var(--colors-surface-3); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .skeleton { animation: none; }
+}

@@ -1,0 +1,86 @@
+/* DESIGN.md typography roles. Compose these; never restate the values. */
+.displayXl {
+  font-family: var(--typography-display-xl-font-family);
+  font-size: clamp(36px, 7vw, var(--typography-display-xl-font-size));
+  font-weight: var(--typography-display-xl-font-weight);
+  font-stretch: var(--typography-display-xl-font-stretch);
+  line-height: var(--typography-display-xl-line-height);
+  letter-spacing: var(--typography-display-xl-letter-spacing);
+  overflow-wrap: break-word;
+}
+.displayLg {
+  font-family: var(--typography-display-lg-font-family);
+  font-size: clamp(34px, 5.5vw, var(--typography-display-lg-font-size));
+  font-weight: var(--typography-display-lg-font-weight);
+  font-stretch: var(--typography-display-lg-font-stretch);
+  line-height: var(--typography-display-lg-line-height);
+  letter-spacing: var(--typography-display-lg-letter-spacing);
+  overflow-wrap: break-word;
+}
+.displayMd {
+  font-family: var(--typography-display-md-font-family);
+  font-size: clamp(28px, 4.5vw, var(--typography-display-md-font-size));
+  font-weight: var(--typography-display-md-font-weight);
+  font-stretch: var(--typography-display-md-font-stretch);
+  line-height: var(--typography-display-md-line-height);
+  letter-spacing: var(--typography-display-md-letter-spacing);
+  overflow-wrap: break-word;
+}
+.headline {
+  font-family: var(--typography-headline-font-family);
+  font-size: var(--typography-headline-font-size);
+  font-weight: var(--typography-headline-font-weight);
+  line-height: var(--typography-headline-line-height);
+  letter-spacing: var(--typography-headline-letter-spacing);
+}
+.cardTitle {
+  font-family: var(--typography-card-title-font-family);
+  font-size: var(--typography-card-title-font-size);
+  font-weight: var(--typography-card-title-font-weight);
+  line-height: var(--typography-card-title-line-height);
+  letter-spacing: var(--typography-card-title-letter-spacing);
+}
+.bodyLg {
+  font-size: var(--typography-body-lg-font-size);
+  font-weight: var(--typography-body-lg-font-weight);
+  line-height: var(--typography-body-lg-line-height);
+}
+.body {
+  font-size: var(--typography-body-font-size);
+  font-weight: var(--typography-body-font-weight);
+  line-height: var(--typography-body-line-height);
+}
+.bodySm {
+  font-size: var(--typography-body-sm-font-size);
+  font-weight: var(--typography-body-sm-font-weight);
+  line-height: var(--typography-body-sm-line-height);
+}
+.caption {
+  font-size: var(--typography-caption-font-size);
+  font-weight: var(--typography-caption-font-weight);
+  line-height: var(--typography-caption-line-height);
+}
+.button {
+  font-size: var(--typography-button-font-size);
+  font-weight: var(--typography-button-font-weight);
+  line-height: var(--typography-button-line-height);
+}
+.eyebrow {
+  font-size: var(--typography-eyebrow-font-size);
+  font-weight: var(--typography-eyebrow-font-weight);
+  line-height: var(--typography-eyebrow-line-height);
+  letter-spacing: var(--typography-eyebrow-letter-spacing);
+}
+.tagline {
+  font-family: var(--typography-tagline-font-family);
+  font-weight: var(--typography-tagline-font-weight);
+  font-stretch: var(--typography-tagline-font-stretch);
+  line-height: var(--typography-tagline-line-height);
+  letter-spacing: var(--typography-tagline-letter-spacing);
+}
+.mono {
+  font-family: var(--typography-mono-font-family);
+  font-size: var(--typography-mono-font-size);
+  font-weight: var(--typography-mono-font-weight);
+  line-height: var(--typography-mono-line-height);
+}

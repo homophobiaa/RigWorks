@@ -1,0 +1,67 @@
+.button {
+  composes: button from '../../styles/type.module.css';
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-xs);
+  min-height: var(--components-button-primary-min-height);
+  padding: var(--components-button-primary-padding);
+  border: 1px solid transparent;
+  border-radius: var(--rounded-md);
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+  transition:
+    background-color var(--motion-duration-quick) var(--motion-easing-productive-standard),
+    border-color var(--motion-duration-quick) var(--motion-easing-productive-standard),
+    color var(--motion-duration-quick) var(--motion-easing-productive-standard),
+    transform var(--motion-duration-instant) var(--motion-easing-productive-standard);
+}
+.button svg { flex: none; width: 16px; height: 16px; }
+.block { width: 100%; }
+
+.primary { background: var(--colors-primary); border-color: var(--colors-primary); color: var(--colors-on-primary); }
+.secondary { background: var(--colors-surface-2); border-color: var(--colors-hairline-strong); color: var(--colors-ink); }
+.quiet {
+  min-height: 36px;
+  padding: var(--components-button-quiet-padding);
+  background: transparent;
+  color: var(--colors-ink-muted);
+}
+.inverse {
+  padding: var(--components-button-inverse-showcase-padding);
+  border-radius: var(--rounded-pill);
+  background: var(--colors-inverse-surface);
+  border-color: var(--colors-inverse-surface);
+  color: var(--colors-inverse-ink);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .primary:hover { background: var(--colors-primary-hover); border-color: var(--colors-primary-hover); }
+  .secondary:hover { background: var(--colors-surface-3); border-color: var(--colors-control-border); }
+  .quiet:hover { background: var(--colors-surface-2); color: var(--colors-ink); }
+  .inverse:hover { background: var(--colors-inverse-surface-hover); border-color: var(--colors-inverse-surface-hover); }
+}
+
+.button:active { transform: scale(0.98); }
+.primary:active { background: var(--colors-primary-pressed); border-color: var(--colors-primary-pressed); }
+.secondary:active { background: var(--colors-surface-2); }
+.inverse:active { background: var(--colors-inverse-surface-pressed); border-color: var(--colors-inverse-surface-pressed); }
+
+.button:disabled,
+.button[aria-disabled='true'] {
+  cursor: not-allowed;
+  transform: none;
+  color: var(--colors-ink-tertiary);
+  background: var(--colors-surface-1);
+  border-color: var(--colors-hairline);
+}
+.quiet:disabled { background: transparent; border-color: transparent; }
+
+/* Pending keeps the label and the resting colours; only the spinner moves. */
+.button[data-pending='true'] { cursor: progress; transform: none; }
+.primary[data-pending='true'] { background: var(--colors-primary); border-color: var(--colors-primary); color: var(--colors-on-primary); }
+
+@media (pointer: coarse) {
+  .button { min-height: var(--components-text-input-min-height); }
+}

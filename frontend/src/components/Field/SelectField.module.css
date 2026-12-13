@@ -1,0 +1,69 @@
+.trigger {
+  composes: body from '../../styles/type.module.css';
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-xs);
+  width: 100%;
+  min-width: 0;
+  min-height: var(--components-select-min-height);
+  padding: var(--components-select-padding);
+  border: 1px solid var(--colors-control-border);
+  border-radius: var(--rounded-md);
+  background: var(--colors-surface-2);
+  color: var(--colors-ink);
+  text-align: left;
+  transition: border-color var(--motion-duration-quick) var(--motion-easing-productive-standard);
+}
+.trigger > span:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.trigger:focus-visible, .trigger[data-state='open'] { border-color: var(--colors-primary); }
+.trigger[data-disabled] {
+  cursor: not-allowed;
+  color: var(--colors-ink-tertiary);
+  background: var(--colors-surface-1);
+  border-color: var(--colors-hairline);
+}
+@media (hover: hover) and (pointer: fine) {
+  .trigger:hover:not([data-disabled], [data-state='open'], :focus-visible) { border-color: var(--colors-ink-subtle); }
+}
+.chevron { flex: none; display: flex; color: var(--colors-ink-subtle); }
+.chevron svg { width: 16px; height: 16px; }
+
+.content {
+  z-index: 60;
+  min-width: var(--radix-select-trigger-width);
+  max-height: var(--radix-select-content-available-height);
+  border: 1px solid var(--colors-hairline-strong);
+  border-radius: var(--rounded-md);
+  background: var(--colors-surface-1);
+  box-shadow: var(--elevation-shadow-popover);
+  animation: enter var(--motion-duration-standard) var(--motion-easing-productive-enter);
+}
+.viewport { padding: var(--spacing-xxs); }
+.item {
+  composes: body from '../../styles/type.module.css';
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-md);
+  min-height: 36px;
+  padding: var(--components-command-row-active-padding);
+  border-radius: var(--rounded-sm);
+  color: var(--colors-ink-muted);
+  cursor: pointer;
+  user-select: none;
+  outline: none;
+}
+.item[data-highlighted] { background: var(--colors-surface-3); color: var(--colors-ink); }
+.item[data-state='checked'] { color: var(--colors-ink); }
+.indicator { display: flex; color: var(--colors-primary); }
+.indicator svg { width: 16px; height: 16px; }
+
+@keyframes enter {
+  from { opacity: 0; transform: translateY(-4px); }
+}
+
+@media (pointer: coarse) {
+  .item { min-height: var(--components-text-input-min-height); }
+}

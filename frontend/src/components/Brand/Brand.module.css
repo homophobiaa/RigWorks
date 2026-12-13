@@ -1,0 +1,12 @@
+.brand { display: inline-flex; flex-direction: column; gap: calc(var(--brand-size) * 0.5); }
+.lockup { display: inline-flex; align-items: flex-start; gap: calc(var(--brand-size) * 0.3); }
+.symbol { flex: none; fill: var(--colors-ink); overflow: visible; }
+.core { fill: var(--colors-primary); }
+/* Centres the symbol on the cap height, as in the supplied lockup asset. */
+.wordmark { flex: none; width: auto; margin-top: calc(var(--brand-size) * 0.02); }
+.tagline {
+  composes: tagline from '../../styles/type.module.css';
+  font-size: calc(var(--brand-size) * 0.5);
+  color: var(--colors-ink-muted);
+}
+.works { color: var(--colors-primary); }

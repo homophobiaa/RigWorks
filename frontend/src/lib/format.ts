@@ -10,3 +10,13 @@ export const formatNumber = (value: number) => numberFormatter.format(value)
 export const formatPrice = (value: number) => priceFormatter.format(value)
 export const formatUnit = (value: number, unit: Intl.NumberFormatOptions['unit']) =>
   new Intl.NumberFormat(FORMAT_LOCALE, { style: 'unit', unit }).format(value)
+
+const NO_BREAK_SPACE = String.fromCharCode(0xa0)
+
+/** Units Intl has no identifier for, such as GiB and MT/s. */
+export const formatQuantity = (value: number, unitLabel: string) =>
+  `${formatNumber(value)}${NO_BREAK_SPACE}${unitLabel}`
+
+/** "1 part" / "40 parts", with the count locale-formatted. */
+export const formatCount = (count: number, singular: string, plural = `${singular}s`) =>
+  `${formatNumber(count)} ${count === 1 ? singular : plural}`

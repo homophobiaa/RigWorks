@@ -1,0 +1,29 @@
+.skip {
+  position: absolute;
+  z-index: 100;
+  top: var(--spacing-xs);
+  left: var(--spacing-xs);
+  padding: var(--components-button-quiet-padding);
+  border: 1px solid var(--colors-hairline-strong);
+  border-radius: var(--rounded-md);
+  background: var(--colors-surface-3);
+  color: var(--colors-ink);
+  transform: translateY(-200%);
+}
+.skip:focus-visible { transform: none; }
+
+.main { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+/* Focus lands here after navigation for screen readers; the region itself needs no ring. */
+.main:focus, .main:focus-visible { outline: none; }
+.page { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+
+/* Shared page gutters. Marketing and application pages both cap at 1280px. */
+.container {
+  width: 100%;
+  max-width: 1280px;
+  margin-inline: auto;
+  padding-inline: var(--spacing-lg);
+}
+@media (max-width: 479px) {
+  .container { padding-inline: var(--spacing-md); }
+}

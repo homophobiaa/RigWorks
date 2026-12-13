@@ -1,0 +1,12 @@
+.badge {
+  composes: caption from '../../styles/type.module.css';
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-xxs);
+  padding: var(--components-status-badge-padding);
+  border-radius: var(--rounded-pill);
+  white-space: nowrap;
+}
+.badge svg { flex: none; width: 12px; height: 12px; }
+.neutral { background: var(--colors-surface-2); color: var(--colors-ink-muted); }
+.info { background: var(--colors-semantic-info-tint); color: var(--colors-semantic-info); }

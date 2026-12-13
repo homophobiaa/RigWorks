@@ -1,0 +1,33 @@
+.chip {
+  composes: bodySm from '../../styles/type.module.css';
+  position: relative;
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+  padding: var(--components-filter-chip-padding);
+  border: 1px solid var(--colors-hairline);
+  border-radius: var(--rounded-pill);
+  background: var(--colors-surface-1);
+  color: var(--colors-ink-muted);
+  white-space: nowrap;
+  transition:
+    background-color var(--motion-duration-quick) var(--motion-easing-productive-standard),
+    border-color var(--motion-duration-quick) var(--motion-easing-productive-standard),
+    color var(--motion-duration-quick) var(--motion-easing-productive-standard);
+}
+.chip svg { flex: none; width: 16px; height: 16px; color: var(--colors-ink-subtle); }
+.chip[aria-pressed='true'] {
+  padding: var(--components-filter-chip-active-padding);
+  background: var(--colors-surface-3);
+  border-color: var(--colors-ink-subtle);
+  color: var(--colors-ink);
+}
+.chip[aria-pressed='true'] svg { color: var(--colors-ink); }
+@media (hover: hover) and (pointer: fine) {
+  .chip[aria-pressed='false']:hover { background: var(--colors-surface-2); border-color: var(--colors-hairline-strong); color: var(--colors-ink); }
+}
+/* Extends the hit area to 44px on touch without changing the drawn size. */
+@media (pointer: coarse) {
+  .chip::after { content: ''; position: absolute; inset: -6px 0; }
+}
