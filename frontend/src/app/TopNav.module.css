@@ -1,0 +1,100 @@
+.header {
+  position: sticky;
+  z-index: 40;
+  top: 0;
+  background: var(--colors-canvas);
+  border-bottom: 1px solid var(--colors-hairline);
+}
+.bar { display: flex; align-items: center; gap: var(--spacing-lg); height: var(--components-top-nav-height); }
+.brand { display: flex; align-items: center; padding: var(--spacing-xs) 0; border-radius: var(--rounded-sm); }
+
+.links { display: flex; align-items: center; gap: var(--spacing-xxs); }
+.link {
+  composes: bodySm from '../styles/type.module.css';
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+  min-height: 32px;
+  padding: 0 var(--spacing-sm);
+  border-radius: var(--rounded-sm);
+  color: var(--colors-ink-muted);
+  font-weight: var(--typography-button-font-weight);
+  transition:
+    background-color var(--motion-duration-quick) var(--motion-easing-productive-standard),
+    color var(--motion-duration-quick) var(--motion-easing-productive-standard);
+}
+/* Current page: brighter text on a lifted surface. Lime stays with the lockup. */
+.link[aria-current='page'] { background: var(--colors-surface-3); color: var(--colors-ink); }
+@media (hover: hover) and (pointer: fine) {
+  .link:hover:not([aria-current='page']) { background: var(--colors-surface-2); color: var(--colors-ink); }
+}
+
+.account { display: flex; align-items: center; gap: var(--spacing-xs); margin-left: auto; }
+.account a { min-height: 36px; padding-block: 0; }
+
+.menuButton {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  margin-right: calc(var(--spacing-sm) * -1);
+  border-radius: var(--rounded-md);
+  color: var(--colors-ink-muted);
+}
+.menuButton svg { width: 20px; height: 20px; }
+@media (hover: hover) and (pointer: fine) {
+  .menuButton:hover { background: var(--colors-surface-2); color: var(--colors-ink); }
+}
+
+.overlay {
+  position: fixed;
+  z-index: 50;
+  inset: 0;
+  background: var(--colors-overlay);
+  animation: fade var(--motion-duration-standard) var(--motion-easing-productive-standard);
+}
+.drawer {
+  position: fixed;
+  z-index: 51;
+  inset: 0 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-lg);
+  width: min(320px, 88vw);
+  padding: var(--spacing-sm) var(--components-drawer-padding) var(--components-drawer-padding);
+  border-left: 1px solid var(--colors-hairline-strong);
+  background: var(--colors-surface-1);
+  box-shadow: var(--elevation-shadow-modal);
+  animation: slide var(--motion-duration-standard) var(--motion-easing-productive-standard);
+}
+.drawerHeader { display: flex; align-items: center; justify-content: space-between; }
+.drawerHeader .menuButton { display: inline-flex; }
+.drawerTitle { composes: eyebrow from '../styles/type.module.css'; color: var(--colors-ink-subtle); }
+.drawerLinks { display: grid; gap: var(--spacing-xxs); }
+.drawerLinks .link {
+  justify-content: space-between;
+  min-height: var(--components-text-input-min-height);
+  font-size: var(--typography-body-lg-font-size);
+}
+.drawerAccount {
+  display: grid;
+  gap: var(--spacing-xs);
+  margin-top: auto;
+  padding-top: var(--spacing-lg);
+  border-top: 1px solid var(--colors-hairline);
+}
+.drawerUser { composes: bodySm from '../styles/type.module.css'; display: grid; color: var(--colors-ink-subtle); }
+.drawerUser strong { color: var(--colors-ink); font-weight: var(--typography-button-font-weight); overflow-wrap: anywhere; }
+
+@keyframes fade {
+  from { opacity: 0; }
+}
+@keyframes slide {
+  from { transform: translateX(100%); }
+}
+
+@media (max-width: 767px) {
+  .links, .account { display: none; }
+  .menuButton { display: inline-flex; margin-left: auto; }
+}

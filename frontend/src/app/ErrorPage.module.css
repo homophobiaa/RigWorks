@@ -1,0 +1,2 @@
+.page { display: grid; gap: var(--spacing-xl); align-content: start; justify-items: stretch; padding-block: var(--spacing-lg); }
+.page > a { justify-self: start; }

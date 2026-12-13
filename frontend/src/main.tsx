@@ -1,14 +1,21 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { MotionConfig } from 'motion/react'
-import { App } from './App'
+import { RouterProvider } from 'react-router'
+import { ToastProvider } from './components/Toast/ToastProvider'
+import { SessionProvider } from './features/auth/SessionProvider'
+import { router } from './app/router'
 import './styles/tokens.css'
 import './styles/global.css'
 
 createRoot(document.getElementById('app')!).render(
   <StrictMode>
     <MotionConfig reducedMotion="user">
-      <App />
+      <ToastProvider>
+        <SessionProvider>
+          <RouterProvider router={router} />
+        </SessionProvider>
+      </ToastProvider>
     </MotionConfig>
   </StrictMode>,
 )
