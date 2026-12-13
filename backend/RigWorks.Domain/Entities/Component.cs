@@ -12,5 +12,9 @@ public sealed class Component
     /// <summary>Entered price in EUR; null means unknown, not free.</summary>
     public decimal? Price { get; set; }
 
+    public CpuSpecifications? Cpu { get; set; }
+    public MotherboardSpecifications? Motherboard { get; set; }
+    public MemorySpecifications? Memory { get; set; }
+
     public Brand Brand { get; set; } = null!;
 }

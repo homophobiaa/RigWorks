@@ -26,5 +26,37 @@ public sealed class ComponentConfiguration : IEntityTypeConfiguration<Component>
             .HasForeignKey(component => component.BrandId)
             .OnDelete(DeleteBehavior.Restrict);
         builder.HasIndex(component => component.Category);
+
+        builder.OwnsOne(component => component.Cpu, cpu =>
+        {
+            cpu.ToTable("CpuSpecifications", table =>
+            {
+                table.HasCheckConstraint("CK_Cpu_CoreCount", "[CoreCount] > 0");
+                table.HasCheckConstraint("CK_Cpu_ThermalDesignPowerWatts", "[ThermalDesignPowerWatts] > 0");
+            });
+            cpu.Property(x => x.Socket).HasMaxLength(32);
+        });
+        builder.OwnsOne(component => component.Motherboard, board =>
+        {
+            board.ToTable("MotherboardSpecifications", table =>
+            {
+                table.HasCheckConstraint("CK_Board_MemorySlots", "[MemorySlots] > 0");
+                table.HasCheckConstraint("CK_Board_MaxMemoryGiB", "[MaxMemoryGiB] > 0");
+                table.HasCheckConstraint("CK_Board_MemoryGeneration", "[MemoryGeneration] IN ('Ddr3','Ddr4','Ddr5')");
+            });
+            board.Property(x => x.Socket).HasMaxLength(32);
+            board.Property(x => x.MemoryGeneration).HasConversion<string>().HasMaxLength(16).IsUnicode(false);
+        });
+        builder.OwnsOne(component => component.Memory, memory =>
+        {
+            memory.ToTable("MemorySpecifications", table =>
+            {
+                table.HasCheckConstraint("CK_Memory_Generation", "[Generation] IN ('Ddr3','Ddr4','Ddr5')");
+                table.HasCheckConstraint("CK_Memory_ModuleCount", "[ModuleCount] > 0");
+                table.HasCheckConstraint("CK_Memory_CapacityPerModuleGiB", "[CapacityPerModuleGiB] > 0");
+                table.HasCheckConstraint("CK_Memory_SpeedMTs", "[SpeedMTs] > 0");
+            });
+            memory.Property(x => x.Generation).HasConversion<string>().HasMaxLength(16).IsUnicode(false);
+        });
     }
 }
