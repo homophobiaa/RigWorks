@@ -19,9 +19,11 @@
 }
 .button svg { flex: none; width: 16px; height: 16px; }
 .block { width: 100%; }
+/* A trailing arrow nudges forward on hover: the button says where it leads. */
+.after { display: inline-flex; transition: transform var(--motion-duration-short) var(--motion-easing-productive-standard); }
 
-.primary { background: var(--colors-primary); border-color: var(--colors-primary); color: var(--colors-on-primary); }
-.secondary { background: var(--colors-surface-2); border-color: var(--colors-hairline-strong); color: var(--colors-ink); }
+.primary { background: var(--colors-primary); border-color: var(--colors-primary); color: var(--colors-on-primary); box-shadow: var(--elevation-edge-highlight-strong); }
+.secondary { background: var(--colors-surface-2); border-color: var(--colors-hairline-strong); color: var(--colors-ink); box-shadow: var(--elevation-edge-highlight); }
 .quiet {
   min-height: 36px;
   padding: var(--components-button-quiet-padding);
@@ -37,6 +39,7 @@
 }
 
 @media (hover: hover) and (pointer: fine) {
+  .button:hover .after { transform: translateX(3px); }
   .primary:hover { background: var(--colors-primary-hover); border-color: var(--colors-primary-hover); }
   .secondary:hover { background: var(--colors-surface-3); border-color: var(--colors-control-border); }
   .quiet:hover { background: var(--colors-surface-2); color: var(--colors-ink); }
@@ -55,7 +58,9 @@
   color: var(--colors-ink-tertiary);
   background: var(--colors-surface-1);
   border-color: var(--colors-hairline);
+  box-shadow: none;
 }
+.button:disabled .after, .button[aria-disabled='true'] .after, .button[data-pending='true'] .after { transform: none; }
 .quiet:disabled { background: transparent; border-color: transparent; }
 
 /* Pending keeps the label and the resting colours; only the spinner moves. */

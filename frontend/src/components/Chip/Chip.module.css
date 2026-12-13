@@ -24,6 +24,12 @@
   color: var(--colors-ink);
 }
 .chip[aria-pressed='true'] svg { color: var(--colors-ink); }
+/* Selection mark: the check arrives with opacity and a small scale, never from zero. */
+.mark { animation: mark var(--motion-duration-short) var(--motion-easing-productive-enter); }
+@keyframes mark {
+  from { opacity: 0; transform: scale(0.8); }
+}
+.chip:active { transform: scale(0.98); }
 @media (hover: hover) and (pointer: fine) {
   .chip[aria-pressed='false']:hover { background: var(--colors-surface-2); border-color: var(--colors-hairline-strong); color: var(--colors-ink); }
 }

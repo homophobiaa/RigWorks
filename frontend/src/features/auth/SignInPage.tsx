@@ -64,7 +64,7 @@ export function SignInPage() {
     <AuthPage
       title="Sign in"
       intro="Welcome back. Sign in with the email and password for your RigWorks account."
-      footer={<>New to RigWorks? <Link to="/register" state={location.state}>Create an account</Link></>}
+      footer={<>New to RigWorks? <Link viewTransition to="/register" state={location.state}>Create an account</Link></>}
     >
       <form className={styles.form} onSubmit={submit}>
         {routeState?.registered === true && !message && (

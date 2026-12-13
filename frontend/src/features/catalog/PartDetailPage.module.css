@@ -13,8 +13,11 @@
   transition: color var(--motion-duration-quick) var(--motion-easing-productive-standard);
 }
 .textLink svg { width: 16px; height: 16px; }
+.textLink svg { transition: transform var(--motion-duration-short) var(--motion-easing-productive-standard); }
 @media (hover: hover) and (pointer: fine) {
   .textLink:hover { color: var(--colors-ink); }
+  .breadcrumb .textLink:hover svg { transform: translateX(-2px); }
+  .relatedHeader .textLink:hover svg { transform: translateX(2px); }
 }
 
 .detail { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: var(--spacing-xl); align-items: start; }
@@ -36,6 +39,7 @@
   border: 1px solid var(--colors-hairline);
   border-radius: var(--rounded-lg);
   background: var(--colors-surface-1);
+  box-shadow: var(--elevation-edge-highlight);
 }
 .specs { display: grid; }
 .specRow {

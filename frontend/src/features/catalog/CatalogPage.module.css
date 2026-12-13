@@ -12,6 +12,7 @@
   padding: var(--spacing-xxs) var(--spacing-lg);
   overflow-x: auto;
   scrollbar-width: none;
+  mask-image: linear-gradient(90deg, transparent, black var(--spacing-lg), black calc(100% - var(--spacing-xl)), transparent);
 }
 .categories::-webkit-scrollbar { display: none; }
 
@@ -37,10 +38,12 @@
 }
 .toolbar { display: flex; align-items: center; justify-content: space-between; gap: var(--spacing-sm) var(--spacing-md); flex-wrap: wrap; min-height: var(--components-select-min-height); }
 .summary { color: var(--colors-ink-muted); font-variant-numeric: tabular-nums; }
+.summaryText { display: inline-block; }
 .tools { display: flex; align-items: center; gap: var(--spacing-xs); margin-left: auto; }
 .sort { width: 208px; }
 
 .grid {
+  position: relative;
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(248px, 1fr));
   gap: var(--spacing-md);
@@ -89,11 +92,20 @@
   .close:hover { background: var(--colors-surface-2); color: var(--colors-ink); }
 }
 
+/* Leaving is faster than arriving. */
+.overlay[data-state='closed'] { animation: fadeOut var(--motion-duration-short) var(--motion-easing-productive-exit) forwards; }
+.drawer[data-state='closed'] { animation: slideOut var(--motion-duration-short) var(--motion-easing-productive-exit) forwards; }
 @keyframes fade {
   from { opacity: 0; }
 }
 @keyframes slide {
   from { transform: translateX(100%); }
+}
+@keyframes fadeOut {
+  to { opacity: 0; }
+}
+@keyframes slideOut {
+  to { transform: translateX(100%); }
 }
 
 @media (max-width: 1023px) {

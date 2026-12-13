@@ -4,13 +4,25 @@
   top: 0;
   background: var(--colors-canvas);
   border-bottom: 1px solid var(--colors-hairline);
+  view-transition-name: top-nav;
+  transition:
+    background-color var(--motion-duration-standard) var(--motion-easing-productive-standard),
+    border-color var(--motion-duration-standard) var(--motion-easing-productive-standard);
 }
+/* The one translucent surface: content scrolls under a static blur. */
+.header[data-scrolled='true'] {
+  background: rgb(from var(--colors-canvas) r g b / 0.82);
+  backdrop-filter: blur(12px);
+}
+.header[data-overlay='true'] { background: transparent; border-bottom-color: transparent; }
 .bar { display: flex; align-items: center; gap: var(--spacing-lg); height: var(--components-top-nav-height); }
 .brand { display: flex; align-items: center; padding: var(--spacing-xs) 0; border-radius: var(--rounded-sm); }
 
 .links { display: flex; align-items: center; gap: var(--spacing-xxs); }
-.link {
+.link, .drawerLink {
   composes: bodySm from '../styles/type.module.css';
+  position: relative;
+  isolation: isolate;
   display: inline-flex;
   align-items: center;
   gap: var(--spacing-xs);
@@ -23,10 +35,12 @@
     background-color var(--motion-duration-quick) var(--motion-easing-productive-standard),
     color var(--motion-duration-quick) var(--motion-easing-productive-standard);
 }
-/* Current page: brighter text on a lifted surface. Lime stays with the lockup. */
-.link[aria-current='page'] { background: var(--colors-surface-3); color: var(--colors-ink); }
+/* Current page: brighter text on a lifted pill that slides between destinations. Lime stays with the lockup. */
+.link[aria-current='page'], .drawerLink[aria-current='page'] { color: var(--colors-ink); }
+.drawerLink[aria-current='page'] { background: var(--colors-surface-3); }
+.indicator { position: absolute; z-index: -1; inset: 0; border-radius: var(--rounded-sm); background: var(--colors-surface-3); box-shadow: var(--elevation-edge-highlight); }
 @media (hover: hover) and (pointer: fine) {
-  .link:hover:not([aria-current='page']) { background: var(--colors-surface-2); color: var(--colors-ink); }
+  .link:hover:not([aria-current='page']), .drawerLink:hover:not([aria-current='page']) { background: var(--colors-surface-2); color: var(--colors-ink); }
 }
 
 .account { display: flex; align-items: center; gap: var(--spacing-xs); margin-left: auto; }
@@ -72,7 +86,7 @@
 .drawerHeader .menuButton { display: inline-flex; }
 .drawerTitle { composes: eyebrow from '../styles/type.module.css'; color: var(--colors-ink-subtle); }
 .drawerLinks { display: grid; gap: var(--spacing-xxs); }
-.drawerLinks .link {
+.drawerLink {
   justify-content: space-between;
   min-height: var(--components-text-input-min-height);
   font-size: var(--typography-body-lg-font-size);
@@ -87,11 +101,20 @@
 .drawerUser { composes: bodySm from '../styles/type.module.css'; display: grid; color: var(--colors-ink-subtle); }
 .drawerUser strong { color: var(--colors-ink); font-weight: var(--typography-button-font-weight); overflow-wrap: anywhere; }
 
+/* Leaving is faster than arriving. */
+.overlay[data-state='closed'] { animation: fadeOut var(--motion-duration-short) var(--motion-easing-productive-exit) forwards; }
+.drawer[data-state='closed'] { animation: slideOut var(--motion-duration-short) var(--motion-easing-productive-exit) forwards; }
 @keyframes fade {
   from { opacity: 0; }
 }
 @keyframes slide {
   from { transform: translateX(100%); }
+}
+@keyframes fadeOut {
+  to { opacity: 0; }
+}
+@keyframes slideOut {
+  to { transform: translateX(100%); }
 }
 
 @media (max-width: 767px) {

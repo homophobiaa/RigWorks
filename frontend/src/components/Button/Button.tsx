@@ -33,7 +33,7 @@ export function Button({ variant, block, icon, iconAfter, pending, className, ch
     >
       {pending ? <Spinner /> : icon}
       {children}
-      {iconAfter}
+      {iconAfter && <span className={styles.after}>{iconAfter}</span>}
     </button>
   )
 }
@@ -42,10 +42,10 @@ type ButtonLinkProps = Appearance & LinkProps
 
 export function ButtonLink({ variant, block, icon, iconAfter, className, children, ...rest }: ButtonLinkProps) {
   return (
-    <Link {...rest} className={classNames({ variant, block }, className)}>
+    <Link viewTransition {...rest} className={classNames({ variant, block }, className)}>
       {icon}
       {children}
-      {iconAfter}
+      {iconAfter && <span className={styles.after}>{iconAfter}</span>}
     </Link>
   )
 }

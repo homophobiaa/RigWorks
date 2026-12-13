@@ -66,6 +66,10 @@
 .item[data-highlighted] { background: var(--colors-surface-3); color: var(--colors-ink); }
 .item[data-disabled] { color: var(--colors-ink-tertiary); cursor: not-allowed; }
 
+.content[data-state='closed'] { animation: leave var(--motion-duration-quick) var(--motion-easing-productive-exit) forwards; }
 @keyframes enter {
   from { opacity: 0; transform: translateY(-4px); }
+}
+@keyframes leave {
+  to { opacity: 0; transform: translateY(-4px); }
 }

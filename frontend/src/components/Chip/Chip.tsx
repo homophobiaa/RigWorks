@@ -13,7 +13,7 @@ interface ChipProps {
 export function Chip({ selected, onSelect, icon, children }: ChipProps) {
   return (
     <button type='button' className={styles.chip} aria-pressed={selected} onClick={onSelect}>
-      {selected ? <Check aria-hidden='true' /> : icon}
+      {selected ? <Check className={styles.mark} aria-hidden='true' /> : icon}
       <span>{children}</span>
     </button>
   )

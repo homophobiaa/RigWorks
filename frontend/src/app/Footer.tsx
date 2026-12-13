@@ -22,7 +22,7 @@ export function Footer() {
           <ul className={styles.twoColumns}>
             {CATEGORY_ORDER.map((category) => (
               <li key={category}>
-                <Link className={styles.link} to={`/catalog?category=${category}`}>{CATEGORIES[category].label}</Link>
+                <Link viewTransition className={styles.link} to={`/catalog?category=${category}`}>{CATEGORIES[category].label}</Link>
               </li>
             ))}
           </ul>
@@ -30,16 +30,16 @@ export function Footer() {
         <nav className={styles.column} aria-label="Product">
           <h2 className={styles.heading}>Product</h2>
           <ul>
-            <li><Link className={styles.link} to="/catalog">Browse all parts</Link></li>
-            <li><Link className={styles.link} to="/builder">Builder (in development)</Link></li>
+            <li><Link viewTransition className={styles.link} to="/catalog">Browse all parts</Link></li>
+            <li><Link viewTransition className={styles.link} to="/builder">Builder (in development)</Link></li>
           </ul>
         </nav>
         {session.status !== 'authenticated' && (
           <nav className={styles.column} aria-label="Account">
             <h2 className={styles.heading}>Account</h2>
             <ul>
-              <li><Link className={styles.link} to="/sign-in">Sign in</Link></li>
-              <li><Link className={styles.link} to="/register">Create account</Link></li>
+              <li><Link viewTransition className={styles.link} to="/sign-in">Sign in</Link></li>
+              <li><Link viewTransition className={styles.link} to="/register">Create account</Link></li>
             </ul>
           </nav>
         )}

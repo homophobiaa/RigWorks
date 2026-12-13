@@ -5,16 +5,48 @@
   justify-content: center;
   padding-block: var(--spacing-xxl);
 }
-.card {
+/* One bordered frame: the form on the left, the brand panel on the right. */
+.frame {
   display: grid;
-  gap: var(--spacing-lg);
+  grid-template-columns: minmax(0, 440px) minmax(0, 400px);
   width: 100%;
-  max-width: 440px;
-  padding: var(--spacing-xl);
+  max-width: 840px;
   border: 1px solid var(--colors-hairline);
   border-radius: var(--rounded-lg);
   background: var(--colors-surface-1);
+  box-shadow: var(--elevation-edge-highlight);
+  overflow: hidden;
 }
+.card { display: grid; align-content: start; gap: var(--spacing-lg); min-width: 0; padding: var(--spacing-xl); }
+
+.panel {
+  position: relative;
+  display: grid;
+  align-content: end;
+  gap: var(--spacing-lg);
+  min-width: 0;
+  padding: var(--spacing-xl);
+  border-left: 1px solid var(--colors-hairline);
+  background:
+    radial-gradient(90% 60% at 100% 0%, rgb(from var(--colors-spotlight-blue) r g b / 0.16), transparent 70%),
+    var(--colors-canvas);
+}
+/* Content sits above the grid; the grid and corner marks keep their own positioning. */
+.panel > div, .panel > p, .panel > ul { position: relative; }
+.panel > .panelGrid { mask-image: linear-gradient(200deg, black, transparent 62%); }
+.panelTitle { composes: headline from '../../styles/type.module.css'; max-width: 16ch; }
+.facts { display: grid; }
+.fact {
+  composes: bodySm from '../../styles/type.module.css';
+  display: flex;
+  gap: var(--spacing-sm);
+  padding: var(--spacing-sm) 0;
+  border-top: 1px solid var(--colors-hairline);
+  color: var(--colors-ink-muted);
+}
+.fact svg { flex: none; width: 16px; height: 16px; margin-top: 2px; color: var(--colors-ink-subtle); }
+.fact > span { display: grid; gap: var(--spacing-xxs); }
+.factStatus { font-size: var(--typography-caption-font-size); }
 .header { display: grid; gap: var(--spacing-xs); }
 .intro { color: var(--colors-ink-muted); }
 .form { display: grid; gap: var(--spacing-md); }
@@ -58,6 +90,10 @@
 .successText { color: var(--colors-ink-muted); overflow-wrap: anywhere; }
 .successText strong { color: var(--colors-ink); font-weight: var(--typography-button-font-weight); }
 
+@media (max-width: 859px) {
+  .frame { grid-template-columns: minmax(0, 1fr); max-width: 440px; }
+  .panel { display: none; }
+}
 @media (max-width: 479px) {
   .page { padding-block: var(--spacing-lg); }
   .card { padding: var(--spacing-lg); }

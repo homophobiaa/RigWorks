@@ -1,6 +1,9 @@
 .page { display: grid; gap: var(--spacing-xxl); align-content: start; padding-top: var(--spacing-xxl); }
 
+.top { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: var(--spacing-xxl); align-items: center; }
 .header { display: grid; justify-items: start; gap: var(--spacing-md); max-width: 720px; }
+.figure { position: relative; padding: var(--spacing-md) var(--spacing-xs) var(--spacing-xl); }
+.figureNote { position: absolute; right: var(--spacing-xs); bottom: var(--spacing-xxs); }
 .title { composes: displayMd from '../styles/type.module.css'; }
 .intro { composes: bodyLg from '../styles/type.module.css'; color: var(--colors-ink-muted); margin-bottom: var(--spacing-xs); }
 
@@ -26,6 +29,11 @@
   border-radius: var(--rounded-md);
   transition: background-color var(--motion-duration-quick) var(--motion-easing-productive-standard);
 }
+/* A slot and its part in the drawing highlight together. */
+.slot[data-active='true'] { background: var(--colors-surface-3); }
+.slot[data-active='true'] .slotNumber { color: var(--colors-ink); }
+.slot[data-active='true'] .slotIcon { border-style: solid; color: var(--colors-ink); }
+.slotNumber { flex: none; width: 20px; }
 .slots li + li { border-top: 1px solid var(--colors-hairline); }
 .slot > svg { flex: none; width: 16px; height: 16px; color: var(--colors-ink-subtle); }
 @media (hover: hover) and (pointer: fine) {
@@ -41,6 +49,7 @@
   border: 1px dashed var(--colors-hairline-strong);
   border-radius: var(--rounded-md);
   color: var(--colors-ink-subtle);
+  transition: color var(--motion-duration-quick) var(--motion-easing-productive-standard);
 }
 .slotIcon svg { width: 20px; height: 20px; }
 .slotText { flex: 1; display: grid; gap: 2px; min-width: 0; }
@@ -55,5 +64,6 @@
 
 @media (max-width: 899px) {
   .page { gap: var(--spacing-xl); padding-top: var(--spacing-xl); }
-  .columns { grid-template-columns: minmax(0, 1fr); }
+  .columns, .top { grid-template-columns: minmax(0, 1fr); }
+  .top { gap: var(--spacing-xl); }
 }

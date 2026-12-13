@@ -16,6 +16,17 @@
 /* Focus lands here after navigation for screen readers; the region itself needs no ring. */
 .main:focus, .main:focus-visible { outline: none; }
 .page { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+/*
+ * Fallback page entrance, only for browsers without view transitions. Where they
+ * exist the transition in global.css is the entrance; running both would fade
+ * every page in twice.
+ */
+@supports not (view-transition-name: none) {
+  .page { animation: enter var(--motion-duration-standard) var(--motion-easing-productive-enter) backwards; }
+}
+@keyframes enter {
+  from { opacity: 0; transform: translateY(6px); }
+}
 
 /* Shared page gutters. Marketing and application pages both cap at 1280px. */
 .container {

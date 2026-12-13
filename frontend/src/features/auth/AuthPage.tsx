@@ -1,7 +1,10 @@
 import { useState, type ReactNode } from 'react'
 import { Navigate } from 'react-router'
-import { CircleAlert, Eye, EyeOff, Info } from 'lucide-react'
-import { BrandSymbol } from '../../components/Brand/Brand'
+import { motion } from 'motion/react'
+import { Check, CircleAlert, CircleDashed, Eye, EyeOff, Info } from 'lucide-react'
+import { BrandLockup, BrandSymbol } from '../../components/Brand/Brand'
+import { Annotation, BlueprintGrid, Corners } from '../../components/Showcase/Showcase'
+import { messageEnter, productiveGroupVariants, productiveItemVariants } from '../../lib/transitions'
 import { Spinner } from '../../components/Spinner/Spinner'
 import { TextField } from '../../components/Field/TextField'
 import { ErrorState } from '../../components/StateMessage/StateMessage'
@@ -21,6 +24,35 @@ interface AuthPageProps {
   allowAuthenticated?: boolean
 }
 
+const ACCOUNT_FACTS = [
+  { available: true, text: 'Sign in on any device with one account.' },
+  { available: false, text: 'Saved builds will live on your account when the builder arrives.' },
+  { available: false, text: 'Copying, comparing and sharing builds follow after that.' },
+]
+
+/** Brand panel beside the form: what an account is for, stated honestly. */
+function AccountPanel() {
+  return (
+    <motion.aside className={styles.panel} aria-label="About RigWorks accounts" variants={productiveGroupVariants} initial="hidden" animate="shown">
+      <BlueprintGrid className={styles.panelGrid} />
+      <Corners inset />
+      <motion.div variants={productiveItemVariants}><BrandLockup size={22} tagline /></motion.div>
+      <motion.p className={styles.panelTitle} variants={productiveItemVariants}>One account for every build you plan.</motion.p>
+      <ul className={styles.facts}>
+        {ACCOUNT_FACTS.map((fact) => (
+          <motion.li key={fact.text} className={styles.fact} variants={productiveItemVariants}>
+            {fact.available ? <Check aria-hidden="true" /> : <CircleDashed aria-hidden="true" />}
+            <span>
+              {fact.text}
+              <Annotation className={styles.factStatus}>{fact.available ? 'Available' : 'In development'}</Annotation>
+            </span>
+          </motion.li>
+        ))}
+      </ul>
+    </motion.aside>
+  )
+}
+
 /** Shared frame for sign-in and registration, including session-dependent states. */
 export function AuthPage({ title, intro, children, footer, allowAuthenticated }: AuthPageProps) {
   const { session, recheck } = useSession()
@@ -29,6 +61,7 @@ export function AuthPage({ title, intro, children, footer, allowAuthenticated }:
 
   return (
     <div className={`${layout.container} ${styles.page}`}>
+      <div className={styles.frame}>
       <section className={styles.card} aria-labelledby="auth-title">
         <BrandSymbol size={28} />
         <header className={styles.header}>
@@ -46,6 +79,8 @@ export function AuthPage({ title, intro, children, footer, allowAuthenticated }:
         {(session.status === 'anonymous' || (session.status === 'authenticated' && allowAuthenticated)) && children}
         <p className={styles.footer}>{footer}</p>
       </section>
+      <AccountPanel />
+      </div>
     </div>
   )
 }
@@ -53,10 +88,10 @@ export function AuthPage({ title, intro, children, footer, allowAuthenticated }:
 /** Form-level message. Errors are announced immediately; notices politely. */
 export function FormMessage({ tone, children }: { tone: 'error' | 'info'; children: ReactNode }) {
   return (
-    <p className={tone === 'error' ? styles.error : styles.info} role={tone === 'error' ? 'alert' : 'status'}>
+    <motion.p className={tone === 'error' ? styles.error : styles.info} role={tone === 'error' ? 'alert' : 'status'} {...messageEnter}>
       {tone === 'error' ? <CircleAlert aria-hidden="true" /> : <Info aria-hidden="true" />}
       <span>{children}</span>
-    </p>
+    </motion.p>
   )
 }
 

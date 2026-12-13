@@ -74,7 +74,7 @@ export function RegisterPage() {
       <AuthPage
         title="Account created"
         intro="One more step: sign in with your new account."
-        footer={<>Registered the wrong email? <Link to="/register" onClick={() => setRegisteredEmail(null)}>Start again</Link></>}
+        footer={<>Registered the wrong email? <Link viewTransition to="/register" onClick={() => setRegisteredEmail(null)}>Start again</Link></>}
       >
         <div className={styles.success} role="status">
           <p className={styles.successTitle}><CircleCheck aria-hidden="true" /> Your account is ready</p>
@@ -99,7 +99,7 @@ export function RegisterPage() {
     <AuthPage
       title="Create your account"
       intro="An account will hold your saved builds once the builder arrives. It takes an email and a password."
-      footer={<>Already have an account? <Link to="/sign-in" state={location.state}>Sign in</Link></>}
+      footer={<>Already have an account? <Link viewTransition to="/sign-in" state={location.state}>Sign in</Link></>}
     >
       <form className={styles.form} onSubmit={submit}>
         {message && <FormMessage tone={message.tone}>{message.text}</FormMessage>}

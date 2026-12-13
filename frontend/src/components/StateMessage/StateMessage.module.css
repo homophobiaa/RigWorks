@@ -1,13 +1,18 @@
 .state {
+  position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: var(--spacing-xs);
   padding: var(--spacing-xxl) var(--spacing-lg);
-  border: 1px dashed var(--colors-hairline-strong);
+  border: 1px solid var(--colors-hairline);
   border-radius: var(--rounded-lg);
   text-align: center;
   color: var(--colors-ink-muted);
+  animation: arrive var(--motion-duration-standard) var(--motion-easing-productive-enter) backwards;
+}
+@keyframes arrive {
+  from { opacity: 0; transform: translateY(4px); }
 }
 .icon {
   display: flex;
@@ -19,6 +24,7 @@
   border: 1px solid var(--colors-hairline);
   border-radius: var(--rounded-md);
   background: var(--colors-surface-1);
+  box-shadow: var(--elevation-edge-highlight);
   color: var(--colors-ink-subtle);
 }
 .icon svg { width: 20px; height: 20px; }

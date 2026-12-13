@@ -10,14 +10,23 @@
   overflow: hidden;
   transition:
     border-color var(--motion-duration-quick) var(--motion-easing-productive-standard),
+    box-shadow var(--motion-duration-quick) var(--motion-easing-productive-standard),
     transform var(--motion-duration-short) var(--motion-easing-productive-standard);
 }
+/* part-card-hover: edge, glyph, registration marks and the details arrow respond together. */
 @media (hover: hover) and (pointer: fine) {
-  a.card:hover { border-color: var(--colors-hairline-strong); transform: translateY(-2px); }
+  a.card:hover { border-color: var(--colors-hairline-strong); box-shadow: var(--elevation-edge-highlight); transform: translateY(-2px); }
   a.card:hover .more { color: var(--colors-ink); }
+  a.card:hover .more svg { opacity: 1; transform: none; }
+  a.card:hover .image { color: var(--colors-ink-subtle); }
+  a.card:hover .image > :first-child { opacity: 1; }
+  a.card .more svg { opacity: 0; transform: translateX(-4px); }
+  a.card .image > :first-child { opacity: 0; }
 }
+a.card:active { transform: none; }
 
 .image, .imageLarge {
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -26,7 +35,19 @@
     linear-gradient(90deg, var(--colors-hairline) 1px, transparent 1px) 0 0 / 24px 24px,
     var(--colors-canvas);
   color: var(--colors-ink-tertiary);
+  transition: color var(--motion-duration-short) var(--motion-easing-productive-standard);
 }
+.image > :first-child { transition: opacity var(--motion-duration-short) var(--motion-easing-productive-standard); }
+.plateCode, .plateNote {
+  composes: annotation from '../../styles/type.module.css';
+  position: absolute;
+  bottom: var(--spacing-sm);
+  padding: 0 var(--spacing-xxs);
+  background: var(--colors-canvas);
+  color: var(--colors-ink-subtle);
+}
+.plateCode { left: var(--spacing-md); }
+.plateNote { right: var(--spacing-md); }
 .image { aspect-ratio: 2 / 1; border-bottom: 1px solid var(--colors-hairline); }
 .image svg { width: 44px; height: 44px; }
 .imageLarge { aspect-ratio: 4 / 3; border: 1px solid var(--colors-hairline); border-radius: var(--rounded-lg); }
@@ -68,6 +89,16 @@
 .price.priceUnknown { font-size: var(--typography-body-font-size); }
 .more {
   composes: bodySm from '../../styles/type.module.css';
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-xxs);
   color: var(--colors-ink-subtle);
   transition: color var(--motion-duration-quick) var(--motion-easing-productive-standard);
+}
+.more svg {
+  width: 14px;
+  height: 14px;
+  transition:
+    opacity var(--motion-duration-short) var(--motion-easing-productive-standard),
+    transform var(--motion-duration-short) var(--motion-easing-productive-standard);
 }

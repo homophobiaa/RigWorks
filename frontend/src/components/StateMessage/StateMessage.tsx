@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react'
 import { CircleAlert } from 'lucide-react'
 import { Button } from '../Button/Button'
+import { Corners } from '../Showcase/Showcase'
 import styles from './StateMessage.module.css'
 
 interface StateMessageProps {
@@ -17,6 +18,7 @@ interface StateMessageProps {
 export function StateMessage({ icon, title, children, action, alert }: StateMessageProps) {
   return (
     <div className={styles.state} role={alert ? 'alert' : undefined}>
+      <Corners inset />
       {icon && <span className={styles.icon} aria-hidden="true">{icon}</span>}
       <h2 className={styles.title}>{title}</h2>
       {children && <p className={styles.text}>{children}</p>}

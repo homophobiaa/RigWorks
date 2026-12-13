@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { useLocation } from 'react-router'
 import * as Dialog from '@radix-ui/react-dialog'
-import { motion } from 'motion/react'
+import { AnimatePresence, motion } from 'motion/react'
 import { LayoutGrid, PackageSearch, SlidersHorizontal, X } from 'lucide-react'
 import { Button } from '../../components/Button/Button'
 import { Chip } from '../../components/Chip/Chip'
@@ -12,7 +12,7 @@ import { useDocumentTitle } from '../../hooks/useDocumentTitle'
 import { useMediaQuery } from '../../hooks/useMediaQuery'
 import { useResource } from '../../hooks/useResource'
 import { formatCount, formatNumber } from '../../lib/format'
-import { motionTokens } from '../../lib/motion'
+import { reflowItem, reflowTransition, swapText } from '../../lib/transitions'
 import { fetchBrands, fetchCatalogPage } from './catalogApi'
 import { CatalogFilters } from './CatalogFilters'
 import { CATEGORIES, CATEGORY_ORDER, type ComponentSort } from './categories'
@@ -20,8 +20,6 @@ import { PartCard, PartCardSkeleton } from './PartCard'
 import { activeFilterCount, PAGE_SIZE, toCatalogQuery, useCatalogParams } from './useCatalogParams'
 import layout from '../../app/AppLayout.module.css'
 import styles from './CatalogPage.module.css'
-
-const { duration, easing } = motionTokens
 
 const SORT_OPTIONS: { value: ComponentSort; label: string }[] = [
   { value: 'NameAsc', label: 'Name, A to Z' },
@@ -102,7 +100,11 @@ export function CatalogPage() {
 
         <section id="catalog-results" className={styles.results} aria-label="Results" aria-busy={results.isFetching}>
           <div className={styles.toolbar}>
-            <p className={styles.summary} role="status" aria-live="polite">{summary}</p>
+            <p className={styles.summary} role="status" aria-live="polite">
+              <AnimatePresence mode="wait" initial={false}>
+                <motion.span key={summary} className={styles.summaryText} {...swapText}>{summary}</motion.span>
+              </AnimatePresence>
+            </p>
             <div className={styles.tools}>
               {!wideLayout && (
                 <Dialog.Root open={drawerOpen} onOpenChange={setDrawerOpen}>
@@ -178,20 +180,16 @@ export function CatalogPage() {
               </StateMessage>
             )
           ) : (
-            <motion.ul
-              key={queryKey}
-              className={styles.grid}
-              data-refreshing={results.isFetching || undefined}
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ duration: duration.short, ease: easing.productiveStandard }}
-            >
-              {page.items.map((item) => (
-                <li key={item.id}>
-                  <PartCard item={item} to={`/catalog/${item.id}`} state={{ catalogSearch: location.search }} />
-                </li>
-              ))}
-            </motion.ul>
+            <ul className={styles.grid} data-refreshing={results.isFetching || undefined}>
+              {/* Results reflow: parts that stay move to their new place, the rest fade. */}
+              <AnimatePresence mode="popLayout" initial={false}>
+                {page.items.map((item) => (
+                  <motion.li key={item.id} layout transition={reflowTransition} {...reflowItem}>
+                    <PartCard item={item} to={`/catalog/${item.id}`} state={{ catalogSearch: location.search }} />
+                  </motion.li>
+                ))}
+              </AnimatePresence>
+            </ul>
           )}
 
           {page && query && results.status !== 'error' && (

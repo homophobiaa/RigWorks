@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router'
+import { motion, useMotionValueEvent, useScroll } from 'motion/react'
 import * as Dialog from '@radix-ui/react-dialog'
 import { Menu, X } from 'lucide-react'
 import { BrandLockup } from '../components/Brand/Brand'
@@ -8,17 +9,29 @@ import { Skeleton } from '../components/Skeleton/Skeleton'
 import { StatusBadge } from '../components/StatusBadge/StatusBadge'
 import { AccountMenu, SignOutButton } from '../features/auth/AccountMenu'
 import { useSession } from '../features/auth/sessionContext'
+import { reflowTransition } from '../lib/transitions'
 import { DESTINATIONS } from './navigation'
 import layout from './AppLayout.module.css'
 import styles from './TopNav.module.css'
 
-function PrimaryLinks({ onNavigate }: { onNavigate?: () => void }) {
+interface PrimaryLinksProps {
+  onNavigate?: () => void
+  /** Draws the current-destination pill as one element that slides between links. */
+  sliding?: boolean
+}
+
+function PrimaryLinks({ onNavigate, sliding }: PrimaryLinksProps) {
   return (
     <>
       {DESTINATIONS.map((destination) => (
-        <NavLink key={destination.to} to={destination.to} className={styles.link} onClick={onNavigate}>
-          {destination.label}
-          {destination.status && <StatusBadge>{destination.status}</StatusBadge>}
+        <NavLink key={destination.to} to={destination.to} viewTransition className={sliding ? styles.link : styles.drawerLink} onClick={onNavigate}>
+          {({ isActive }) => (
+            <>
+              {sliding && isActive && <motion.span layoutId="nav-indicator" className={styles.indicator} transition={reflowTransition} />}
+              {destination.label}
+              {destination.status && <StatusBadge>{destination.status}</StatusBadge>}
+            </>
+          )}
         </NavLink>
       ))}
     </>
@@ -81,14 +94,20 @@ function MobileMenu() {
 export function TopNav() {
   const { session } = useSession()
   const { state } = useAuthLinks()
+  const location = useLocation()
+  const { scrollY } = useScroll()
+  const [scrolled, setScrolled] = useState(false)
+  useMotionValueEvent(scrollY, 'change', (offset) => setScrolled(offset > 8))
+  // The home page's hero runs under the bar, so the bar is clear until the page scrolls.
+  const overlay = location.pathname === '/' && !scrolled
   return (
-    <header className={styles.header}>
+    <header className={styles.header} data-scrolled={scrolled} data-overlay={overlay}>
       <div className={`${layout.container} ${styles.bar}`}>
-        <Link to="/" className={styles.brand} aria-label="RigWorks home">
+        <Link to="/" viewTransition className={styles.brand} aria-label="RigWorks home">
           <BrandLockup size={19} />
         </Link>
         <nav className={styles.links} aria-label="Main">
-          <PrimaryLinks />
+          <PrimaryLinks sliding />
         </nav>
         <div className={styles.account}>
           {session.status === 'loading' && <Skeleton width="148px" height="32px" radius="md" />}
