@@ -1684,7 +1684,7 @@
   {
     "brand": "Noctua",
     "name": "NH-L9A-AM5",
-    "category": "Cooling",
+    "category": "CpuCooler",
     "price": 52.38,
     "cooling": {
       "kind": "CpuCooler",
@@ -1717,7 +1717,7 @@
   {
     "brand": "Noctua",
     "name": "NH-L9A-AM5 CHROMAX.BLACK",
-    "category": "Cooling",
+    "category": "CpuCooler",
     "price": 62.47,
     "cooling": {
       "kind": "CpuCooler",
@@ -1750,7 +1750,7 @@
   {
     "brand": "Noctua",
     "name": "NH-D15 G2 chromax.black",
-    "category": "Cooling",
+    "category": "CpuCooler",
     "price": 159.9,
     "cooling": {
       "kind": "CpuCooler",
@@ -1792,7 +1792,7 @@
   {
     "brand": "Noctua",
     "name": "NH-L9x65 chromax.black",
-    "category": "Cooling",
+    "category": "CpuCooler",
     "price": 69.9,
     "cooling": {
       "kind": "CpuCooler",
@@ -1834,7 +1834,7 @@
   {
     "brand": "Noctua",
     "name": "NH-U12A chromax.black",
-    "category": "Cooling",
+    "category": "CpuCooler",
     "price": 134.58,
     "cooling": {
       "kind": "CpuCooler",
@@ -1876,7 +1876,7 @@
   {
     "brand": "Noctua",
     "name": "NH-D15 G2",
-    "category": "Cooling",
+    "category": "CpuCooler",
     "price": 149,
     "cooling": {
       "kind": "CpuCooler",
@@ -1918,7 +1918,7 @@
   {
     "brand": "Noctua",
     "name": "NH-D9L",
-    "category": "Cooling",
+    "category": "CpuCooler",
     "price": 59.9,
     "cooling": {
       "kind": "CpuCooler",
@@ -1960,7 +1960,7 @@
   {
     "brand": "Noctua",
     "name": "NH-U12S chromax.black",
-    "category": "Cooling",
+    "category": "CpuCooler",
     "price": 89.9,
     "cooling": {
       "kind": "CpuCooler",
@@ -2002,7 +2002,7 @@
   {
     "brand": "Noctua",
     "name": "NH-L9i",
-    "category": "Cooling",
+    "category": "CpuCooler",
     "price": 49.9,
     "cooling": {
       "kind": "CpuCooler",
@@ -2039,7 +2039,7 @@
   {
     "brand": "Noctua",
     "name": "NH-L9a-AM4",
-    "category": "Cooling",
+    "category": "CpuCooler",
     "price": 49.9,
     "cooling": {
       "kind": "CpuCooler",
@@ -2072,7 +2072,7 @@
   {
     "brand": "Noctua",
     "name": "NH-U9S",
-    "category": "Cooling",
+    "category": "CpuCooler",
     "price": 74.06,
     "cooling": {
       "kind": "CpuCooler",
@@ -2114,7 +2114,7 @@
   {
     "brand": "Noctua",
     "name": "NH-U12S redux",
-    "category": "Cooling",
+    "category": "CpuCooler",
     "price": 41.9,
     "cooling": {
       "kind": "CpuCooler",
@@ -2156,7 +2156,7 @@
   {
     "brand": "Noctua",
     "name": "NH-D12L CHROMAX.BLACK",
-    "category": "Cooling",
+    "category": "CpuCooler",
     "price": 114.41,
     "cooling": {
       "kind": "CpuCooler",
@@ -2198,7 +2198,7 @@
   {
     "brand": "Noctua",
     "name": "NH-L9i-17xx",
-    "category": "Cooling",
+    "category": "CpuCooler",
     "price": 52.38,
     "cooling": {
       "kind": "CpuCooler",
@@ -2233,7 +2233,7 @@
   {
     "brand": "Noctua",
     "name": "NH-P1",
-    "category": "Cooling",
+    "category": "CpuCooler",
     "price": 124.58,
     "cooling": {
       "kind": "CpuCooler",
@@ -2277,7 +2277,7 @@
   {
     "brand": "ARCTIC",
     "name": "Liquid Freezer III Pro 360",
-    "category": "Cooling",
+    "category": "CpuCooler",
     "price": 81.48,
     "cooling": {
       "kind": "CpuCooler",
@@ -2313,7 +2313,7 @@
   {
     "brand": "ARCTIC",
     "name": "Liquid Freezer III Pro A-RGB 360",
-    "category": "Cooling",
+    "category": "CpuCooler",
     "price": 90.49,
     "cooling": {
       "kind": "CpuCooler",
@@ -2349,7 +2349,7 @@
   {
     "brand": "ARCTIC",
     "name": "Liquid Freezer III Pro 240 mm",
-    "category": "Cooling",
+    "category": "CpuCooler",
     "price": 68.51,
     "cooling": {
       "kind": "CpuCooler",
@@ -2385,7 +2385,7 @@
   {
     "brand": "Corsair",
     "name": "NAUTILUS 360 RS LCD",
-    "category": "Cooling",
+    "category": "CpuCooler",
     "price": 114.9,
     "cooling": {
       "kind": "CpuCooler",
@@ -2416,7 +2416,7 @@
   {
     "brand": "NZXT",
     "name": "Kraken Elite 360 (2024)",
-    "category": "Cooling",
+    "category": "CpuCooler",
     "price": 247.8,
     "cooling": {
       "kind": "CpuCooler",
@@ -2447,7 +2447,7 @@
   {
     "brand": "NZXT",
     "name": "Kraken 240",
-    "category": "Cooling",
+    "category": "CpuCooler",
     "price": 133.85,
     "cooling": {
       "kind": "CpuCooler",
@@ -2478,7 +2478,7 @@
   {
     "brand": "Corsair",
     "name": "iCUE LINK TITAN 360 RX RGB",
-    "category": "Cooling",
+    "category": "CpuCooler",
     "price": 150.24,
     "cooling": {
       "kind": "CpuCooler",
@@ -2514,7 +2514,7 @@
   {
     "brand": "NZXT",
     "name": "Kraken Plus 360",
-    "category": "Cooling",
+    "category": "CpuCooler",
     "price": 163.19,
     "cooling": {
       "kind": "CpuCooler",
@@ -2552,7 +2552,7 @@
   {
     "brand": "NZXT",
     "name": "Kraken Plus 240",
-    "category": "Cooling",
+    "category": "CpuCooler",
     "price": 119.9,
     "cooling": {
       "kind": "CpuCooler",
@@ -2590,7 +2590,7 @@
   {
     "brand": "ARCTIC",
     "name": "Liquid Freezer III Pro 280 mm",
-    "category": "Cooling",
+    "category": "CpuCooler",
     "price": 76.98,
     "cooling": {
       "kind": "CpuCooler",
@@ -2626,7 +2626,7 @@
   {
     "brand": "NZXT",
     "name": "Kraken Elite 420 RGB (2025)",
-    "category": "Cooling",
+    "category": "CpuCooler",
     "price": 325.9,
     "cooling": {
       "kind": "CpuCooler",
@@ -2657,7 +2657,7 @@
   {
     "brand": "Corsair",
     "name": "iCUE LINK TITAN 240 RX RGB",
-    "category": "Cooling",
+    "category": "CpuCooler",
     "price": 79.9,
     "cooling": {
       "kind": "CpuCooler",
@@ -2693,7 +2693,7 @@
   {
     "brand": "NZXT",
     "name": "Kraken Elite 240 (2024)",
-    "category": "Cooling",
+    "category": "CpuCooler",
     "price": 168.9,
     "cooling": {
       "kind": "CpuCooler",
@@ -2724,7 +2724,7 @@
   {
     "brand": "Corsair",
     "name": "iCUE H170i ELITE CAPELLIX 420 mm",
-    "category": "Cooling",
+    "category": "CpuCooler",
     "price": 266.08,
     "cooling": {
       "kind": "CpuCooler",
@@ -2755,7 +2755,7 @@
   {
     "brand": "ARCTIC",
     "name": "Liquid Freezer III Pro A-RGB 420 mm",
-    "category": "Cooling",
+    "category": "CpuCooler",
     "price": 105.99,
     "cooling": {
       "kind": "CpuCooler",
@@ -2786,7 +2786,7 @@
   {
     "brand": "Cooler Master",
     "name": "Hyper 212 Black Edition",
-    "category": "Cooling",
+    "category": "CpuCooler",
     "price": 33.2,
     "cooling": {
       "kind": "CpuCooler",
@@ -2817,7 +2817,7 @@
   {
     "brand": "be quiet!",
     "name": "Dark Rock Pro 5",
-    "category": "Cooling",
+    "category": "CpuCooler",
     "price": 92.32,
     "cooling": {
       "kind": "CpuCooler",
@@ -2848,7 +2848,7 @@
   {
     "brand": "AMD",
     "name": "Wraith Prism",
-    "category": "Cooling",
+    "category": "CpuCooler",
     "price": 25.49,
     "cooling": {
       "kind": "CpuCooler",
@@ -2879,7 +2879,7 @@
   {
     "brand": "Thermalright",
     "name": "Peerless Assassin 120 SE ARGB",
-    "category": "Cooling",
+    "category": "CpuCooler",
     "price": 32.83,
     "cooling": {
       "kind": "CpuCooler",
@@ -2917,7 +2917,7 @@
   {
     "brand": "Cooler Master",
     "name": "Hyper 212 Spectrum V3",
-    "category": "Cooling",
+    "category": "CpuCooler",
     "price": 24.94,
     "cooling": {
       "kind": "CpuCooler",
@@ -2948,7 +2948,7 @@
   {
     "brand": "Thermalright",
     "name": "Phantom Spirit EVO",
-    "category": "Cooling",
+    "category": "CpuCooler",
     "price": 54.68,
     "cooling": {
       "kind": "CpuCooler",
@@ -2986,7 +2986,7 @@
   {
     "brand": "be quiet!",
     "name": "Pure Rock 3",
-    "category": "Cooling",
+    "category": "CpuCooler",
     "price": 35.99,
     "cooling": {
       "kind": "CpuCooler",
@@ -3017,7 +3017,7 @@
   {
     "brand": "Deepcool",
     "name": "AK400",
-    "category": "Cooling",
+    "category": "CpuCooler",
     "price": 43.65,
     "cooling": {
       "kind": "CpuCooler",
@@ -3048,7 +3048,7 @@
   {
     "brand": "Cooler Master",
     "name": "Hyper 212 RGB Black Edition",
-    "category": "Cooling",
+    "category": "CpuCooler",
     "price": 74.69,
     "cooling": {
       "kind": "CpuCooler",
@@ -3079,7 +3079,7 @@
   {
     "brand": "be quiet!",
     "name": "Pure Rock Pro 3",
-    "category": "Cooling",
+    "category": "CpuCooler",
     "price": 50.41,
     "cooling": {
       "kind": "CpuCooler",
@@ -3110,7 +3110,7 @@
   {
     "brand": "Thermalright",
     "name": "Assassin X Refined SE ARGB",
-    "category": "Cooling",
+    "category": "CpuCooler",
     "price": 26.9,
     "cooling": {
       "kind": "CpuCooler",
@@ -3148,7 +3148,7 @@
   {
     "brand": "Thermalright",
     "name": "Peerless Assassin 120 SE",
-    "category": "Cooling",
+    "category": "CpuCooler",
     "price": 34.2,
     "cooling": {
       "kind": "CpuCooler",
@@ -3186,7 +3186,7 @@
   {
     "brand": "be quiet!",
     "name": "Dark Rock 5",
-    "category": "Cooling",
+    "category": "CpuCooler",
     "price": 67.66,
     "cooling": {
       "kind": "CpuCooler",
@@ -3217,7 +3217,7 @@
   {
     "brand": "Asus",
     "name": "ROG Ryujin III 360 ARGB Extreme",
-    "category": "Cooling",
+    "category": "CpuCooler",
     "price": 305,
     "cooling": {
       "kind": "CpuCooler",
@@ -3248,7 +3248,7 @@
   {
     "brand": "Asus",
     "name": "ROG Ryuo IV SLC 360 ARGB",
-    "category": "Cooling",
+    "category": "CpuCooler",
     "price": 347.01,
     "cooling": {
       "kind": "CpuCooler",
@@ -3279,7 +3279,7 @@
   {
     "brand": "Alpenföhn",
     "name": "Glacier Water 240",
-    "category": "Cooling",
+    "category": "CpuCooler",
     "price": 212.36,
     "cooling": {
       "kind": "CpuCooler",
@@ -3310,7 +3310,7 @@
   {
     "brand": "TRYX",
     "name": "PANORAMA SE ARGB 360 mm",
-    "category": "Cooling",
+    "category": "CpuCooler",
     "price": 289,
     "cooling": {
       "kind": "CpuCooler",
@@ -3341,7 +3341,7 @@
   {
     "brand": "Cooler Master",
     "name": "MasterLiquid 360L Core ARGB",
-    "category": "Cooling",
+    "category": "CpuCooler",
     "price": 93.38,
     "cooling": {
       "kind": "CpuCooler",
@@ -3372,7 +3372,7 @@
   {
     "brand": "Lian Li",
     "name": "Hydroshift LCD 360S",
-    "category": "Cooling",
+    "category": "CpuCooler",
     "price": 178.8,
     "cooling": {
       "kind": "CpuCooler",
@@ -3403,7 +3403,7 @@
   {
     "brand": "Thermalright",
     "name": "Frozen Notte ARGB 360 mm",
-    "category": "Cooling",
+    "category": "CpuCooler",
     "price": 44.74,
     "cooling": {
       "kind": "CpuCooler",
@@ -3434,7 +3434,7 @@
   {
     "brand": "be quiet!",
     "name": "Silent Loop 3 360 mm",
-    "category": "Cooling",
+    "category": "CpuCooler",
     "price": 127.8,
     "cooling": {
       "kind": "CpuCooler",
@@ -3465,7 +3465,7 @@
   {
     "brand": "Cooler Master",
     "name": "MasterLiquid 240L Core ARGB",
-    "category": "Cooling",
+    "category": "CpuCooler",
     "price": 72.85,
     "cooling": {
       "kind": "CpuCooler",
@@ -3496,7 +3496,7 @@
   {
     "brand": "Lian Li",
     "name": "Galahad II Trinity SL-INF 360 mm",
-    "category": "Cooling",
+    "category": "CpuCooler",
     "price": 198,
     "cooling": {
       "kind": "CpuCooler",
@@ -3527,7 +3527,7 @@
   {
     "brand": "be quiet!",
     "name": "Silent Loop 3 420 mm",
-    "category": "Cooling",
+    "category": "CpuCooler",
     "price": 134.8,
     "cooling": {
       "kind": "CpuCooler",
@@ -3558,7 +3558,7 @@
   {
     "brand": "TRYX",
     "name": "PANORAMA ARGB (2025) 360 mm",
-    "category": "Cooling",
+    "category": "CpuCooler",
     "price": 356.94,
     "cooling": {
       "kind": "CpuCooler",
@@ -3589,7 +3589,7 @@
   {
     "brand": "Lian Li",
     "name": "Hydroshift II LCD-S 360 TL",
-    "category": "Cooling",
+    "category": "CpuCooler",
     "price": 226,
     "cooling": {
       "kind": "CpuCooler",
@@ -3620,7 +3620,7 @@
   {
     "brand": "Lian Li",
     "name": "Galahad II Lite RGB 360 mm",
-    "category": "Cooling",
+    "category": "CpuCooler",
     "price": 97.87,
     "cooling": {
       "kind": "CpuCooler",
@@ -14750,43 +14750,1193 @@
     }
   },
   {
-    "brand": "Noctua",
-    "name": "NF-A12x25 PWM",
-    "category": "Cooling",
-    "price": null,
+    "brand": "Lian Li",
+    "name": "UNI FAN SL-Infinity 120 Black 3-Pack",
+    "category": "CaseFan",
+    "price": 76.74,
     "cooling": {
       "kind": "CaseFan",
+      "fansPerPack": 3,
+      "sizeMm": 120,
+      "thicknessMm": 25,
+      "maxFanRpm": 2100,
+      "airflowCfm": 61.3,
+      "staticPressureMmH2O": 2.66,
+      "noiseDbA": 29,
+      "connector": "7-pin (controller)",
+      "fanPowerWatts": 5.16,
+      "lighting": "ARGB"
+    },
+    "origin": {
+      "externalId": "fan:uni-fan-sl-infinity-120-black-3-pack",
+      "productUrl": "https://lian-li.com/product/uni-fan-sl-infinity/",
+      "datasetUrl": "https://github.com/docyx/pc-part-dataset/blob/06ffc8eec068db5e8145e012ad2ec11e56a7c969/data/json/case-fan.json",
+      "specificationSourceUrl": "https://lian-li.com/product/uni-fan-sl-infinity/",
+      "referencePriceSourceUrl": "https://github.com/docyx/pc-part-dataset/blob/06ffc8eec068db5e8145e012ad2ec11e56a7c969/data/json/case-fan.json",
+      "referencePriceDate": "2025-07-23"
+    },
+    "image": {
+      "path": "/api/catalog-images/ffaad07f205adc74d5cc19ea04e446720015dfb78b748563b1b03034fe081624.webp",
+      "sourceUrl": "https://lian-li.com/wp-content/uploads/2022/06/uni_fan_inf-photo-04.jpg",
+      "widthPx": 896,
+      "heightPx": 896,
+      "bytes": 44726,
+      "sha256": "ffaad07f205adc74d5cc19ea04e446720015dfb78b748563b1b03034fe081624",
+      "originalSha256": "d2dab083f06355f8dd40e99475c18ecd902e3387e8bd20afb7fdca9fd4511e0b",
+      "backgroundThreshold": 246
+    }
+  },
+  {
+    "brand": "Noctua",
+    "name": "NF-A12x25 PWM chromax.black.swap",
+    "category": "CaseFan",
+    "price": 32.36,
+    "cooling": {
+      "kind": "CaseFan",
+      "fansPerPack": 1,
+      "sizeMm": 120,
+      "thicknessMm": 25,
       "maxFanRpm": 2000,
-      "fanPowerWatts": 1.68
+      "airflowCfm": 60.09,
+      "staticPressureMmH2O": 2.34,
+      "noiseDbA": 22.6,
+      "connector": "4-pin PWM",
+      "fanPowerWatts": 1.68,
+      "lighting": "None"
+    },
+    "origin": {
+      "externalId": "noctua:nf-a12x25-pwm-chromax-black-swap",
+      "productUrl": "https://www.noctua.at/en/products/nf-a12x25-pwm-chromax-black-swap",
+      "datasetUrl": "https://github.com/docyx/pc-part-dataset/blob/06ffc8eec068db5e8145e012ad2ec11e56a7c969/data/json/case-fan.json",
+      "specificationSourceUrl": "https://www.noctua.at/en/products/nf-a12x25-pwm-chromax-black-swap",
+      "referencePriceSourceUrl": "https://github.com/docyx/pc-part-dataset/blob/06ffc8eec068db5e8145e012ad2ec11e56a7c969/data/json/case-fan.json",
+      "referencePriceDate": "2025-07-23"
+    },
+    "image": {
+      "path": "/api/catalog-images/56ed26c453673c1bff85bda18cb65fd94e2f774c991fa15e73f71600bfeb25ed.webp",
+      "sourceUrl": "https://cdn.noctua.at/media/nf_a12_x_25_chromax_black_swap_2.png",
+      "widthPx": 896,
+      "heightPx": 896,
+      "bytes": 97172,
+      "sha256": "56ed26c453673c1bff85bda18cb65fd94e2f774c991fa15e73f71600bfeb25ed",
+      "originalSha256": "99bc854fb3ff3aac24ffef758f551c72e84c22c0886015c557ba003998de491a",
+      "backgroundThreshold": 246
+    }
+  },
+  {
+    "brand": "Thermalright",
+    "name": "TL-C12C-S X3 3-Pack",
+    "category": "CaseFan",
+    "price": 11.59,
+    "cooling": {
+      "kind": "CaseFan",
+      "fansPerPack": 3,
+      "sizeMm": 120,
+      "thicknessMm": 25,
+      "maxFanRpm": 1550,
+      "airflowCfm": 66.17,
+      "staticPressureMmH2O": 1.53,
+      "noiseDbA": 25.6,
+      "connector": "4-pin PWM",
+      "fanPowerWatts": 2.4,
+      "lighting": "ARGB"
+    },
+    "origin": {
+      "externalId": "fan:tl-c12c-s-x3-3-pack",
+      "productUrl": "https://www.thermalright.com/product/tl-c12c-s-x3/",
+      "datasetUrl": "https://github.com/docyx/pc-part-dataset/blob/06ffc8eec068db5e8145e012ad2ec11e56a7c969/data/json/case-fan.json",
+      "specificationSourceUrl": "https://www.thermalright.com/product/tl-c12c-s-x3/",
+      "referencePriceSourceUrl": "https://github.com/docyx/pc-part-dataset/blob/06ffc8eec068db5e8145e012ad2ec11e56a7c969/data/json/case-fan.json",
+      "referencePriceDate": "2025-07-23"
+    },
+    "image": {
+      "path": "/api/catalog-images/18d232c293b73f91aa73ce086c9129fdaa5427813cfe4812c949cf9da9769524.webp",
+      "sourceUrl": "https://www.thermalright.com/wp-content/uploads/2026/08/tl-c12c-s-x3-1.png",
+      "widthPx": 896,
+      "heightPx": 896,
+      "bytes": 52784,
+      "sha256": "18d232c293b73f91aa73ce086c9129fdaa5427813cfe4812c949cf9da9769524",
+      "originalSha256": "c8140484b5efe87862e1e18a54918d50a385fa3cd915dd792c51a8a0a204301c",
+      "backgroundThreshold": 246
+    }
+  },
+  {
+    "brand": "ARCTIC",
+    "name": "P12 PWM PST",
+    "category": "CaseFan",
+    "price": 8.52,
+    "cooling": {
+      "kind": "CaseFan",
+      "fansPerPack": 1,
+      "sizeMm": 120,
+      "thicknessMm": 25,
+      "maxFanRpm": 1800,
+      "airflowCfm": 56.3,
+      "staticPressureMmH2O": 2.2,
+      "noiseDbA": null,
+      "noiseSone": 0.3,
+      "connector": "4-pin PWM",
+      "fanPowerWatts": 1.2,
+      "lighting": "None"
+    },
+    "origin": {
+      "externalId": "fan:p12-pwm-pst",
+      "productUrl": "https://www.arctic.de/en/P12-PWM-PST/ACFAN00120A",
+      "datasetUrl": "https://github.com/docyx/pc-part-dataset/blob/06ffc8eec068db5e8145e012ad2ec11e56a7c969/data/json/case-fan.json",
+      "specificationSourceUrl": "https://www.arctic.de/en/P12-PWM-PST/ACFAN00120A",
+      "referencePriceSourceUrl": "https://github.com/docyx/pc-part-dataset/blob/06ffc8eec068db5e8145e012ad2ec11e56a7c969/data/json/case-fan.json",
+      "referencePriceDate": "2025-07-23"
+    },
+    "image": {
+      "path": "/api/catalog-images/3381688c7d8da810a9e2d59583231c6a33e6bc8c9ed309d7d9f325b7d3c5415e.webp",
+      "sourceUrl": "https://www.arctic.de/media/51/49/e8/1583760048/P12_PWM_PST_Black_01.jpg",
+      "widthPx": 896,
+      "heightPx": 896,
+      "bytes": 89470,
+      "sha256": "3381688c7d8da810a9e2d59583231c6a33e6bc8c9ed309d7d9f325b7d3c5415e",
+      "originalSha256": "4349d68e69267ca9e446d826e8923be8b7ae5ea42e493a7d77afa4c6e5d08ee8",
+      "backgroundThreshold": 246
+    }
+  },
+  {
+    "brand": "Thermalright",
+    "name": "TL-C12C X3 3-Pack",
+    "category": "CaseFan",
+    "price": 10.23,
+    "cooling": {
+      "kind": "CaseFan",
+      "fansPerPack": 3,
+      "sizeMm": 120,
+      "thicknessMm": 25,
+      "maxFanRpm": 1550,
+      "airflowCfm": 66.17,
+      "staticPressureMmH2O": 1.53,
+      "noiseDbA": 25.6,
+      "connector": "4-pin PWM",
+      "fanPowerWatts": 2.4,
+      "lighting": "None"
+    },
+    "origin": {
+      "externalId": "fan:tl-c12c-x3-3-pack",
+      "productUrl": "https://www.thermalright.com/product/tl-c12c-x3/",
+      "datasetUrl": "https://github.com/docyx/pc-part-dataset/blob/06ffc8eec068db5e8145e012ad2ec11e56a7c969/data/json/case-fan.json",
+      "specificationSourceUrl": "https://www.thermalright.com/product/tl-c12c-x3/",
+      "referencePriceSourceUrl": "https://github.com/docyx/pc-part-dataset/blob/06ffc8eec068db5e8145e012ad2ec11e56a7c969/data/json/case-fan.json",
+      "referencePriceDate": "2025-07-23"
+    },
+    "image": {
+      "path": "/api/catalog-images/122c80e71c9912241086e9d80f4e87a4bb20e3c55c4c0ef73a32862394b939e5.webp",
+      "sourceUrl": "https://www.thermalright.com/wp-content/uploads/2026/08/tl-c12c-x3.png",
+      "widthPx": 896,
+      "heightPx": 896,
+      "bytes": 68682,
+      "sha256": "122c80e71c9912241086e9d80f4e87a4bb20e3c55c4c0ef73a32862394b939e5",
+      "originalSha256": "bdd25febbdf526907a7a4e19fa9de09951f847d5a2ea71c60e22177824144645",
+      "backgroundThreshold": 246
+    }
+  },
+  {
+    "brand": "ARCTIC",
+    "name": "P12 PWM PST 5-Pack",
+    "category": "CaseFan",
+    "price": 34.56,
+    "cooling": {
+      "kind": "CaseFan",
+      "fansPerPack": 5,
+      "sizeMm": 120,
+      "thicknessMm": 25,
+      "maxFanRpm": 1800,
+      "airflowCfm": 56.3,
+      "staticPressureMmH2O": 2.2,
+      "noiseDbA": null,
+      "noiseSone": 0.3,
+      "connector": "4-pin PWM",
+      "fanPowerWatts": 1.2,
+      "lighting": "None"
+    },
+    "origin": {
+      "externalId": "fan:p12-pwm-pst-5-pack",
+      "productUrl": "https://www.arctic.de/en/P12-PWM-PST/ACFAN00137A",
+      "datasetUrl": "https://github.com/docyx/pc-part-dataset/blob/06ffc8eec068db5e8145e012ad2ec11e56a7c969/data/json/case-fan.json",
+      "specificationSourceUrl": "https://www.arctic.de/en/P12-PWM-PST/ACFAN00137A",
+      "referencePriceSourceUrl": "https://github.com/docyx/pc-part-dataset/blob/06ffc8eec068db5e8145e012ad2ec11e56a7c969/data/json/case-fan.json",
+      "referencePriceDate": "2025-07-23"
+    },
+    "image": {
+      "path": "/api/catalog-images/af49c4bf6195f76a42f2f93afe42d4bdc66a27901b8d024929c4b90d20d45c2d.webp",
+      "sourceUrl": "https://www.arctic.de/media/c4/92/18/1589366395/P12_PWM_PST_Value_Pack_G01.jpg",
+      "widthPx": 896,
+      "heightPx": 896,
+      "bytes": 57286,
+      "sha256": "af49c4bf6195f76a42f2f93afe42d4bdc66a27901b8d024929c4b90d20d45c2d",
+      "originalSha256": "8222829599d36dbff2b739d4f135e20259ed02809a27405d8b34a22599f169fb",
+      "backgroundThreshold": 246
+    }
+  },
+  {
+    "brand": "Noctua",
+    "name": "NF-A12x25 PWM",
+    "category": "CaseFan",
+    "price": 29.81,
+    "cooling": {
+      "kind": "CaseFan",
+      "fansPerPack": 1,
+      "sizeMm": 120,
+      "thicknessMm": 25,
+      "maxFanRpm": 2000,
+      "airflowCfm": 60.09,
+      "staticPressureMmH2O": 2.34,
+      "noiseDbA": 22.6,
+      "connector": "4-pin PWM",
+      "fanPowerWatts": 1.68,
+      "lighting": "None"
     },
     "origin": {
       "externalId": "noctua:nf-a12x25-pwm",
       "productUrl": "https://www.noctua.at/en/products/nf-a12x25-pwm",
-      "datasetUrl": "https://www.noctua.at/en/products/nf-a12x25-pwm/specifications",
-      "specificationSourceUrl": "https://www.noctua.at/en/products/nf-a12x25-pwm/specifications",
-      "referencePriceSourceUrl": null,
-      "referencePriceDate": null
+      "datasetUrl": "https://github.com/docyx/pc-part-dataset/blob/06ffc8eec068db5e8145e012ad2ec11e56a7c969/data/json/case-fan.json",
+      "specificationSourceUrl": "https://www.noctua.at/en/products/nf-a12x25-pwm",
+      "referencePriceSourceUrl": "https://github.com/docyx/pc-part-dataset/blob/06ffc8eec068db5e8145e012ad2ec11e56a7c969/data/json/case-fan.json",
+      "referencePriceDate": "2025-07-23"
     },
-    "image": null
+    "image": {
+      "path": "/api/catalog-images/5258a85b57046f5b9b91597db3f5056ce0abd8b5ea0d32049b8cb4c64d9029a3.webp",
+      "sourceUrl": "https://cdn.noctua.at/media/nf_a12x25_1.jpg",
+      "widthPx": 896,
+      "heightPx": 896,
+      "bytes": 66292,
+      "sha256": "5258a85b57046f5b9b91597db3f5056ce0abd8b5ea0d32049b8cb4c64d9029a3",
+      "originalSha256": "b964da461fd6716ea55966506edb4c01454b17928ee39853ad6b449f28dcc2a9",
+      "backgroundThreshold": 246
+    }
+  },
+  {
+    "brand": "Noctua",
+    "name": "NF-P12 redux-1700 PWM",
+    "category": "CaseFan",
+    "price": 13.18,
+    "cooling": {
+      "kind": "CaseFan",
+      "fansPerPack": 1,
+      "sizeMm": 120,
+      "thicknessMm": 25,
+      "maxFanRpm": 1700,
+      "airflowCfm": 70.75,
+      "staticPressureMmH2O": 2.83,
+      "noiseDbA": 25.1,
+      "connector": "4-pin PWM",
+      "fanPowerWatts": 1.08,
+      "lighting": "None"
+    },
+    "origin": {
+      "externalId": "noctua:nf-p12-redux-1700-pwm",
+      "productUrl": "https://www.noctua.at/en/products/nf-p12-redux-1700-pwm",
+      "datasetUrl": "https://github.com/docyx/pc-part-dataset/blob/06ffc8eec068db5e8145e012ad2ec11e56a7c969/data/json/case-fan.json",
+      "specificationSourceUrl": "https://www.noctua.at/en/products/nf-p12-redux-1700-pwm",
+      "referencePriceSourceUrl": "https://github.com/docyx/pc-part-dataset/blob/06ffc8eec068db5e8145e012ad2ec11e56a7c969/data/json/case-fan.json",
+      "referencePriceDate": "2025-07-23"
+    },
+    "image": {
+      "path": "/api/catalog-images/6fb36042e912abad40d833ff452c68a96a611218a34767d02c3e22f45a82679d.webp",
+      "sourceUrl": "https://cdn.noctua.at/media/nf_p12_redux_1.jpg",
+      "widthPx": 896,
+      "heightPx": 896,
+      "bytes": 52822,
+      "sha256": "6fb36042e912abad40d833ff452c68a96a611218a34767d02c3e22f45a82679d",
+      "originalSha256": "3f9fdec81782a50f5936f1ef9d9da84737141efc7674a1fe6d343aa76e9d0e8d",
+      "backgroundThreshold": 246
+    }
+  },
+  {
+    "brand": "ARCTIC",
+    "name": "P14 PWM PST",
+    "category": "CaseFan",
+    "price": 10.41,
+    "cooling": {
+      "kind": "CaseFan",
+      "fansPerPack": 1,
+      "sizeMm": 140,
+      "thicknessMm": 27,
+      "maxFanRpm": 1700,
+      "airflowCfm": 72.8,
+      "staticPressureMmH2O": 2.4,
+      "noiseDbA": null,
+      "noiseSone": 0.3,
+      "connector": "4-pin PWM",
+      "fanPowerWatts": 1.44,
+      "lighting": "None"
+    },
+    "origin": {
+      "externalId": "fan:p14-pwm-pst",
+      "productUrl": "https://www.arctic.de/en/P14-PWM-PST/ACFAN00125A",
+      "datasetUrl": "https://github.com/docyx/pc-part-dataset/blob/06ffc8eec068db5e8145e012ad2ec11e56a7c969/data/json/case-fan.json",
+      "specificationSourceUrl": "https://www.arctic.de/en/P14-PWM-PST/ACFAN00125A",
+      "referencePriceSourceUrl": "https://github.com/docyx/pc-part-dataset/blob/06ffc8eec068db5e8145e012ad2ec11e56a7c969/data/json/case-fan.json",
+      "referencePriceDate": "2025-07-23"
+    },
+    "image": {
+      "path": "/api/catalog-images/738c930ee54e859f54992eec184d6a9dde9c86655937b9120e8512768f01baee.webp",
+      "sourceUrl": "https://www.arctic.de/media/55/49/1d/1613497841/P_Series_P14_frontsideview_PST.png",
+      "widthPx": 896,
+      "heightPx": 896,
+      "bytes": 95218,
+      "sha256": "738c930ee54e859f54992eec184d6a9dde9c86655937b9120e8512768f01baee",
+      "originalSha256": "2b549aa4b14c1a754f50efa97bb0819ee23570fb0dd6f30a91eac308454e49a3",
+      "backgroundThreshold": 246
+    }
+  },
+  {
+    "brand": "Corsair",
+    "name": "RS120 ARGB",
+    "category": "CaseFan",
+    "price": 17.04,
+    "cooling": {
+      "kind": "CaseFan",
+      "fansPerPack": 1,
+      "sizeMm": 120,
+      "thicknessMm": 25,
+      "maxFanRpm": 2100,
+      "airflowCfm": 72.8,
+      "staticPressureMmH2O": 4.15,
+      "noiseDbA": 36,
+      "connector": "4-pin PWM",
+      "fanPowerWatts": 4.8,
+      "lighting": "ARGB"
+    },
+    "origin": {
+      "externalId": "fan:rs120-argb",
+      "productUrl": "https://www.corsair.com/us/en/p/case-fans/co-9050180-ww/rs120-argb-120mm-pwm-fan-co-9050180-ww",
+      "datasetUrl": "https://github.com/docyx/pc-part-dataset/blob/06ffc8eec068db5e8145e012ad2ec11e56a7c969/data/json/case-fan.json",
+      "specificationSourceUrl": "https://www.corsair.com/us/en/p/case-fans/co-9050180-ww/rs120-argb-120mm-pwm-fan-co-9050180-ww",
+      "referencePriceSourceUrl": "https://github.com/docyx/pc-part-dataset/blob/06ffc8eec068db5e8145e012ad2ec11e56a7c969/data/json/case-fan.json",
+      "referencePriceDate": "2025-07-23"
+    },
+    "image": {
+      "path": "/api/catalog-images/983d3e0ccc68c18f934264237d832393e3deadedb99850bab40b227e5bf62e26.webp",
+      "sourceUrl": "https://assets.corsair.com/image/upload/products/Fans/base-rs-argb-series-config/gallery/120/single/black/RS120_ARGB_BLK_SNGL_01.webp",
+      "widthPx": 896,
+      "heightPx": 896,
+      "bytes": 49594,
+      "sha256": "983d3e0ccc68c18f934264237d832393e3deadedb99850bab40b227e5bf62e26",
+      "originalSha256": "c67d7a5d4f9d0983781eeaba6c3d15454136b4d57ef3f6b1d30bce59a22ca6c5",
+      "backgroundThreshold": 246
+    }
+  },
+  {
+    "brand": "Thermalright",
+    "name": "TL-C12CW-S X3 3-Pack",
+    "category": "CaseFan",
+    "price": 11.25,
+    "cooling": {
+      "kind": "CaseFan",
+      "fansPerPack": 3,
+      "sizeMm": 120,
+      "thicknessMm": 25,
+      "maxFanRpm": 1550,
+      "airflowCfm": 66.17,
+      "staticPressureMmH2O": 1.53,
+      "noiseDbA": 25.6,
+      "connector": "4-pin PWM",
+      "fanPowerWatts": 2.4,
+      "lighting": "ARGB"
+    },
+    "origin": {
+      "externalId": "fan:tl-c12cw-s-x3-3-pack",
+      "productUrl": "https://www.thermalright.com/product/tl-c12cw-s-x3/",
+      "datasetUrl": "https://github.com/docyx/pc-part-dataset/blob/06ffc8eec068db5e8145e012ad2ec11e56a7c969/data/json/case-fan.json",
+      "specificationSourceUrl": "https://www.thermalright.com/product/tl-c12cw-s-x3/",
+      "referencePriceSourceUrl": "https://github.com/docyx/pc-part-dataset/blob/06ffc8eec068db5e8145e012ad2ec11e56a7c969/data/json/case-fan.json",
+      "referencePriceDate": "2025-07-23"
+    },
+    "image": {
+      "path": "/api/catalog-images/278480f2e7cd820fb1dc003c18d36bf8c16e3710607f8936d3b02a6859978269.webp",
+      "sourceUrl": "https://www.thermalright.com/wp-content/uploads/2026/08/tl-c12cw-s-x3-1.png",
+      "widthPx": 896,
+      "heightPx": 896,
+      "bytes": 67390,
+      "sha256": "278480f2e7cd820fb1dc003c18d36bf8c16e3710607f8936d3b02a6859978269",
+      "originalSha256": "97a726735d8ac35f03c9172341b28c3497ef12f4999d10394f26af04ee0e6f28",
+      "backgroundThreshold": 246
+    }
+  },
+  {
+    "brand": "be quiet!",
+    "name": "Silent Wings Pro 4 120mm PWM",
+    "category": "CaseFan",
+    "price": 28.91,
+    "cooling": {
+      "kind": "CaseFan",
+      "fansPerPack": 1,
+      "sizeMm": 120,
+      "thicknessMm": 25,
+      "maxFanRpm": 3000,
+      "airflowCfm": 83.9,
+      "staticPressureMmH2O": 5.31,
+      "noiseDbA": 36.9,
+      "connector": "4-pin PWM",
+      "fanPowerWatts": 3.6,
+      "lighting": "None"
+    },
+    "origin": {
+      "externalId": "fan:silent-wings-pro-4-120mm-pwm",
+      "productUrl": "https://www.bequiet.com/en/casefans/3705",
+      "datasetUrl": "https://github.com/docyx/pc-part-dataset/blob/06ffc8eec068db5e8145e012ad2ec11e56a7c969/data/json/case-fan.json",
+      "specificationSourceUrl": "https://www.bequiet.com/en/casefans/3705",
+      "referencePriceSourceUrl": "https://github.com/docyx/pc-part-dataset/blob/06ffc8eec068db5e8145e012ad2ec11e56a7c969/data/json/case-fan.json",
+      "referencePriceDate": "2025-07-23"
+    },
+    "image": {
+      "path": "/api/catalog-images/0a27ffc6c4436ddbcd2537076b9cf39ae08f403c4ea53d0972db353e23c0d4f7.webp",
+      "sourceUrl": "https://www.bequiet.com/cdn/shop/files/ImageServer_d0453710-0830-4981-a6df-350b7d191f56.webp",
+      "widthPx": 896,
+      "heightPx": 896,
+      "bytes": 74860,
+      "sha256": "0a27ffc6c4436ddbcd2537076b9cf39ae08f403c4ea53d0972db353e23c0d4f7",
+      "originalSha256": "07a57f7211b3bc9e1fc560f12f7a17c37adc03262dbfc1c1337e82940667a052",
+      "backgroundThreshold": 246
+    }
+  },
+  {
+    "brand": "ARCTIC",
+    "name": "P12 PWM PST A-RGB 0dB 3-Pack",
+    "category": "CaseFan",
+    "price": 34.62,
+    "cooling": {
+      "kind": "CaseFan",
+      "fansPerPack": 3,
+      "sizeMm": 120,
+      "thicknessMm": 25,
+      "maxFanRpm": 2000,
+      "airflowCfm": 48.8,
+      "staticPressureMmH2O": 1.85,
+      "noiseDbA": null,
+      "noiseSone": 0.3,
+      "connector": "4-pin PWM",
+      "fanPowerWatts": 3.32,
+      "lighting": "ARGB"
+    },
+    "origin": {
+      "externalId": "fan:p12-pwm-pst-a-rgb-0db-3-pack",
+      "productUrl": "https://www.arctic.de/en/P12-PWM-PST-A-RGB/ACFAN00232A",
+      "datasetUrl": "https://github.com/docyx/pc-part-dataset/blob/06ffc8eec068db5e8145e012ad2ec11e56a7c969/data/json/case-fan.json",
+      "specificationSourceUrl": "https://www.arctic.de/en/P12-PWM-PST-A-RGB/ACFAN00232A",
+      "referencePriceSourceUrl": "https://github.com/docyx/pc-part-dataset/blob/06ffc8eec068db5e8145e012ad2ec11e56a7c969/data/json/case-fan.json",
+      "referencePriceDate": "2025-07-23"
+    },
+    "image": {
+      "path": "/api/catalog-images/cc3cd758a583c1ff0d1bcaf9d69cf3ce2dd4356658ec9396527c55524e1162f7.webp",
+      "sourceUrl": "https://www.arctic.de/media/50/58/e5/1617798522/P12_PWM_PST_ARGB_0dB_Value_Pack_G01.jpg",
+      "widthPx": 896,
+      "heightPx": 896,
+      "bytes": 80654,
+      "sha256": "cc3cd758a583c1ff0d1bcaf9d69cf3ce2dd4356658ec9396527c55524e1162f7",
+      "originalSha256": "6ee9052c448cac11a311eeddf756b4bc3e59f2864aac35aff85cb54f5d0cea60",
+      "backgroundThreshold": 246
+    }
+  },
+  {
+    "brand": "ARCTIC",
+    "name": "P12 Max",
+    "category": "CaseFan",
+    "price": 17.04,
+    "cooling": {
+      "kind": "CaseFan",
+      "fansPerPack": 1,
+      "sizeMm": 120,
+      "thicknessMm": 25,
+      "maxFanRpm": 3300,
+      "airflowCfm": 81.04,
+      "staticPressureMmH2O": 4.35,
+      "noiseDbA": null,
+      "noiseSone": 0.6,
+      "connector": "4-pin PWM",
+      "fanPowerWatts": 3.48,
+      "lighting": "None"
+    },
+    "origin": {
+      "externalId": "fan:p12-max",
+      "productUrl": "https://www.arctic.de/en/P12-Max/ACFAN00280A",
+      "datasetUrl": "https://github.com/docyx/pc-part-dataset/blob/06ffc8eec068db5e8145e012ad2ec11e56a7c969/data/json/case-fan.json",
+      "specificationSourceUrl": "https://www.arctic.de/en/P12-Max/ACFAN00280A",
+      "referencePriceSourceUrl": "https://github.com/docyx/pc-part-dataset/blob/06ffc8eec068db5e8145e012ad2ec11e56a7c969/data/json/case-fan.json",
+      "referencePriceDate": "2025-07-23"
+    },
+    "image": {
+      "path": "/api/catalog-images/846d268f2aeb4e7638870046c3e94fa24526b4161e9b6c8ed9b4c4367062ff92.webp",
+      "sourceUrl": "https://www.arctic.de/media/7b/fd/aa/1670325590/P12_MAX_G00.png",
+      "widthPx": 896,
+      "heightPx": 896,
+      "bytes": 62384,
+      "sha256": "846d268f2aeb4e7638870046c3e94fa24526b4161e9b6c8ed9b4c4367062ff92",
+      "originalSha256": "96c0c59037464fe73b109a23add04684b91fd87257fe9d62b8cf899157233162",
+      "backgroundThreshold": 246
+    }
+  },
+  {
+    "brand": "Thermalright",
+    "name": "TL-S12 X3 3-Pack",
+    "category": "CaseFan",
+    "price": 11.76,
+    "cooling": {
+      "kind": "CaseFan",
+      "fansPerPack": 3,
+      "sizeMm": 120,
+      "thicknessMm": 25,
+      "maxFanRpm": 1500,
+      "airflowCfm": 47.6,
+      "staticPressureMmH2O": 1.31,
+      "noiseDbA": 23.2,
+      "connector": "4-pin PWM",
+      "fanPowerWatts": 1.8,
+      "lighting": "ARGB"
+    },
+    "origin": {
+      "externalId": "fan:tl-s12-x3-3-pack",
+      "productUrl": "https://www.thermalright.com/product/tl-s12-x3/",
+      "datasetUrl": "https://github.com/docyx/pc-part-dataset/blob/06ffc8eec068db5e8145e012ad2ec11e56a7c969/data/json/case-fan.json",
+      "specificationSourceUrl": "https://www.thermalright.com/product/tl-s12-x3/",
+      "referencePriceSourceUrl": "https://github.com/docyx/pc-part-dataset/blob/06ffc8eec068db5e8145e012ad2ec11e56a7c969/data/json/case-fan.json",
+      "referencePriceDate": "2025-07-23"
+    },
+    "image": {
+      "path": "/api/catalog-images/bea88ed50e8ce420c4d02e5e3d5c7c87837c20b2693bb4779812029f4eb58c3d.webp",
+      "sourceUrl": "https://www.thermalright.com/wp-content/uploads/2026/08/tl-s12-x3-1.png",
+      "widthPx": 896,
+      "heightPx": 896,
+      "bytes": 127086,
+      "sha256": "bea88ed50e8ce420c4d02e5e3d5c7c87837c20b2693bb4779812029f4eb58c3d",
+      "originalSha256": "e526c66637e18e653b8ad2a2b054aabcf2a08228bc9494309b4a27544f1ce715",
+      "backgroundThreshold": 246
+    }
+  },
+  {
+    "brand": "Noctua",
+    "name": "NF-A14x25 G2 PWM",
+    "category": "CaseFan",
+    "price": 46.47,
+    "cooling": {
+      "kind": "CaseFan",
+      "fansPerPack": 1,
+      "sizeMm": 140,
+      "thicknessMm": 25,
+      "maxFanRpm": 1500,
+      "airflowCfm": 91.58,
+      "staticPressureMmH2O": 2.56,
+      "noiseDbA": 24.8,
+      "connector": "4-pin PWM",
+      "fanPowerWatts": 2.28,
+      "lighting": "None"
+    },
+    "origin": {
+      "externalId": "noctua:nf-a14x25-g2-pwm",
+      "productUrl": "https://www.noctua.at/en/products/nf-a14x25-g2-pwm",
+      "datasetUrl": "https://github.com/docyx/pc-part-dataset/blob/06ffc8eec068db5e8145e012ad2ec11e56a7c969/data/json/case-fan.json",
+      "specificationSourceUrl": "https://www.noctua.at/en/products/nf-a14x25-g2-pwm",
+      "referencePriceSourceUrl": "https://github.com/docyx/pc-part-dataset/blob/06ffc8eec068db5e8145e012ad2ec11e56a7c969/data/json/case-fan.json",
+      "referencePriceDate": "2025-07-23"
+    },
+    "image": {
+      "path": "/api/catalog-images/c85d830a691a19e4bd499a72504b73729d8096f7f1b8c93847ed68e3c8677e23.webp",
+      "sourceUrl": "https://cdn.noctua.at/media/noctua_nf_a14x25_g2_launch.png",
+      "widthPx": 896,
+      "heightPx": 896,
+      "bytes": 110296,
+      "sha256": "c85d830a691a19e4bd499a72504b73729d8096f7f1b8c93847ed68e3c8677e23",
+      "originalSha256": "80a32f9a82ebc47b0dbfa819c9ec609c58152ee6e69b54bb72bcdaaacd0b45f2",
+      "backgroundThreshold": 246
+    }
+  },
+  {
+    "brand": "ARCTIC",
+    "name": "P14 Max",
+    "category": "CaseFan",
+    "price": 11.08,
+    "cooling": {
+      "kind": "CaseFan",
+      "fansPerPack": 1,
+      "sizeMm": 140,
+      "thicknessMm": 27,
+      "maxFanRpm": 2800,
+      "airflowCfm": 95,
+      "staticPressureMmH2O": 4.18,
+      "noiseDbA": null,
+      "connector": "4-pin PWM",
+      "fanPowerWatts": 4.2,
+      "lighting": "None"
+    },
+    "origin": {
+      "externalId": "fan:p14-max",
+      "productUrl": "https://www.arctic.de/en/P14-Max/ACFAN00287A",
+      "datasetUrl": "https://github.com/docyx/pc-part-dataset/blob/06ffc8eec068db5e8145e012ad2ec11e56a7c969/data/json/case-fan.json",
+      "specificationSourceUrl": "https://www.arctic.de/en/P14-Max/ACFAN00287A",
+      "referencePriceSourceUrl": "https://github.com/docyx/pc-part-dataset/blob/06ffc8eec068db5e8145e012ad2ec11e56a7c969/data/json/case-fan.json",
+      "referencePriceDate": "2025-07-23"
+    },
+    "image": {
+      "path": "/api/catalog-images/3ecf5c35d24913f180e1723d8d061befdb98d7320faef15cbaea8c28adc57038.webp",
+      "sourceUrl": "https://www.arctic.de/media/9e/60/a4/1741161931/P14_Max_g00.png",
+      "widthPx": 896,
+      "heightPx": 896,
+      "bytes": 71618,
+      "sha256": "3ecf5c35d24913f180e1723d8d061befdb98d7320faef15cbaea8c28adc57038",
+      "originalSha256": "ace75cce688bc33ff1bbcd72f12e8c767f32fc523db39b061ef31dc97ac59095",
+      "backgroundThreshold": 246
+    }
+  },
+  {
+    "brand": "Thermalright",
+    "name": "TL-C12C-S",
+    "category": "CaseFan",
+    "price": 6.74,
+    "cooling": {
+      "kind": "CaseFan",
+      "fansPerPack": 1,
+      "sizeMm": 120,
+      "thicknessMm": 25,
+      "maxFanRpm": 1550,
+      "airflowCfm": 66.17,
+      "staticPressureMmH2O": 1.53,
+      "noiseDbA": 25.6,
+      "connector": "4-pin PWM",
+      "fanPowerWatts": 2.4,
+      "lighting": "ARGB"
+    },
+    "origin": {
+      "externalId": "fan:tl-c12c-s",
+      "productUrl": "https://www.thermalright.com/product/tl-c12c-s/",
+      "datasetUrl": "https://github.com/docyx/pc-part-dataset/blob/06ffc8eec068db5e8145e012ad2ec11e56a7c969/data/json/case-fan.json",
+      "specificationSourceUrl": "https://www.thermalright.com/product/tl-c12c-s/",
+      "referencePriceSourceUrl": "https://github.com/docyx/pc-part-dataset/blob/06ffc8eec068db5e8145e012ad2ec11e56a7c969/data/json/case-fan.json",
+      "referencePriceDate": "2025-07-23"
+    },
+    "image": {
+      "path": "/api/catalog-images/66b7c0545a59c6c67c0c179cd4e2d575d123ff116d04a5100157c0dabda13dbf.webp",
+      "sourceUrl": "https://www.thermalright.com/wp-content/uploads/2026/08/tl-c12c-s-1.png",
+      "widthPx": 896,
+      "heightPx": 896,
+      "bytes": 46450,
+      "sha256": "66b7c0545a59c6c67c0c179cd4e2d575d123ff116d04a5100157c0dabda13dbf",
+      "originalSha256": "b52c2b3aadcf0e7318921340977307c57705e776c83273d17b61ca832d76c502",
+      "backgroundThreshold": 246
+    }
   },
   {
     "brand": "Noctua",
     "name": "NF-A14 PWM",
-    "category": "Cooling",
-    "price": null,
+    "category": "CaseFan",
+    "price": 21.28,
     "cooling": {
       "kind": "CaseFan",
+      "fansPerPack": 1,
+      "sizeMm": 140,
+      "thicknessMm": 25,
       "maxFanRpm": 1500,
-      "fanPowerWatts": 1.56
+      "airflowCfm": 82.52,
+      "staticPressureMmH2O": 2.08,
+      "noiseDbA": 24.6,
+      "connector": "4-pin PWM",
+      "fanPowerWatts": 1.56,
+      "lighting": "None"
     },
     "origin": {
       "externalId": "noctua:nf-a14-pwm",
       "productUrl": "https://www.noctua.at/en/products/nf-a14-pwm",
-      "datasetUrl": "https://www.noctua.at/en/products/nf-a14-pwm/specifications",
-      "specificationSourceUrl": "https://www.noctua.at/en/products/nf-a14-pwm/specifications",
-      "referencePriceSourceUrl": null,
-      "referencePriceDate": null
+      "datasetUrl": "https://github.com/docyx/pc-part-dataset/blob/06ffc8eec068db5e8145e012ad2ec11e56a7c969/data/json/case-fan.json",
+      "specificationSourceUrl": "https://www.noctua.at/en/products/nf-a14-pwm",
+      "referencePriceSourceUrl": "https://github.com/docyx/pc-part-dataset/blob/06ffc8eec068db5e8145e012ad2ec11e56a7c969/data/json/case-fan.json",
+      "referencePriceDate": "2025-07-23"
     },
-    "image": null
+    "image": {
+      "path": "/api/catalog-images/8236c73a2891adb52f54fc272c0d04222f23bd83c956a02a950283e0f1cf8a42.webp",
+      "sourceUrl": "https://cdn.noctua.at/media/nf_a14_1.jpg",
+      "widthPx": 896,
+      "heightPx": 896,
+      "bytes": 41920,
+      "sha256": "8236c73a2891adb52f54fc272c0d04222f23bd83c956a02a950283e0f1cf8a42",
+      "originalSha256": "07a82ff81fe5111de7c0ba6645e445c07e90f254dca33adff05ae94649274a84",
+      "backgroundThreshold": 246
+    }
+  },
+  {
+    "brand": "Thermalright",
+    "name": "TL-C12C",
+    "category": "CaseFan",
+    "price": 5.96,
+    "cooling": {
+      "kind": "CaseFan",
+      "fansPerPack": 1,
+      "sizeMm": 120,
+      "thicknessMm": 25,
+      "maxFanRpm": 1550,
+      "airflowCfm": 66.17,
+      "staticPressureMmH2O": 1.53,
+      "noiseDbA": 25.6,
+      "connector": "4-pin PWM",
+      "fanPowerWatts": 2.4,
+      "lighting": "None"
+    },
+    "origin": {
+      "externalId": "fan:tl-c12c",
+      "productUrl": "https://www.thermalright.com/product/tl-c12c/",
+      "datasetUrl": "https://github.com/docyx/pc-part-dataset/blob/06ffc8eec068db5e8145e012ad2ec11e56a7c969/data/json/case-fan.json",
+      "specificationSourceUrl": "https://www.thermalright.com/product/tl-c12c/",
+      "referencePriceSourceUrl": "https://github.com/docyx/pc-part-dataset/blob/06ffc8eec068db5e8145e012ad2ec11e56a7c969/data/json/case-fan.json",
+      "referencePriceDate": "2025-07-23"
+    },
+    "image": {
+      "path": "/api/catalog-images/4f68c79462737a94a0f5dd52eb66f96e68a136ac5835acfc6691f3d76a58d8e5.webp",
+      "sourceUrl": "https://www.thermalright.com/wp-content/uploads/2026/08/tl-c12c.png",
+      "widthPx": 896,
+      "heightPx": 896,
+      "bytes": 99362,
+      "sha256": "4f68c79462737a94a0f5dd52eb66f96e68a136ac5835acfc6691f3d76a58d8e5",
+      "originalSha256": "8f4222d1830f90fe1d8b500ef8c1433d1309970a6fbd0b95651d5e45e6eeb291",
+      "backgroundThreshold": 246
+    }
+  },
+  {
+    "brand": "Noctua",
+    "name": "NF-A12x15 PWM",
+    "category": "CaseFan",
+    "price": 20.42,
+    "cooling": {
+      "kind": "CaseFan",
+      "fansPerPack": 1,
+      "sizeMm": 120,
+      "thicknessMm": 15,
+      "maxFanRpm": 1850,
+      "airflowCfm": 55.44,
+      "staticPressureMmH2O": 1.53,
+      "noiseDbA": 23.9,
+      "connector": "4-pin PWM",
+      "fanPowerWatts": 1.56,
+      "lighting": "None"
+    },
+    "origin": {
+      "externalId": "noctua:nf-a12x15-pwm",
+      "productUrl": "https://www.noctua.at/en/products/nf-a12x15-pwm",
+      "datasetUrl": "https://github.com/docyx/pc-part-dataset/blob/06ffc8eec068db5e8145e012ad2ec11e56a7c969/data/json/case-fan.json",
+      "specificationSourceUrl": "https://www.noctua.at/en/products/nf-a12x15-pwm",
+      "referencePriceSourceUrl": "https://github.com/docyx/pc-part-dataset/blob/06ffc8eec068db5e8145e012ad2ec11e56a7c969/data/json/case-fan.json",
+      "referencePriceDate": "2025-07-23"
+    },
+    "image": {
+      "path": "/api/catalog-images/5c8d0c8dc2d73e498d83432ed1c663d994a58b5fc4b3420f8775a42ab192739a.webp",
+      "sourceUrl": "https://cdn.noctua.at/media/noctua_nf_a12_15_2.jpg",
+      "widthPx": 896,
+      "heightPx": 896,
+      "bytes": 51150,
+      "sha256": "5c8d0c8dc2d73e498d83432ed1c663d994a58b5fc4b3420f8775a42ab192739a",
+      "originalSha256": "5f6c97c18add6f8e8be23df354fa473117c96f2fe54f965332e99ee36c99f72d",
+      "backgroundThreshold": 246
+    }
+  },
+  {
+    "brand": "Noctua",
+    "name": "NF-F12 PWM",
+    "category": "CaseFan",
+    "price": 18.72,
+    "cooling": {
+      "kind": "CaseFan",
+      "fansPerPack": 1,
+      "sizeMm": 120,
+      "thicknessMm": 25,
+      "maxFanRpm": 1500,
+      "airflowCfm": 54.97,
+      "staticPressureMmH2O": 2.61,
+      "noiseDbA": 22.4,
+      "connector": "4-pin PWM",
+      "fanPowerWatts": 0.6,
+      "lighting": "None"
+    },
+    "origin": {
+      "externalId": "noctua:nf-f12-pwm",
+      "productUrl": "https://www.noctua.at/en/products/nf-f12-pwm",
+      "datasetUrl": "https://github.com/docyx/pc-part-dataset/blob/06ffc8eec068db5e8145e012ad2ec11e56a7c969/data/json/case-fan.json",
+      "specificationSourceUrl": "https://www.noctua.at/en/products/nf-f12-pwm",
+      "referencePriceSourceUrl": "https://github.com/docyx/pc-part-dataset/blob/06ffc8eec068db5e8145e012ad2ec11e56a7c969/data/json/case-fan.json",
+      "referencePriceDate": "2025-07-23"
+    },
+    "image": {
+      "path": "/api/catalog-images/1902bf477a2f793415dcf4da2890072b770bdcce9576b79fbda0f63f9c8a207e.webp",
+      "sourceUrl": "https://cdn.noctua.at/media/nf_f12_1.jpg",
+      "widthPx": 896,
+      "heightPx": 896,
+      "bytes": 49280,
+      "sha256": "1902bf477a2f793415dcf4da2890072b770bdcce9576b79fbda0f63f9c8a207e",
+      "originalSha256": "62093e1c7d21dfa37a422fa9b2371c9d2001b7a7237228a0e1c3eefa91848813",
+      "backgroundThreshold": 246
+    }
+  },
+  {
+    "brand": "Thermalright",
+    "name": "TL-C14C",
+    "category": "CaseFan",
+    "price": 6.81,
+    "cooling": {
+      "kind": "CaseFan",
+      "fansPerPack": 1,
+      "sizeMm": 140,
+      "thicknessMm": 25,
+      "maxFanRpm": 1500,
+      "airflowCfm": 75.8,
+      "staticPressureMmH2O": 1.93,
+      "noiseDbA": 26.4,
+      "connector": "4-pin PWM",
+      "fanPowerWatts": 1.56,
+      "lighting": "None"
+    },
+    "origin": {
+      "externalId": "fan:tl-c14c",
+      "productUrl": "https://www.thermalright.com/product/tl-c14c/",
+      "datasetUrl": "https://github.com/docyx/pc-part-dataset/blob/06ffc8eec068db5e8145e012ad2ec11e56a7c969/data/json/case-fan.json",
+      "specificationSourceUrl": "https://www.thermalright.com/product/tl-c14c/",
+      "referencePriceSourceUrl": "https://github.com/docyx/pc-part-dataset/blob/06ffc8eec068db5e8145e012ad2ec11e56a7c969/data/json/case-fan.json",
+      "referencePriceDate": "2025-07-23"
+    },
+    "image": {
+      "path": "/api/catalog-images/0b8fb73f967c77e93ce7ce5d329b84fb64cba43ba37a917ea0ad24fffd2a6bba.webp",
+      "sourceUrl": "https://www.thermalright.com/wp-content/uploads/2026/08/tl-c14c.png",
+      "widthPx": 896,
+      "heightPx": 896,
+      "bytes": 133862,
+      "sha256": "0b8fb73f967c77e93ce7ce5d329b84fb64cba43ba37a917ea0ad24fffd2a6bba",
+      "originalSha256": "67820ab876de615e27a2c28375cf134135da95d5882e9fcd499b43b00b74602a",
+      "backgroundThreshold": 246
+    }
+  },
+  {
+    "brand": "ARCTIC",
+    "name": "P12 Slim PWM PST",
+    "category": "CaseFan",
+    "price": 11.93,
+    "cooling": {
+      "kind": "CaseFan",
+      "fansPerPack": 1,
+      "sizeMm": 120,
+      "thicknessMm": 15,
+      "maxFanRpm": 2100,
+      "airflowCfm": 34.51,
+      "staticPressureMmH2O": 1.33,
+      "noiseDbA": null,
+      "connector": "4-pin PWM",
+      "fanPowerWatts": 1.44,
+      "lighting": "None"
+    },
+    "origin": {
+      "externalId": "fan:p12-slim-pwm-pst",
+      "productUrl": "https://www.arctic.de/en/P12-Slim-PWM-PST/ACFAN00187A",
+      "datasetUrl": "https://github.com/docyx/pc-part-dataset/blob/06ffc8eec068db5e8145e012ad2ec11e56a7c969/data/json/case-fan.json",
+      "specificationSourceUrl": "https://www.arctic.de/en/P12-Slim-PWM-PST/ACFAN00187A",
+      "referencePriceSourceUrl": "https://github.com/docyx/pc-part-dataset/blob/06ffc8eec068db5e8145e012ad2ec11e56a7c969/data/json/case-fan.json",
+      "referencePriceDate": "2025-07-23"
+    },
+    "image": {
+      "path": "/api/catalog-images/dd9ddc9e8eebbc65d83d4e1c205babc72dcb414282bc730d33c13913b37a9540.webp",
+      "sourceUrl": "https://www.arctic.de/media/b7/20/1c/1610529200/p12-slim-pwm-pst-g01.jpg",
+      "widthPx": 896,
+      "heightPx": 896,
+      "bytes": 67360,
+      "sha256": "dd9ddc9e8eebbc65d83d4e1c205babc72dcb414282bc730d33c13913b37a9540",
+      "originalSha256": "607ac867eb79170e017c01f49f9d7a7d12fefed3328813031c101137c863c445",
+      "backgroundThreshold": 246
+    }
+  },
+  {
+    "brand": "Phanteks",
+    "name": "T30-120 (PH-F120T30)",
+    "category": "CaseFan",
+    "price": 51.48,
+    "cooling": {
+      "kind": "CaseFan",
+      "fansPerPack": 1,
+      "sizeMm": 120,
+      "thicknessMm": 30,
+      "maxFanRpm": 3000,
+      "airflowCfm": 100.9,
+      "staticPressureMmH2O": 7.37,
+      "noiseDbA": 39.7,
+      "connector": "4-pin PWM",
+      "fanPowerWatts": 4.92,
+      "lighting": "None"
+    },
+    "origin": {
+      "externalId": "fan:t30-120-ph-f120t30",
+      "productUrl": "https://phanteks.com/product/t30-120/",
+      "datasetUrl": "https://github.com/docyx/pc-part-dataset/blob/06ffc8eec068db5e8145e012ad2ec11e56a7c969/data/json/case-fan.json",
+      "specificationSourceUrl": "https://phanteks.com/product/t30-120/",
+      "referencePriceSourceUrl": "https://github.com/docyx/pc-part-dataset/blob/06ffc8eec068db5e8145e012ad2ec11e56a7c969/data/json/case-fan.json",
+      "referencePriceDate": "2025-07-23"
+    },
+    "image": {
+      "path": "/api/catalog-images/f2fa25a98812cac9b0170369ab7508da79fbc1adc8f1532b460962f06fcb8008.webp",
+      "sourceUrl": "https://phanteks.com/wp-content/uploads/2024/02/PH-F120T30_BG-2.webp",
+      "widthPx": 896,
+      "heightPx": 896,
+      "bytes": 130998,
+      "sha256": "f2fa25a98812cac9b0170369ab7508da79fbc1adc8f1532b460962f06fcb8008",
+      "originalSha256": "6120d4a35897e782acabc91fa5efd5d78f265d7463c9c88c44e7d99c05e39630",
+      "backgroundThreshold": 246
+    }
+  },
+  {
+    "brand": "ARCTIC",
+    "name": "P12 PWM PST A-RGB 0dB",
+    "category": "CaseFan",
+    "price": 17.04,
+    "cooling": {
+      "kind": "CaseFan",
+      "fansPerPack": 1,
+      "sizeMm": 120,
+      "thicknessMm": 25,
+      "maxFanRpm": 2000,
+      "airflowCfm": 48.8,
+      "staticPressureMmH2O": 1.85,
+      "noiseDbA": null,
+      "noiseSone": 0.3,
+      "connector": "4-pin PWM",
+      "fanPowerWatts": 3.32,
+      "lighting": "ARGB"
+    },
+    "origin": {
+      "externalId": "fan:p12-pwm-pst-a-rgb-0db",
+      "productUrl": "https://www.arctic.de/en/P12-PWM-PST-A-RGB/ACFAN00231A",
+      "datasetUrl": "https://github.com/docyx/pc-part-dataset/blob/06ffc8eec068db5e8145e012ad2ec11e56a7c969/data/json/case-fan.json",
+      "specificationSourceUrl": "https://www.arctic.de/en/P12-PWM-PST-A-RGB/ACFAN00231A",
+      "referencePriceSourceUrl": "https://github.com/docyx/pc-part-dataset/blob/06ffc8eec068db5e8145e012ad2ec11e56a7c969/data/json/case-fan.json",
+      "referencePriceDate": "2025-07-23"
+    },
+    "image": {
+      "path": "/api/catalog-images/380597eb25fd24bc21e3db2edff9c2068847d776658fd70557f51cb71856dfb2.webp",
+      "sourceUrl": "https://www.arctic.de/media/6e/77/3e/1617796398/P12_PWM_PST_ARGB_0dB_G01.png",
+      "widthPx": 896,
+      "heightPx": 896,
+      "bytes": 97634,
+      "sha256": "380597eb25fd24bc21e3db2edff9c2068847d776658fd70557f51cb71856dfb2",
+      "originalSha256": "bbdff5ed64bf99fae42577e2791c5763ddfd77ff130a8e7b88897040f4799941",
+      "backgroundThreshold": 246
+    }
+  },
+  {
+    "brand": "Noctua",
+    "name": "NF-A8 PWM",
+    "category": "CaseFan",
+    "price": 15.31,
+    "cooling": {
+      "kind": "CaseFan",
+      "fansPerPack": 1,
+      "sizeMm": 80,
+      "thicknessMm": 25,
+      "maxFanRpm": 2200,
+      "airflowCfm": 32.67,
+      "staticPressureMmH2O": 2.37,
+      "noiseDbA": 17.7,
+      "connector": "4-pin PWM",
+      "fanPowerWatts": 0.96,
+      "lighting": "None"
+    },
+    "origin": {
+      "externalId": "noctua:nf-a8-pwm",
+      "productUrl": "https://www.noctua.at/en/products/nf-a8-pwm",
+      "datasetUrl": "https://github.com/docyx/pc-part-dataset/blob/06ffc8eec068db5e8145e012ad2ec11e56a7c969/data/json/case-fan.json",
+      "specificationSourceUrl": "https://www.noctua.at/en/products/nf-a8-pwm",
+      "referencePriceSourceUrl": "https://github.com/docyx/pc-part-dataset/blob/06ffc8eec068db5e8145e012ad2ec11e56a7c969/data/json/case-fan.json",
+      "referencePriceDate": "2025-07-23"
+    },
+    "image": {
+      "path": "/api/catalog-images/7513378cab019368f879a3711f71d90262970acc17cb122ffd444e5e1a4003b8.webp",
+      "sourceUrl": "https://cdn.noctua.at/media/nf_a8_1.jpg",
+      "widthPx": 896,
+      "heightPx": 896,
+      "bytes": 42062,
+      "sha256": "7513378cab019368f879a3711f71d90262970acc17cb122ffd444e5e1a4003b8",
+      "originalSha256": "0af44dab2418d8c1d2a6092f915877fc9028a34fa527b745c6dea66ca31f1c0e",
+      "backgroundThreshold": 246
+    }
+  },
+  {
+    "brand": "Noctua",
+    "name": "NF-A9 PWM",
+    "category": "CaseFan",
+    "price": 16.16,
+    "cooling": {
+      "kind": "CaseFan",
+      "fansPerPack": 1,
+      "sizeMm": 92,
+      "thicknessMm": 25,
+      "maxFanRpm": 2000,
+      "airflowCfm": 46.44,
+      "staticPressureMmH2O": 2.28,
+      "noiseDbA": 22.8,
+      "connector": "4-pin PWM",
+      "fanPowerWatts": 1.2,
+      "lighting": "None"
+    },
+    "origin": {
+      "externalId": "noctua:nf-a9-pwm",
+      "productUrl": "https://www.noctua.at/en/products/nf-a9-pwm",
+      "datasetUrl": "https://github.com/docyx/pc-part-dataset/blob/06ffc8eec068db5e8145e012ad2ec11e56a7c969/data/json/case-fan.json",
+      "specificationSourceUrl": "https://www.noctua.at/en/products/nf-a9-pwm",
+      "referencePriceSourceUrl": "https://github.com/docyx/pc-part-dataset/blob/06ffc8eec068db5e8145e012ad2ec11e56a7c969/data/json/case-fan.json",
+      "referencePriceDate": "2025-07-23"
+    },
+    "image": {
+      "path": "/api/catalog-images/5210026e4617724809ecf504d8f809da6e584b39223eeb0101c66e10b24e13df.webp",
+      "sourceUrl": "https://cdn.noctua.at/media/nf_a9_1.jpg",
+      "widthPx": 896,
+      "heightPx": 896,
+      "bytes": 40922,
+      "sha256": "5210026e4617724809ecf504d8f809da6e584b39223eeb0101c66e10b24e13df",
+      "originalSha256": "714d82e6c3150034f4d0124d60643cc0dbb6b2a6f5c2420ec5dd61cdafbad39f",
+      "backgroundThreshold": 246
+    }
+  },
+  {
+    "brand": "Noctua",
+    "name": "NF-A20 PWM",
+    "category": "CaseFan",
+    "price": 30.66,
+    "cooling": {
+      "kind": "CaseFan",
+      "fansPerPack": 1,
+      "sizeMm": 200,
+      "thicknessMm": 30,
+      "maxFanRpm": 800,
+      "airflowCfm": 86.46,
+      "staticPressureMmH2O": 1.08,
+      "noiseDbA": 18.1,
+      "connector": "4-pin PWM",
+      "fanPowerWatts": 0.96,
+      "lighting": "None"
+    },
+    "origin": {
+      "externalId": "noctua:nf-a20-pwm",
+      "productUrl": "https://www.noctua.at/en/products/nf-a20-pwm",
+      "datasetUrl": "https://github.com/docyx/pc-part-dataset/blob/06ffc8eec068db5e8145e012ad2ec11e56a7c969/data/json/case-fan.json",
+      "specificationSourceUrl": "https://www.noctua.at/en/products/nf-a20-pwm",
+      "referencePriceSourceUrl": "https://github.com/docyx/pc-part-dataset/blob/06ffc8eec068db5e8145e012ad2ec11e56a7c969/data/json/case-fan.json",
+      "referencePriceDate": "2025-07-23"
+    },
+    "image": {
+      "path": "/api/catalog-images/23a2716fe16397ed6e9854e7a8674d4a2eac9a6c9a6dd73ce09f8afc1b1d8308.webp",
+      "sourceUrl": "https://cdn.noctua.at/media/noctua_nf_a20_1.jpg",
+      "widthPx": 896,
+      "heightPx": 896,
+      "bytes": 46792,
+      "sha256": "23a2716fe16397ed6e9854e7a8674d4a2eac9a6c9a6dd73ce09f8afc1b1d8308",
+      "originalSha256": "5d922de5a2ae55579af1e1d2528a1d797e5314914c2037a8099d23aea8cf9148",
+      "backgroundThreshold": 246
+    }
+  },
+  {
+    "brand": "ARCTIC",
+    "name": "P8 Slim PWM PST",
+    "category": "CaseFan",
+    "price": 6.81,
+    "cooling": {
+      "kind": "CaseFan",
+      "fansPerPack": 1,
+      "sizeMm": 80,
+      "thicknessMm": 15,
+      "maxFanRpm": 3000,
+      "airflowCfm": 22.5,
+      "staticPressureMmH2O": 2.35,
+      "noiseDbA": null,
+      "connector": "4-pin PWM",
+      "fanPowerWatts": 1.14,
+      "lighting": "None"
+    },
+    "origin": {
+      "externalId": "fan:p8-slim-pwm-pst",
+      "productUrl": "https://www.arctic.de/en/P8-Slim-PWM-PST/ACFAN00295A",
+      "datasetUrl": "https://github.com/docyx/pc-part-dataset/blob/06ffc8eec068db5e8145e012ad2ec11e56a7c969/data/json/case-fan.json",
+      "specificationSourceUrl": "https://www.arctic.de/en/P8-Slim-PWM-PST/ACFAN00295A",
+      "referencePriceSourceUrl": "https://github.com/docyx/pc-part-dataset/blob/06ffc8eec068db5e8145e012ad2ec11e56a7c969/data/json/case-fan.json",
+      "referencePriceDate": "2025-07-23"
+    },
+    "image": {
+      "path": "/api/catalog-images/9904ce60be5344e4b2f9f2128f7a78e3389d7024ee208d5825e420a59efe506c.webp",
+      "sourceUrl": "https://www.arctic.de/media/ed/2d/9c/1718109581/P8_Slim_PWM%20PST_g00.png",
+      "widthPx": 896,
+      "heightPx": 896,
+      "bytes": 65830,
+      "sha256": "9904ce60be5344e4b2f9f2128f7a78e3389d7024ee208d5825e420a59efe506c",
+      "originalSha256": "51e4c7d1ca7745cd5bc343fdc69cc303ba65707dce7594117cf79882014cf883",
+      "backgroundThreshold": 246
+    }
+  },
+  {
+    "brand": "Noctua",
+    "name": "NF-A4x20 PWM",
+    "category": "CaseFan",
+    "price": 13.6,
+    "cooling": {
+      "kind": "CaseFan",
+      "fansPerPack": 1,
+      "sizeMm": 40,
+      "thicknessMm": 20,
+      "maxFanRpm": 5000,
+      "airflowCfm": 5.53,
+      "staticPressureMmH2O": 2.26,
+      "noiseDbA": 14.9,
+      "connector": "4-pin PWM",
+      "fanPowerWatts": 0.6,
+      "lighting": "None"
+    },
+    "origin": {
+      "externalId": "noctua:nf-a4x20-pwm",
+      "productUrl": "https://www.noctua.at/en/products/nf-a4x20-pwm",
+      "datasetUrl": "https://github.com/docyx/pc-part-dataset/blob/06ffc8eec068db5e8145e012ad2ec11e56a7c969/data/json/case-fan.json",
+      "specificationSourceUrl": "https://www.noctua.at/en/products/nf-a4x20-pwm",
+      "referencePriceSourceUrl": "https://github.com/docyx/pc-part-dataset/blob/06ffc8eec068db5e8145e012ad2ec11e56a7c969/data/json/case-fan.json",
+      "referencePriceDate": "2025-07-23"
+    },
+    "image": {
+      "path": "/api/catalog-images/66cde96f043be393f7cceee0714cfbbd7d7ef519fb7fe64b46d61840cabfbd58.webp",
+      "sourceUrl": "https://cdn.noctua.at/media/noctua_nf_a4x20_3.jpg",
+      "widthPx": 896,
+      "heightPx": 896,
+      "bytes": 42950,
+      "sha256": "66cde96f043be393f7cceee0714cfbbd7d7ef519fb7fe64b46d61840cabfbd58",
+      "originalSha256": "883aa9fb52cb02a7b60a3ae1cd73796f890d893ca0ec5bc5863da2cbf6973604",
+      "backgroundThreshold": 246
+    }
+  },
+  {
+    "brand": "Noctua",
+    "name": "NF-A6x25 PWM",
+    "category": "CaseFan",
+    "price": 14.46,
+    "cooling": {
+      "kind": "CaseFan",
+      "fansPerPack": 1,
+      "sizeMm": 60,
+      "thicknessMm": 25,
+      "maxFanRpm": 3000,
+      "airflowCfm": 11.83,
+      "staticPressureMmH2O": 1.96,
+      "noiseDbA": 19.3,
+      "connector": "4-pin PWM",
+      "fanPowerWatts": 0.96,
+      "lighting": "None"
+    },
+    "origin": {
+      "externalId": "noctua:nf-a6x25-pwm",
+      "productUrl": "https://www.noctua.at/en/products/nf-a6x25-pwm",
+      "datasetUrl": "https://github.com/docyx/pc-part-dataset/blob/06ffc8eec068db5e8145e012ad2ec11e56a7c969/data/json/case-fan.json",
+      "specificationSourceUrl": "https://www.noctua.at/en/products/nf-a6x25-pwm",
+      "referencePriceSourceUrl": "https://github.com/docyx/pc-part-dataset/blob/06ffc8eec068db5e8145e012ad2ec11e56a7c969/data/json/case-fan.json",
+      "referencePriceDate": "2025-07-23"
+    },
+    "image": {
+      "path": "/api/catalog-images/1b546524b3174f70509b706d7fd50854864023d080f9231f677db87368311aa2.webp",
+      "sourceUrl": "https://cdn.noctua.at/media/noctua_nf_a6x25_1.jpg",
+      "widthPx": 896,
+      "heightPx": 896,
+      "bytes": 50242,
+      "sha256": "1b546524b3174f70509b706d7fd50854864023d080f9231f677db87368311aa2",
+      "originalSha256": "d2a0851761514efa730966f3a7cdea4e6a666a2a46a976c1745defdccd026c54",
+      "backgroundThreshold": 246
+    }
   }
 ]

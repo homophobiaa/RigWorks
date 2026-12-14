@@ -57,7 +57,11 @@ async function optimize(bytes, threshold = 246) {
 
 async function acquire(sourceUrl) {
   const url = new URL(sourceUrl)
-  if (url.origin !== 'https://cdna.pcpartpicker.com') throw Error('Review image origin')
+  if (![
+    'https://cdna.pcpartpicker.com', 'https://cdn.noctua.at', 'https://lian-li.com',
+    'https://www.thermalright.com', 'https://www.arctic.de', 'https://assets.corsair.com',
+    'https://www.bequiet.com', 'https://phanteks.com',
+  ].includes(url.origin)) throw Error('Review image origin')
   const result = await fetch(url, { redirect: 'error', signal: AbortSignal.timeout(30000) })
   if (!result.ok) throw Error(url + ' returned ' + result.status)
   return Buffer.from(await result.arrayBuffer())

@@ -32,13 +32,31 @@ a new insertion at the next import. Review any retirements separately.
 
 ## Sources and interpretation
 
-The 57 original Cooling listings link to CPU cooler listings and carry
-`kind: CpuCooler`. Two single-fan products use `kind: CaseFan`. Their
-maximum RPM and maximum input power come from the manufacturer. Both
-prices and images remain unknown. See the [NF-A12x25 PWM](https://www.noctua.at/en/products/nf-a12x25-pwm/specifications)
-and [NF-A14 PWM](https://www.noctua.at/en/products/nf-a14-pwm/specifications)
-specifications. Leave the kind null for unclassified products. The importer
-protects cooling kinds already used by saved selections.
+The manifest contains 492 products across 43 brands and nine categories.
+The 57 CPU coolers retain their keys. Case fans include 25 singles and seven
+multipacks across seven brands, with a matching local WebP for each listing.
+The original NF-A12x25 PWM and NF-A14 PWM keep their external IDs.
+
+### Case fan sources
+
+- Manufacturer pages in each row identify the model, specifications and
+  image source. Size is the nominal frame class in mm. Thickness, maximum
+  RPM, airflow, static pressure and power describe one fan. Noise is recorded
+  in dB(A) for 23 products and sone for six. Three have no comparable
+  manufacturer figure. Test conditions vary between vendors.
+- Use published power where provided. Otherwise the planning estimate
+  multiplies rated fan current by 12 V. ARCTIC A-RGB includes the published
+  5 V lighting load. Separate LEDs, hubs and controllers may add power where
+  their draw is unavailable. Package counts multiply fan power and quantity,
+  while prices apply to each package. Some photos show one unit from a pack.
+- Prices use the [23 July 2025 case fan snapshot](https://github.com/docyx/pc-part-dataset/blob/06ffc8eec068db5e8145e012ad2ec11e56a7c969/data/json/case-fan.json)
+  by Doc Oliver ([MIT notice](docyx-LICENSE.txt)). Match by model, size,
+  colour and pack count. We treat the US snapshot amounts as USD and divide
+  by [1.1726 USD per EUR](https://eur-lex.europa.eu/eli/C/2025/3656/oj/eng),
+  rounding to cents. These are historical estimates without local VAT or
+  shipping adjustments. The date describes the snapshot, not an offer.
+
+### Other catalog sources
 
 - [TechFuelHQ PC Builder Parts Dataset](https://techfuelhq.com/tools/pc-builder/)
   © 2026 TechFuel HQ, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
@@ -89,7 +107,7 @@ node scripts/catalog-images.cjs
 ```
 
 The default command skips valid files. Missing or damaged files are rebuilt
-from the recorded full-size PCPartPicker CDN URL only when both hashes match.
+from the recorded PCPartPicker or manufacturer URL only when both hashes match.
 Changed originals, inaccessible URLs or encoder differences require review.
 For new imagery, use the following with a verified listing's full image URL.
 
@@ -104,7 +122,7 @@ only for reviewed shadows on dark products. The script preserves proportions,
 centers the subject within 800 px on a transparent 896 px square, and encodes
 at quality 87. Store the returned metadata and matching WebP together.
 Remove rejected outputs only after checking no manifest or database row uses
-them. The processor allows the current CDN only. Review any new origin first.
+them. Review new hosts before extending the processor origin allowlist.
 
 Files live at `backend/RigWorks.Api/wwwroot/api/catalog-images/<sha256>.webp`.
 Source images stay outside the repository. Some photos show retail packaging,
