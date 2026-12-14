@@ -105,6 +105,69 @@ public sealed class SqlApiTests(SqlApiFactory factory) : IClassFixture<SqlApiFac
     private static string NewPassword() => $"Aa1!{Guid.NewGuid():N}";
 
     [SqlFact]
+    public async Task Anonymous_evaluation_and_owner_only_draft_lifecycle()
+    {
+        using var owner = Client();
+        using var other = Client();
+        const string url = "/api/builds";
+        var rows = (await owner.GetFromJsonAsync<JsonElement>("/api/components?pageSize=100"))
+            .GetProperty("items").EnumerateArray().ToDictionary(x => x.GetProperty("name").GetString()!,
+                x => x.GetProperty("id").GetInt32());
+        object Line(string category, string letter, int quantity = 1) =>
+            new { category, componentId = rows[$"Sample {category} {letter}"], quantity };
+        var draft = new
+        {
+            name = "  Draft  ", budget = 220m,
+            selections = new[] { Line("Cpu", "A"), Line("Motherboard", "B"), Line("Memory", "A", 2),
+                Line("Memory", "B"), Line("Storage", "A", 3), Line("Storage", "B") }
+        };
+        Assert.Equal(HttpStatusCode.BadRequest, (await owner.PostAsJsonAsync(url + "/evaluate", draft)).StatusCode);
+        UseToken(owner, await owner.GetAsync("/api/auth/csrf"));
+        var evaluation = await owner.PostAsJsonAsync(url + "/evaluate", draft);
+        Assert.Equal(HttpStatusCode.OK, evaluation.StatusCode);
+        Assert.Equal(HttpStatusCode.Unauthorized, (await owner.PostAsJsonAsync(url, draft)).StatusCode);
+        foreach (var selections in new object[][]
+        {
+            [Line("Cpu", "A", 2)], [Line("Cpu", "A"), Line("Cpu", "B")],
+            [Line("Memory", "A"), Line("Memory", "A")], [Line("Storage", "A", 0)],
+            [new { category = "Cpu", componentId = rows["Sample Memory A"] }],
+            [new { category = "Cpu", componentId = int.MaxValue }], [null!]
+        })
+            Assert.Equal(HttpStatusCode.BadRequest,
+                (await owner.PostAsJsonAsync(url + "/evaluate", new { selections })).StatusCode);
+
+        foreach (var client in new[] { owner, other })
+        {
+            var credentials = new { email = $"{Guid.NewGuid():N}@example.invalid", password = NewPassword() };
+            UseToken(client, await client.GetAsync("/api/auth/csrf"));
+            Assert.Equal(HttpStatusCode.NoContent, (await client.PostAsJsonAsync("/api/auth/register", credentials)).StatusCode);
+            UseToken(client, await client.PostAsJsonAsync("/api/auth/login", credentials));
+        }
+
+        Assert.Empty(await owner.GetFromJsonAsync<JsonElement[]>(url) ?? throw new InvalidOperationException());
+        var created = await owner.PostAsJsonAsync(url, draft);
+        Assert.Equal(HttpStatusCode.Created, created.StatusCode);
+        var location = created.Headers.Location!;
+        var saved = await owner.GetFromJsonAsync<JsonElement>(location);
+        Assert.Equal("Draft", saved.GetProperty("name").GetString());
+        var result = saved.GetProperty("evaluation");
+        Assert.Contains(result.GetProperty("checks").EnumerateArray(),
+            x => x.GetProperty("status").GetString() == "Incompatible");
+        Assert.Equal(4, result.GetProperty("totals").GetProperty("driveCount").GetInt32());
+        Assert.Equal(6, result.GetProperty("totals").GetProperty("memoryModules").GetInt32());
+        Assert.Equal(9, (await owner.GetFromJsonAsync<JsonElement>(url))[0].GetProperty("selectedCount").GetInt32());
+        Assert.Equal(0, (await other.GetFromJsonAsync<JsonElement>(url)).GetArrayLength());
+        Assert.Equal(HttpStatusCode.NotFound, (await other.GetAsync(location)).StatusCode);
+        Assert.Equal(HttpStatusCode.NotFound, (await other.PutAsJsonAsync(location, draft)).StatusCode);
+        Assert.Equal(HttpStatusCode.NotFound, (await other.DeleteAsync(location)).StatusCode);
+        var edit = new { name = "Next", selections = new[] { Line("Cpu", "B"), Line("Storage", "B", 2) } };
+        Assert.Equal(HttpStatusCode.OK, (await owner.PutAsJsonAsync(location, edit)).StatusCode);
+        Assert.Equal(3, (await owner.GetFromJsonAsync<JsonElement>(url))[0].GetProperty("selectedCount").GetInt32());
+        Assert.Equal(HttpStatusCode.NoContent, (await owner.DeleteAsync(location)).StatusCode);
+        Assert.Equal(HttpStatusCode.NotFound, (await owner.GetAsync(location)).StatusCode);
+    }
+
+    [SqlFact]
     public async Task Registration_login_roles_and_token_rotation()
     {
         using var client = Client();

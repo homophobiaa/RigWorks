@@ -24,6 +24,7 @@ public static class DependencyInjection
                 .UseAsyncSeeding((context, _, ct) => RigWorksRoles.InitializeAsync((RigWorksDbContext)context, ct));
         });
 
+        services.AddScoped<RigWorks.Application.Builds.IBuildStore, BuildStore>();
         services.AddScoped<IComponentCatalog, ComponentCatalog>();
         services.AddScoped<AccountRegistration>();
         services.AddIdentity<ApplicationUser, IdentityRole>(options =>

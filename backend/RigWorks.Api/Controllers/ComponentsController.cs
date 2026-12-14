@@ -45,6 +45,7 @@ public sealed class ComponentsController(IComponentCatalog catalog) : Controller
     }
 
     [HttpPut("{id:int:min(1)}")]
+    [ProducesResponseType<ProblemDetails>(409, "application/problem+json")]
     [ProducesResponseType<CatalogItem>(200)]
     [ProducesResponseType<ValidationProblemDetails>(400, "application/problem+json")]
     [ProducesResponseType<ProblemDetails>(401, "application/problem+json")]
@@ -57,6 +58,7 @@ public sealed class ComponentsController(IComponentCatalog catalog) : Controller
     }
 
     [HttpDelete("{id:int:min(1)}")]
+    [ProducesResponseType<ProblemDetails>(409, "application/problem+json")]
     [ProducesResponseType(204)]
     [ProducesResponseType<ValidationProblemDetails>(400, "application/problem+json")]
     [ProducesResponseType<ProblemDetails>(401, "application/problem+json")]

@@ -14,6 +14,7 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddMvcCore().AddViews();
 builder.Services.AddControllers(options =>
 {
+    options.Filters.Add<SelectionConflictFilter>();
     options.Filters.Add(new AutoValidateAntiforgeryTokenAttribute());
     // Run before MVC replaces the antiforgery result with a generic client error.
     options.Filters.Add<AntiforgeryProblemFilter>(int.MinValue);

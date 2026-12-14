@@ -257,6 +257,326 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/builds/evaluate": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["ConfigurationInput"];
+                    "text/json": components["schemas"]["ConfigurationInput"];
+                    "application/*+json": components["schemas"]["ConfigurationInput"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "text/plain": components["schemas"]["Evaluation"];
+                        "application/json": components["schemas"]["Evaluation"];
+                        "text/json": components["schemas"]["Evaluation"];
+                    };
+                };
+                /** @description Bad Request */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ValidationProblemDetails"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/builds": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "text/plain": components["schemas"]["BuildSummary"][];
+                        "application/json": components["schemas"]["BuildSummary"][];
+                        "text/json": components["schemas"]["BuildSummary"][];
+                    };
+                };
+                /** @description Unauthorized */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["BuildInput"];
+                    "text/json": components["schemas"]["BuildInput"];
+                    "application/*+json": components["schemas"]["BuildInput"];
+                };
+            };
+            responses: {
+                /** @description Created */
+                201: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "text/plain": components["schemas"]["SavedBuild"];
+                        "application/json": components["schemas"]["SavedBuild"];
+                        "text/json": components["schemas"]["SavedBuild"];
+                    };
+                };
+                /** @description Bad Request */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ValidationProblemDetails"];
+                    };
+                };
+                /** @description Unauthorized */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Conflict */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/builds/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: number;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "text/plain": components["schemas"]["SavedBuild"];
+                        "application/json": components["schemas"]["SavedBuild"];
+                        "text/json": components["schemas"]["SavedBuild"];
+                    };
+                };
+                /** @description Unauthorized */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Not Found */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+            };
+        };
+        put: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: number;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["BuildInput"];
+                    "text/json": components["schemas"]["BuildInput"];
+                    "application/*+json": components["schemas"]["BuildInput"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "text/plain": components["schemas"]["SavedBuild"];
+                        "application/json": components["schemas"]["SavedBuild"];
+                        "text/json": components["schemas"]["SavedBuild"];
+                    };
+                };
+                /** @description Bad Request */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ValidationProblemDetails"];
+                    };
+                };
+                /** @description Unauthorized */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Not Found */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Conflict */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+            };
+        };
+        post?: never;
+        delete: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: number;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description No Content */
+                204: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                /** @description Bad Request */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ValidationProblemDetails"];
+                    };
+                };
+                /** @description Unauthorized */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Not Found */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+            };
+        };
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/components/categories": {
         parameters: {
             query?: never;
@@ -544,6 +864,15 @@ export interface paths {
                         "application/problem+json": components["schemas"]["ProblemDetails"];
                     };
                 };
+                /** @description Conflict */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
             };
         };
         post?: never;
@@ -594,6 +923,15 @@ export interface paths {
                 };
                 /** @description Not Found */
                 404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Conflict */
+                409: {
                     headers: {
                         [name: string]: unknown;
                     };
@@ -654,6 +992,38 @@ export interface components {
             id: number;
             name: string;
         };
+        BuildInput: {
+            name: string;
+            /** Format: double */
+            budget?: null | number;
+            selections: components["schemas"]["SelectionInput"][];
+        };
+        BuildSlot: {
+            category: components["schemas"]["ComponentCategory"];
+            parts: components["schemas"]["SelectedPart"][];
+            isFilled: boolean;
+        };
+        BuildSummary: {
+            /** Format: int32 */
+            id: number;
+            name: string;
+            /** Format: double */
+            budget: null | number;
+            /** Format: int32 */
+            selectedCount: number;
+        };
+        BuildTotals: {
+            /** Format: double */
+            memoryGiB: null | number;
+            /** Format: int64 */
+            memoryModules: null | number;
+            /** Format: int32 */
+            driveCount: number;
+            /** Format: int64 */
+            storageGB: null | number;
+            /** Format: int32 */
+            caseFans: number;
+        };
         CaseSpecifications: {
             caseType: null | string;
             motherboardFormFactors: null | string[];
@@ -668,6 +1038,7 @@ export interface components {
             /** Format: int32 */
             maxTopRadiatorMm: null | number;
             clearanceNote: null | string;
+            powerSupplyFormFactors?: null | string[];
         };
         CatalogItem: {
             /** Format: int32 */
@@ -709,6 +1080,15 @@ export interface components {
             totalCount: number;
         };
         /** @enum {unknown} */
+        CheckStatus: "Compatible" | "Incompatible" | "Warning" | "InsufficientData" | "NotApplicable";
+        CompatibilityCheck: {
+            ruleId: string;
+            categories: components["schemas"]["ComponentCategory"][];
+            componentIds: number[];
+            status: components["schemas"]["CheckStatus"];
+            message: string;
+        };
+        /** @enum {unknown} */
         ComponentCategory: "Cpu" | "Gpu" | "Motherboard" | "Memory" | "Storage" | "PowerSupply" | "Case" | "Cooling";
         ComponentInput: {
             /** Format: int32 */
@@ -728,6 +1108,13 @@ export interface components {
         };
         /** @enum {unknown} */
         ComponentSort: "NameAsc" | "NameDesc" | "PriceAsc" | "PriceDesc";
+        ConfigurationInput: {
+            /** Format: double */
+            budget?: null | number;
+            selections: components["schemas"]["SelectionInput"][];
+        };
+        /** @enum {unknown} */
+        CoolingKind: "CpuCooler" | "CaseFan" | null;
         CoolingSpecifications: {
             supportedSockets: null | string[];
             /** Format: int32 */
@@ -736,6 +1123,9 @@ export interface components {
             radiatorSizeMm: null | number;
             /** Format: int32 */
             maxFanRpm: null | number;
+            kind?: null | components["schemas"]["CoolingKind"];
+            /** Format: double */
+            fanPowerWatts?: null | number;
         };
         CpuSpecifications: {
             socket: null | string;
@@ -753,6 +1143,14 @@ export interface components {
             userName: string;
             roles: string[];
         };
+        Evaluation: {
+            slots: components["schemas"]["BuildSlot"][];
+            isComplete: boolean;
+            totals: components["schemas"]["BuildTotals"];
+            price: components["schemas"]["PriceSummary"];
+            power: components["schemas"]["PowerSummary"];
+            checks: components["schemas"]["CompatibilityCheck"][];
+        };
         GpuSpecifications: {
             chipset: null | string;
             /** Format: int32 */
@@ -761,6 +1159,10 @@ export interface components {
             lengthMm: null | number;
             /** Format: int32 */
             referenceBoardPowerWatts: null | number;
+            /** Format: int32 */
+            requiredEightPinCount?: null | number;
+            /** Format: int32 */
+            requiredSixteenPinCount?: null | number;
         };
         HealthResponse: {
             status: string;
@@ -786,6 +1188,18 @@ export interface components {
             /** Format: int32 */
             maxMemoryGiB: null | number;
             formFactor?: null | string;
+            storageInterfaces?: null | string[];
+            storageFormFactors?: null | string[];
+            /** Format: int32 */
+            maxStorageDrives?: null | number;
+        };
+        PowerSummary: {
+            /** Format: int64 */
+            estimatedWatts: null | number;
+            /** Format: int64 */
+            recommendedPsuWatts: null | number;
+            /** Format: int32 */
+            selectedPsuWatts: null | number;
         };
         PowerSupplySpecifications: {
             /** Format: int32 */
@@ -797,6 +1211,18 @@ export interface components {
             pcieSixPlusTwoPinCount: null | number;
             /** Format: int32 */
             pcieSixteenPinCount: null | number;
+            /** Format: int32 */
+            lengthMm?: null | number;
+        };
+        PriceSummary: {
+            /** Format: double */
+            knownTotal: number;
+            isComplete: boolean;
+            /** Format: double */
+            budget: null | number;
+            /** Format: double */
+            remaining: null | number;
+            isOverBudget: null | boolean;
         };
         ProblemDetails: {
             type?: null | string;
@@ -819,6 +1245,26 @@ export interface components {
             originalSha256: string;
             /** Format: int32 */
             backgroundThreshold: number;
+        };
+        SavedBuild: {
+            /** Format: int32 */
+            id: number;
+            name: string;
+            evaluation: components["schemas"]["Evaluation"];
+        };
+        SelectedPart: {
+            component: components["schemas"]["CatalogItem"];
+            /** Format: int32 */
+            quantity: number;
+            isCaseFan?: boolean;
+            allowsMultiple?: boolean;
+        };
+        SelectionInput: {
+            category: components["schemas"]["ComponentCategory"];
+            /** Format: int32 */
+            componentId: number;
+            /** Format: int32 */
+            quantity?: number;
         };
         StorageSpecifications: {
             /** Format: int32 */

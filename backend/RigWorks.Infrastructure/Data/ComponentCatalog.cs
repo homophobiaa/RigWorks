@@ -13,7 +13,7 @@ public sealed class ComponentCatalog(RigWorksDbContext db) : IComponentCatalog
     public Task<bool> BrandExistsAsync(int id, CancellationToken ct) =>
         db.Brands.AnyAsync(b => b.Id == id, ct);
 
-    private static IQueryable<CatalogItem> Project(IQueryable<Component> query) =>
+    internal static IQueryable<CatalogItem> Project(IQueryable<Component> query) =>
         query.AsNoTracking().Select(c => new CatalogItem(c.Id, c.Name,
             new BrandSummary(c.BrandId, c.Brand.Name), c.Category, c.Price, c.Cpu, c.Motherboard, c.Memory,
             c.Gpu, c.Storage, c.PowerSupply, c.Case, c.Cooling, c.Origin, c.Image));
@@ -59,6 +59,9 @@ public sealed class ComponentCatalog(RigWorksDbContext db) : IComponentCatalog
     {
         var component = await db.Components.SingleOrDefaultAsync(c => c.Id == id, ct);
         if (component is null) return null;
+        if (component.Cooling?.Kind != input.Cooling?.Kind &&
+            await db.Set<BuildSelection>().AnyAsync(s => s.ComponentId == id, ct))
+            throw new SelectedComponentException();
         if (component.Origin is { } source)
         {
             // Keep the import key reserved. Never attribute a manual revision to the dataset.
