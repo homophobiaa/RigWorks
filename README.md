@@ -93,8 +93,12 @@ No separate global EF, Vite, SQL command-line client or image processor is requi
 ![RigWorks home screen with the interactive PC schematic](docs/screenshots/milestone-1.6/home-hero-desktop.png)
 
 - Browse 492 real parts from 43 brands in nine categories, with 492 product
-  photographs. Search by model or brand, filter by price, sort and page through
-  results. Filters persist in the URL.
+  photographs. Search forgives spacing, word order and small typing errors
+  ("rtx5090", "5090 asus", "32gb ddr5", "850w gold"). Each category has its own
+  specification filters with result counts, its own sort orders and only the
+  brands that make that kind of part. Every choice persists in the URL.
+- Compare up to four parts of one category side by side, with differing
+  specifications marked and missing values shown as not recorded.
 - Open a part to see its recorded specifications, a dated EUR reference price and
   links to its sources. Values the catalog does not hold are shown as not recorded.
 - Register, sign in and sign out with cookie sessions and antiforgery protection.
@@ -102,7 +106,7 @@ No separate global EF, Vite, SQL command-line client or image processor is requi
 - Configure a PC in the [builder](#the-configurator): nine slots, live compatibility
   checks, a budget, a power estimate and a private library of saved builds.
 - Explore the interactive home schematic and the featured hardware for each category.
-  Build comparison and sharing are planned.
+  Comparing saved builds and sharing are planned.
 
 | Catalog | Part page |
 | --- | --- |
@@ -116,7 +120,7 @@ More captures are in the [milestone 1.6 screenshots](docs/screenshots/milestone-
 
 ## The configurator
 
-![A complete build in the configurator with its compatibility verdict, total and budget](docs/screenshots/milestone-2/builder-complete-desktop.png)
+![A complete build in the configurator: verdict, total, budget and power above the nine slots](docs/screenshots/milestone-2.2/01-build-overview.png)
 
 - **Nine slots, no account needed.** Processor, motherboard, memory, graphics card,
   storage, power supply, case and CPU cooler make a complete build; case fans are
@@ -124,15 +128,22 @@ More captures are in the [milestone 1.6 screenshots](docs/screenshots/milestone-
   counts kits and fans count retail packs, and the page says how many modules and
   fans that makes. The draft is kept in the browser, so it survives a reload and
   signing in.
-- **Pick parts without leaving the build.** The part picker searches, filters and
-  sorts the catalog inside the builder. Inspecting a part shows its specifications
-  and a fit preview: the server's checks for the build as it would be with that part.
-  Catalog cards and part pages add to the build directly.
+- **A part browser that knows your build.** Each slot opens a full-page browser
+  for its category. The API checks every product in the list against the parts
+  already chosen, so after picking a processor the motherboard list shows the
+  boards for that socket and says how many others are hidden. Parts that do not
+  fit are one click away and stay labelled with the reason; parts whose
+  specifications are incomplete are marked "not verified", never "fits". A quick
+  view shows a part's photograph, checks and specifications without leaving the
+  list, and the dock at the bottom leads to the next empty slot.
 - **Compatibility you can read.** Every result comes from the API's rules and stored
-  specifications. The builder separates conflicts, warnings, passed checks, checks
-  that could not be verified because a specification is missing, and checks that do
-  not apply. A missing specification is never shown as a pass, and a build can be
-  complete and still have conflicts.
+  specifications, written as a sentence and, where something was measured, drawn
+  from the same figures: a 348 mm card in 430 mm of clearance, an estimated 724 W
+  against a 650 W supply. Conflicts and warnings come first, each with the parts
+  involved and a link to replace them. Passed checks, checks that could not be
+  verified and checks that do not apply are grouped below. A missing specification
+  is never shown as a pass, a build can be complete and still have conflicts, and
+  passing the checks is not presented as a guarantee.
 - **Budget and power.** Set a target budget to see what is left or how far over the
   build is; going over is a warning and blocks nothing. Totals are sums of dated
   reference prices, marked partial when a price is unknown. Estimated draw, the
@@ -143,16 +154,21 @@ More captures are in the [milestone 1.6 screenshots](docs/screenshots/milestone-
 - **Build review.** A presentation of the build made from the selected hardware's
   photographs, with its parts list, totals and open findings.
 
-| Part picker with fit preview | Conflicts explained on the parts |
+| Part browser checked against the build | Findings with measured values |
 | --- | --- |
-| [![Part picker with filters, results and the inspector's fit preview](docs/screenshots/milestone-2/part-picker-desktop.png)](docs/screenshots/milestone-2/part-picker-desktop.png) | [![Builder showing a socket conflict on the processor and motherboard](docs/screenshots/milestone-2/builder-conflicts-desktop.png)](docs/screenshots/milestone-2/builder-conflicts-desktop.png) |
+| [![Motherboard list filtered to the boards that fit the chosen processor](docs/screenshots/milestone-2.2/04-part-browser-fit.png)](docs/screenshots/milestone-2.2/04-part-browser-fit.png) | [![Compatibility report with a clearance warning and a power supply warning](docs/screenshots/milestone-2.2/03-compatibility-report.png)](docs/screenshots/milestone-2.2/03-compatibility-report.png) |
+
+| Side-by-side comparison | Quick view |
+| --- | --- |
+| [![Three graphics cards compared, differing specifications marked](docs/screenshots/milestone-2.2/06-comparison.png)](docs/screenshots/milestone-2.2/06-comparison.png) | [![Quick view of a case with its fit checks against the build](docs/screenshots/milestone-2.2/07-quick-view.png)](docs/screenshots/milestone-2.2/07-quick-view.png) |
 
 | Build review | Saved builds |
 | --- | --- |
 | [![Build review composed from the selected parts' photographs](docs/screenshots/milestone-2/build-review-desktop.png)](docs/screenshots/milestone-2/build-review-desktop.png) | [![Library of saved builds](docs/screenshots/milestone-2/build-library-desktop.png)](docs/screenshots/milestone-2/build-library-desktop.png) |
 
 More captures, including the phone layouts, are in the
-[milestone 2 screenshots](docs/screenshots/milestone-2).
+[milestone 2.2 screenshots](docs/screenshots/milestone-2.2). The
+[milestone 2 screenshots](docs/screenshots/milestone-2) show the earlier layout.
 
 ## The hardware catalog
 
