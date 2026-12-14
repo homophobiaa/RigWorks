@@ -1,0 +1,70 @@
+.aside { display: grid; gap: var(--spacing-md); min-width: 0; }
+.block {
+  display: grid;
+  gap: var(--spacing-sm);
+  padding: var(--spacing-md);
+  border: 1px solid var(--colors-hairline);
+  border-radius: var(--rounded-lg);
+  background: var(--colors-surface-1);
+  box-shadow: var(--elevation-edge-highlight);
+}
+.next, .finding {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--spacing-sm);
+  width: 100%;
+  padding: var(--spacing-sm);
+  border-radius: var(--rounded-md);
+  background: var(--colors-surface-2);
+  text-align: left;
+  transition: background-color var(--motion-duration-quick) var(--motion-easing-productive-standard);
+}
+.finding { grid-template-columns: auto minmax(0, 1fr) auto; align-items: start; }
+.finding[data-status='Incompatible'] { background: var(--colors-semantic-danger-tint); }
+.finding[data-status='Warning'] { background: var(--colors-semantic-warning-tint); }
+.next > span, .finding > span { display: grid; gap: 2px; min-width: 0; }
+.next strong, .finding strong {
+  font-size: var(--typography-body-font-size);
+  font-weight: var(--typography-card-title-font-weight);
+  line-height: var(--typography-body-line-height);
+  color: var(--colors-ink);
+}
+.next span span, .finding span span {
+  font-size: var(--typography-body-sm-font-size);
+  line-height: var(--typography-body-sm-line-height);
+  color: var(--colors-ink-muted);
+}
+.finding span span { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; }
+.next > svg, .finding > svg:last-child { width: 18px; height: 18px; color: var(--colors-ink-subtle); transition: transform var(--motion-duration-quick) var(--motion-easing-productive-standard), color var(--motion-duration-quick) var(--motion-easing-productive-standard); }
+.finding > svg:first-child { margin-top: calc(var(--spacing-xxs) * 0.75); }
+@media (hover: hover) and (pointer: fine) {
+  .next:hover { background: var(--colors-surface-3); }
+  .next:hover > svg { color: var(--colors-primary); transform: translateX(2px); }
+  .finding:hover > svg:last-child { color: var(--colors-ink); transform: translateX(2px); }
+}
+.findings { display: grid; gap: var(--spacing-xs); }
+.also {
+  composes: bodySm from '../../styles/type.module.css';
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-xxs);
+  justify-self: start;
+  min-height: 28px;
+  color: var(--colors-link);
+}
+.also svg { width: 14px; height: 14px; }
+.drawing {
+  display: grid;
+  gap: var(--spacing-xs);
+  padding: var(--spacing-sm) var(--spacing-md) var(--spacing-md);
+  border: 1px solid var(--colors-hairline);
+  border-radius: var(--rounded-lg);
+  background: var(--colors-surface-1);
+}
+.schematic { width: 100%; height: auto; }
+.caption { composes: caption from '../../styles/type.module.css'; color: var(--colors-ink-subtle); text-align: center; }
+/* Below the desktop width the drawing gives its room to the slots; the next step stays. */
+@media (max-width: 1179px) {
+  .drawing { display: none; }
+}

@@ -1,0 +1,130 @@
+.page { display: grid; gap: var(--spacing-md); align-content: start; padding-top: var(--spacing-lg); }
+
+.header { display: grid; gap: var(--spacing-xs); }
+.back {
+  composes: bodySm from '../../styles/type.module.css';
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-xxs);
+  justify-self: start;
+  min-height: 28px;
+  color: var(--colors-ink-muted);
+  transition: color var(--motion-duration-quick) var(--motion-easing-productive-standard);
+}
+.back svg { width: 16px; height: 16px; transition: transform var(--motion-duration-quick) var(--motion-easing-productive-standard); }
+@media (hover: hover) and (pointer: fine) {
+  .back:hover { color: var(--colors-ink); }
+  .back:hover svg { transform: translateX(-2px); }
+}
+.heading { display: grid; gap: var(--spacing-xxs); }
+.number { color: var(--colors-primary); }
+.title { composes: displayMd from '../../styles/type.module.css'; }
+
+/* DESIGN.md slot-strip: the build in one row, always above the list. */
+.strip {
+  margin-inline: calc(var(--spacing-lg) * -1);
+  padding-inline: var(--spacing-lg);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.strip::-webkit-scrollbar { display: none; }
+.strip ol {
+  display: grid;
+  grid-template-columns: repeat(9, minmax(0, 1fr));
+  /* Nine readable slots; narrower than this the row scrolls sideways instead of crushing them. */
+  min-width: calc(9 * 124px);
+  border: 1px solid var(--colors-hairline);
+  border-radius: var(--rounded-lg);
+  background: var(--colors-surface-1);
+}
+.strip li { min-width: 0; }
+.strip li + li { border-left: 1px solid var(--colors-hairline); }
+.slot {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: var(--spacing-xs);
+  height: 100%;
+  min-height: 52px;
+  padding: var(--spacing-xs) var(--spacing-sm);
+  transition: background-color var(--motion-duration-quick) var(--motion-easing-productive-standard);
+}
+.strip li:first-child .slot { border-radius: var(--rounded-lg) 0 0 var(--rounded-lg); }
+.strip li:last-child .slot { border-radius: 0 var(--rounded-lg) var(--rounded-lg) 0; }
+.slotIcon { position: relative; display: inline-flex; color: var(--colors-ink-subtle); }
+.slotIcon > svg:first-child { width: 20px; height: 20px; }
+.tick {
+  position: absolute;
+  right: -5px;
+  bottom: -4px;
+  width: 12px;
+  height: 12px;
+  padding: 1px;
+  border-radius: var(--rounded-pill);
+  background: var(--colors-surface-1);
+  color: var(--colors-ink);
+}
+.slotText { display: grid; min-width: 0; }
+.slotName { composes: caption from '../../styles/type.module.css'; color: var(--colors-ink-subtle); white-space: nowrap; }
+.slotValue {
+  composes: bodySm from '../../styles/type.module.css';
+  color: var(--colors-ink-tertiary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.slot[data-filled] .slotValue { color: var(--colors-ink); }
+.slot[data-filled] .slotIcon { color: var(--colors-ink-muted); }
+.slot[data-tone]::after {
+  content: '';
+  position: absolute;
+  top: var(--spacing-xs);
+  right: var(--spacing-xs);
+  width: 6px;
+  height: 6px;
+  border-radius: var(--rounded-pill);
+  background: var(--colors-semantic-warning);
+}
+.slot[data-tone='danger']::after { background: var(--colors-semantic-danger); }
+/* Where you are: one surface up, with the brand edge beneath. */
+.slot[aria-current='page'] { background: var(--colors-surface-3); box-shadow: inset 0 -2px 0 var(--colors-primary); }
+.slot[aria-current='page'] .slotName { color: var(--colors-ink); }
+.slot[aria-current='page'] .slotIcon { color: var(--colors-primary); }
+@media (hover: hover) and (pointer: fine) {
+  .slot:not([aria-current='page']):hover { background: var(--colors-surface-2); }
+}
+
+/* The build half of the dock. */
+.dock { display: flex; flex: 1 1 auto; align-items: center; justify-content: flex-end; gap: var(--spacing-md); min-width: 0; }
+.dockBuild { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: var(--spacing-sm); min-width: 0; margin-right: auto; }
+.dockBuild > svg { width: 20px; height: 20px; }
+.dockText { display: grid; min-width: 0; }
+.dockText strong {
+  font-size: var(--typography-body-font-size);
+  font-weight: var(--typography-card-title-font-weight);
+  line-height: var(--typography-card-title-line-height);
+  color: var(--colors-ink);
+  white-space: nowrap;
+}
+.dockText strong span { display: inline-block; }
+.dockText > span {
+  font-size: var(--typography-body-sm-font-size);
+  line-height: var(--typography-body-sm-line-height);
+  color: var(--colors-ink-muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.dockActions { display: flex; align-items: center; gap: var(--spacing-xs); }
+
+@media (max-width: 767px) {
+  .page { padding-top: var(--spacing-md); }
+  .strip ol { grid-template-columns: repeat(9, auto); min-width: max-content; }
+  .slot { min-height: 44px; }
+  .slot:not([aria-current='page']) .slotText { display: none; }
+  .slot:not([aria-current='page']) { padding-inline: var(--spacing-sm); }
+  .dockActions a:first-child:not(:last-child) { display: none; }
+}
+@media (max-width: 479px) {
+  .strip { margin-inline: calc(var(--spacing-md) * -1); padding-inline: var(--spacing-md); }
+}

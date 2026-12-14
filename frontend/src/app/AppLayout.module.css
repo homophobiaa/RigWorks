@@ -28,13 +28,20 @@
   from { opacity: 0; transform: translateY(6px); }
 }
 
-/* Shared page gutters. Marketing and application pages both cap at 1280px. */
+/* Shared page gutters. Pages cap at 1280px; a workspace page widens the whole shell with it. */
 .container {
   width: 100%;
-  max-width: 1280px;
+  max-width: var(--page-max, 1280px);
   margin-inline: auto;
   padding-inline: var(--spacing-lg);
 }
 @media (max-width: 479px) {
   .container { padding-inline: var(--spacing-md); }
 }
+
+/*
+ * Application workspaces (builder, part browser, catalog) use the width a desktop offers.
+ * The navigation and footer follow, so their edges stay in line with the page's.
+ */
+:global(body):has(.wide) { --page-max: 1560px; }
+.wide { max-width: 1560px; }

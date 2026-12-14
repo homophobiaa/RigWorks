@@ -1,10 +1,10 @@
 import { useEffect, useState, type FormEvent } from 'react'
-import { useLocation, useNavigate, useSearchParams } from 'react-router'
+import { Navigate, useLocation, useNavigate, useSearchParams } from 'react-router'
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
-import { Check, ChevronUp, CircleAlert, FilePlus2, FolderOpen, Save, ScanEye } from 'lucide-react'
+import { ArrowRight, Check, CircleAlert, FilePlus2, FolderOpen, Save, ScanEye } from 'lucide-react'
 import { Button, ButtonLink } from '../../components/Button/Button'
 import { TextField } from '../../components/Field/TextField'
-import { Modal, Sheet, SheetClose, SheetTitle } from '../../components/Overlay/Overlay'
+import { Modal } from '../../components/Overlay/Overlay'
 import { Annotation } from '../../components/Showcase/Showcase'
 import { useToast } from '../../components/Toast/toastContext'
 import { useDocumentTitle } from '../../hooks/useDocumentTitle'
@@ -12,26 +12,18 @@ import { useMediaQuery } from '../../hooks/useMediaQuery'
 import { formatPrice } from '../../lib/format'
 import { messageEnter } from '../../lib/transitions'
 import { useSession } from '../auth/sessionContext'
-import { isCategory, type ComponentCategory } from '../catalog/categories'
-import { BuildSheet } from './BuildSheet'
+import { CATEGORIES, inSentence, isCategory, slotPath, type ComponentCategory } from '../catalog/categories'
+import { BuildAside } from './BuildAside'
 import { useBuildEvaluation, useBuilder } from './builderContext'
-import { checkKey, slotTones, tallyChecks, unavailableIds, verdictCopy, verdictOf, type Verdict } from './checks'
-import { CompatibilityReport } from './CompatibilityReport'
-import {
-  DEFAULT_BUILD_NAME, MAX_NAME_LENGTH, REQUIRED_CATEGORIES, hasContent, selectionsIn,
-  type CheckStatus, type CompatibilityCheck,
-} from './model'
-import { PartPicker } from './PartPicker'
-import { SlotList } from './SlotList'
+import { VERDICT_STATUS, checkKey, slotTones, tallyChecks, unavailableIds, verdictCopy, verdictOf } from './checks'
+import { CompatibilityPanel } from './CompatibilityPanel'
+import { InstrumentStrip } from './InstrumentStrip'
+import { DEFAULT_BUILD_NAME, MAX_NAME_LENGTH, REQUIRED_CATEGORIES, hasContent, selectionsIn, type CompatibilityCheck } from './model'
+import { SlotTable } from './SlotTable'
 import { StatusIcon } from './Status'
 import { useSaveBuild, type SaveProblem } from './useSaveBuild'
 import layout from '../../app/AppLayout.module.css'
 import styles from './BuilderPage.module.css'
-
-const VERDICT_ICON: Record<Verdict, CheckStatus> = {
-  conflict: 'Incompatible', warning: 'Warning', passed: 'Compatible',
-  clear: 'InsufficientData', unverified: 'InsufficientData', pending: 'NotApplicable',
-}
 
 interface SaveDialogProps {
   open: boolean
@@ -92,7 +84,11 @@ function SaveDialog({ open, onOpenChange, notice }: SaveDialogProps) {
   )
 }
 
-/** The configurator: nine slots, live compatibility, budget, power and saving. */
+/**
+ * The build overview: the build's readings across the top, nine slots as one
+ * table, what to do next beside them, and the compatibility report beneath.
+ * Parts are chosen in the part browser, a page of its own.
+ */
 export function BuilderPage() {
   const { draft, dirty, rename, reset, removeMany } = useBuilder()
   const evaluation = useBuildEvaluation()
@@ -103,19 +99,18 @@ export function BuilderPage() {
   const location = useLocation()
   const [searchParams, setSearchParams] = useSearchParams()
   const reduceMotion = useReducedMotion()
-  const railLayout = useMediaQuery('(min-width: 1024px)')
+  const railLayout = useMediaQuery('(min-width: 1180px)')
   useDocumentTitle(draft.name.trim() || 'Builder')
 
   const [active, setActive] = useState<ComponentCategory | null>(null)
   const [highlighted, setHighlighted] = useState<ComponentCategory[]>([])
   const [focusedCheck, setFocusedCheck] = useState<string | null>(null)
-  const [summaryOpen, setSummaryOpen] = useState(false)
   const [saveOpen, setSaveOpen] = useState(false)
   const [saveNotice, setSaveNotice] = useState<string | null>(null)
   const [confirmNew, setConfirmNew] = useState(false)
 
+  // Links from before the part browser had its own page.
   const pickParam = searchParams.get('pick')
-  const picking = isCategory(pickParam) ? pickParam : null
   const wantsSave = searchParams.get('save') === '1'
   const signedIn = session.status === 'authenticated'
 
@@ -125,8 +120,6 @@ export function BuilderPage() {
       change(next)
       return next
     }, { replace, preventScrollReset: true })
-  const openPicker = (category: ComponentCategory) => withParams((params) => params.set('pick', category), picking !== null)
-  const closePicker = () => withParams((params) => params.delete('pick'), true)
 
   // Returning from sign-in with "?save=1" continues the save the visitor started.
   useEffect(() => {
@@ -151,7 +144,6 @@ export function BuilderPage() {
 
   function locate(categories: ComponentCategory[]) {
     if (categories.length === 0) return
-    setSummaryOpen(false)
     setHighlighted(categories)
     scrollTo(`slot-${categories[0]}`)
   }
@@ -161,16 +153,13 @@ export function BuilderPage() {
     scrollTo(`check-${key}`)
   }
   function showChecks() {
-    setSummaryOpen(false)
     window.requestAnimationFrame(() =>
       document.getElementById('compatibility')?.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' }))
   }
-  /** From the schematic: an empty slot opens the picker, a filled one is shown. */
+  /** From the schematic: an empty slot opens its part browser, a filled one is shown. */
   function openSlot(category: ComponentCategory) {
-    if (selectionsIn(draft, category).length === 0) {
-      setSummaryOpen(false)
-      openPicker(category)
-    } else locate([category])
+    if (selectionsIn(draft, category).length === 0) navigate(slotPath(category))
+    else locate([category])
   }
 
   async function saveNow() {
@@ -210,19 +199,11 @@ export function BuilderPage() {
   else if (!hasContent(draft)) saveState = 'New draft'
   else saveState = signedIn ? 'Not saved yet' : 'Draft kept on this device'
 
-  const sheet = (
-    <BuildSheet
-      evaluation={evaluation}
-      tones={tones}
-      active={active}
-      onActiveChange={setActive}
-      onSlot={openSlot}
-      onShowChecks={showChecks}
-    />
-  )
+  const nextCategory = REQUIRED_CATEGORIES.find((category) => selectionsIn(draft, category).length === 0) ?? null
 
+  if (isCategory(pickParam)) return <Navigate to={slotPath(pickParam)} replace />
   return (
-    <div className={`${layout.container} ${styles.page}`} data-rail={railLayout || undefined}>
+    <div className={`${layout.container} ${layout.wide} ${styles.page}`} data-rail={railLayout || undefined}>
       <header className={styles.header}>
         <div className={styles.identity}>
           <Annotation>Builder</Annotation>
@@ -275,26 +256,28 @@ export function BuilderPage() {
         )}
       </AnimatePresence>
 
+      <InstrumentStrip evaluation={evaluation} onShowChecks={showChecks} />
+
       <div className={styles.workspace}>
-        <div className={styles.main}>
-          <SlotList
-            evaluation={data}
-            tones={tones}
-            active={active}
-            highlighted={highlighted}
-            onActiveChange={setActive}
-            onPick={openPicker}
-            onShowCheck={showCheck}
-          />
-          <CompatibilityReport evaluation={data} focused={focusedCheck} onLocate={locate} onPick={openPicker} />
-        </div>
-        {railLayout && <aside className={styles.rail} aria-label="Build summary">{sheet}</aside>}
+        <SlotTable
+          evaluation={data}
+          tones={tones}
+          active={active}
+          highlighted={highlighted}
+          onActiveChange={setActive}
+          onShowCheck={showCheck}
+        />
+        <aside className={styles.rail} aria-label="Next step and build diagram">
+          <BuildAside evaluation={data} tones={tones} active={active} onActiveChange={setActive} onSlot={openSlot} onShowCheck={showCheck} />
+        </aside>
       </div>
 
+      <CompatibilityPanel evaluation={data} focused={focusedCheck} onLocate={locate} />
+
       {!railLayout && (
-        <>
-          <button type="button" className={styles.summaryBar} aria-haspopup="dialog" onClick={() => setSummaryOpen(true)}>
-            <StatusIcon status={VERDICT_ICON[verdict]} />
+        <div className={styles.summaryBar}>
+          <button type="button" className={styles.barVerdict} onClick={showChecks}>
+            <StatusIcon status={VERDICT_STATUS[verdict]} />
             <span className={styles.barText}>
               <strong>{data ? verdictCopy(verdict, tally).title : 'Evaluating…'}</strong>
               <span>
@@ -302,19 +285,17 @@ export function BuilderPage() {
                 {' · '}{filledRequired}/{REQUIRED_CATEGORIES.length} parts
               </span>
             </span>
-            <span className={styles.barOpen}>Summary <ChevronUp aria-hidden="true" /></span>
           </button>
-          <Sheet open={summaryOpen} onOpenChange={setSummaryOpen} label="Build summary" side="bottom">
-            <div className={styles.summaryHeader}>
-              <SheetTitle className={styles.summaryTitle}>Build summary</SheetTitle>
-              <SheetClose label="Close the summary" />
-            </div>
-            <div className={styles.summaryBody}>{sheet}</div>
-          </Sheet>
-        </>
+          {nextCategory ? (
+            <ButtonLink variant="primary" to={slotPath(nextCategory)} iconAfter={<ArrowRight aria-hidden="true" />}>
+              Add {inSentence(CATEGORIES[nextCategory].singular)}
+            </ButtonLink>
+          ) : (
+            <ButtonLink variant="primary" to="/builder/review" iconAfter={<ArrowRight aria-hidden="true" />}>Review</ButtonLink>
+          )}
+        </div>
       )}
 
-      <PartPicker category={picking} onClose={closePicker} />
       {saveOpen && <SaveDialog open onOpenChange={setSaveOpen} notice={saveNotice} />}
       <Modal
         alert

@@ -9,24 +9,19 @@ import { ErrorState, StateMessage } from '../../components/StateMessage/StateMes
 import { useDocumentTitle } from '../../hooks/useDocumentTitle'
 import { formatCapacity, formatCount, formatDate, formatPrice, formatQuantity } from '../../lib/format'
 import { motionTokens } from '../../lib/motion'
-import { calloutNumber, CATEGORIES, CATEGORY_ORDER, type ComponentCategory, inSentence } from '../catalog/categories'
+import { calloutNumber, CATEGORIES, CATEGORY_ORDER, type ComponentCategory, inSentence, slotPath } from '../catalog/categories'
 import { PartImage, PartPrice } from '../catalog/PartCard'
 import { useBuildEvaluation, useBuilder } from './builderContext'
-import { VERDICT_TONE, checkKey, ruleTitle, sortChecks, tallyChecks, verdictCopy, verdictOf, type Verdict } from './checks'
+import { VERDICT_STATUS, VERDICT_TONE, checkKey, sortChecks, tallyChecks, verdictCopy, verdictOf } from './checks'
 import {
   DEFAULT_BUILD_NAME, REQUIRED_CATEGORIES, allowsMultiple, isRequired, unitName,
-  type CheckStatus, type Evaluation, type SelectedPart,
+  type Evaluation, type SelectedPart,
 } from './model'
 import { StatusIcon, StatusPill } from './Status'
 import layout from '../../app/AppLayout.module.css'
 import styles from './BuildReviewPage.module.css'
 
 const { duration, easing, stagger } = motionTokens
-
-const VERDICT_ICON: Record<Verdict, CheckStatus> = {
-  conflict: 'Incompatible', warning: 'Warning', passed: 'Compatible',
-  clear: 'InsufficientData', unverified: 'InsufficientData', pending: 'NotApplicable',
-}
 
 /** Finished-build composition (DESIGN.md): the selected parts assemble once, in 400ms steps. */
 const stage = { hidden: {}, shown: { transition: { staggerChildren: stagger.showcase, delayChildren: duration.short } } }
@@ -64,7 +59,7 @@ function Tile({ category, parts, hero }: { category: ComponentCategory; parts: S
           </span>
         </Link>
       ) : (
-        <Link className={styles.tileLink} to={`/builder?pick=${category}`}>
+        <Link className={styles.tileLink} to={slotPath(category)}>
           <span className={styles.tileEmpty}>
             <Corners inset />
             <Icon strokeWidth={1.25} aria-hidden="true" />
@@ -179,7 +174,7 @@ export function BuildReviewPage() {
           <Annotation>{data.isComplete ? 'Build review' : 'Build review · in progress'}</Annotation>
           <h1 className={styles.title}>{name}</h1>
           <p className={styles.verdict} data-tone={VERDICT_TONE[verdict]}>
-            <StatusIcon status={VERDICT_ICON[verdict]} />
+            <StatusIcon status={VERDICT_STATUS[verdict]} />
             <strong>{copy.title}.</strong> {copy.text}
           </p>
           {!data.isComplete && (
@@ -233,7 +228,7 @@ export function BuildReviewPage() {
               <ul className={styles.findings}>
                 {open.map((check) => (
                   <li key={checkKey(check)}>
-                    <span className={styles.findingHead}><strong>{ruleTitle(check.ruleId)}</strong><StatusPill status={check.status} /></span>
+                    <span className={styles.findingHead}><strong>{check.title}</strong><StatusPill status={check.status} /></span>
                     <span className={styles.note}>{check.message}</span>
                   </li>
                 ))}

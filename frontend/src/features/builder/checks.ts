@@ -2,30 +2,6 @@ import { formatCount } from '../../lib/format'
 import type { ComponentCategory } from '../catalog/categories'
 import type { CheckStatus, CompatibilityCheck, Evaluation } from './model'
 
-/** Display names for the rules the server evaluates. An unknown rule falls back to its id. */
-const RULE_TITLES: Record<string, string> = {
-  'cpu.socket': 'Processor socket',
-  'memory.generation': 'Memory generation',
-  'memory.slots': 'Memory slots',
-  'memory.capacity': 'Memory capacity',
-  'memory.kits': 'Mixed memory kits',
-  'board.formFactor': 'Motherboard fit',
-  'gpu.length': 'Graphics card clearance',
-  'psu.formFactor': 'Power supply format',
-  'psu.length': 'Power supply length',
-  'psu.connectors': 'Graphics power connectors',
-  'psu.capacity': 'Power supply capacity',
-  'cooler.socket': 'Cooler socket support',
-  'cooler.height': 'Cooler height',
-  'cooler.radiator': 'Radiator fit',
-  'storage.interface': 'Storage interface',
-  'storage.formFactor': 'Drive format',
-  'storage.count': 'Drive count',
-}
-
-export const ruleTitle = (ruleId: string) =>
-  RULE_TITLES[ruleId] ?? ruleId.replace(/[._-]+/g, ' ').replace(/([a-z])([A-Z])/g, '$1 $2').replace(/^./, (letter) => letter.toUpperCase())
-
 /** Rules can repeat for each memory kit or drive, so a finding is its rule plus its parts. */
 export const checkKey = (check: CompatibilityCheck) =>
   `${check.ruleId}:${check.componentIds.join('-') || check.categories.join('+')}`
@@ -87,6 +63,12 @@ export function verdictOf(tally: CheckTally): Verdict {
 
 /** Every evaluated check is compatible: the state the "build validated" moment marks. */
 export const isValidated = (verdict: Verdict) => verdict === 'passed' || verdict === 'clear'
+
+/** The check status whose icon stands for each verdict. */
+export const VERDICT_STATUS: Record<Verdict, CheckStatus> = {
+  conflict: 'Incompatible', warning: 'Warning', passed: 'Compatible',
+  clear: 'InsufficientData', unverified: 'InsufficientData', pending: 'NotApplicable',
+}
 
 export const VERDICT_TONE: Record<Verdict, StatusTone> = {
   conflict: 'danger', warning: 'warning', passed: 'success', clear: 'neutral', unverified: 'neutral', pending: 'neutral',
@@ -158,7 +140,10 @@ export function verdictCopy(verdict: Verdict, tally: CheckTally): { title: strin
     case 'warning':
       return { title: formatCount(tally.Warning, 'warning') + ' to review', text: 'Nothing is blocked. Read the notes before you buy.' }
     case 'passed':
-      return { title: 'All checks passed', text: `${formatCount(tally.Compatible, 'check')} ran on the selected parts and every one passed.` }
+      return {
+        title: 'All checks passed',
+        text: `${formatCount(tally.Compatible, 'check')} ran on the selected parts and every one passed. They cover recorded specifications, not every way parts can clash.`,
+      }
     case 'clear':
       return {
         title: 'No conflicts found',

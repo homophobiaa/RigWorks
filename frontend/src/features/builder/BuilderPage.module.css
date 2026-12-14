@@ -1,4 +1,4 @@
-.page { display: grid; gap: var(--spacing-lg); align-content: start; padding-block: var(--spacing-xl) var(--spacing-section); }
+.page { display: grid; gap: var(--spacing-md); align-content: start; padding-block: var(--spacing-lg) var(--spacing-section); }
 /* Room for the fixed summary bar on narrow layouts. */
 .page:not([data-rail]) { padding-bottom: calc(var(--components-summary-bar-height) + var(--spacing-xxl)); }
 
@@ -48,38 +48,31 @@
 .banner > svg { flex: none; width: 18px; height: 18px; color: var(--colors-semantic-danger); }
 .banner p { flex: 1 1 280px; }
 
-.workspace { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--spacing-xl); align-items: start; }
-.page[data-rail] .workspace { grid-template-columns: minmax(0, 1fr) 380px; }
-.main { display: grid; gap: var(--spacing-xxl); min-width: 0; }
-.rail {
-  position: sticky;
-  top: calc(var(--components-top-nav-height) + var(--spacing-md));
-  max-height: calc(100dvh - var(--components-top-nav-height) - var(--spacing-xl));
-  border-radius: var(--rounded-lg);
-  overflow-y: auto;
-  overscroll-behavior: contain;
-  scrollbar-width: thin;
-  scrollbar-color: var(--colors-hairline-strong) transparent;
-}
+/* Slots and what to do next, side by side from the desktop width. Nothing here scrolls on its own. */
+.workspace { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--spacing-lg); align-items: start; }
+.page[data-rail] .workspace { grid-template-columns: minmax(0, 1fr) 328px; }
+.rail { min-width: 0; }
+.page[data-rail] .rail { position: sticky; top: calc(var(--components-top-nav-height) + var(--spacing-md)); }
+.page:not([data-rail]) .rail { order: -1; }
 
-/* DESIGN.md summary-bar: the build summary stays one tap away on narrow screens. */
+/* DESIGN.md summary-bar: verdict, total and the next step stay in reach on narrow screens. */
 .summaryBar {
   position: fixed;
   z-index: 30;
   inset: auto var(--spacing-sm) max(var(--spacing-sm), env(safe-area-inset-bottom)) var(--spacing-sm);
   display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
   gap: var(--spacing-sm);
   min-height: var(--components-summary-bar-height);
-  padding: var(--spacing-xs) var(--spacing-md);
+  padding: var(--spacing-xs) var(--spacing-xs) var(--spacing-xs) var(--spacing-md);
   border: 1px solid var(--colors-hairline-strong);
   border-radius: var(--rounded-lg);
   background: var(--colors-surface-2);
   box-shadow: var(--elevation-shadow-popover), var(--elevation-edge-highlight);
-  text-align: left;
 }
-.summaryBar > svg { width: 20px; height: 20px; }
+.barVerdict { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: var(--spacing-sm); min-width: 0; text-align: left; }
+.barVerdict > svg { width: 20px; height: 20px; }
 .barText { display: grid; min-width: 0; }
 .barText strong {
   font-size: var(--typography-body-font-size);
@@ -90,20 +83,13 @@
   text-overflow: ellipsis;
   white-space: nowrap;
 }
-.barText span { font-size: var(--typography-body-sm-font-size); font-weight: var(--typography-body-sm-font-weight); line-height: var(--typography-body-sm-line-height); color: var(--colors-ink-muted); font-variant-numeric: tabular-nums; }
-.barOpen { composes: bodySm from '../../styles/type.module.css'; display: inline-flex; align-items: center; gap: var(--spacing-xxs); color: var(--colors-ink-muted); font-weight: var(--typography-button-font-weight); }
-.barOpen svg { width: 16px; height: 16px; }
-
-.summaryHeader {
-  flex: none;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--spacing-md);
-  padding: var(--spacing-md) var(--spacing-md) var(--spacing-sm);
+.barText span {
+  font-size: var(--typography-body-sm-font-size);
+  font-weight: var(--typography-body-sm-font-weight);
+  line-height: var(--typography-body-sm-line-height);
+  color: var(--colors-ink-muted);
+  font-variant-numeric: tabular-nums;
 }
-.summaryTitle { composes: cardTitle from '../../styles/type.module.css'; }
-.summaryBody { min-height: 0; padding: 0 var(--spacing-sm) var(--spacing-md); overflow-y: auto; overscroll-behavior: contain; }
 
 .dialogForm { display: grid; gap: var(--spacing-md); }
 .dialogNotice {

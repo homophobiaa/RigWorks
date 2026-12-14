@@ -10,4 +10,6 @@
 .head { display: grid; gap: var(--spacing-xxs); }
 .title { composes: cardTitle from '../../styles/type.module.css'; }
 .head p { color: var(--colors-ink-muted); font-size: var(--typography-body-sm-font-size); line-height: var(--typography-body-sm-line-height); }
-.open { justify-self: start; margin-left: calc(var(--spacing-sm) * -1); }
+.fit { display: grid; gap: var(--spacing-sm); }
+.note { composes: caption from '../../styles/type.module.css'; color: var(--colors-ink-subtle); }
+.links { display: flex; flex-wrap: wrap; gap: var(--spacing-xs); margin-left: calc(var(--spacing-sm) * -1); }
