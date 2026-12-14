@@ -1,5 +1,22 @@
 # Development log
 
+## 2026-12-14 — Catalog edge refinement
+
+- Added selective cleanup for detached pale specks, fan mounting holes
+  and white edge spill. Kept the crop fixed during fringe cleanup.
+- Compared enlarged details on graphite against the previous cutouts.
+  Replaced 130 WebPs and retained 362. The asset set grew by 7,308 bytes.
+
+## 2026-12-14 — Catalog image cutouts
+
+- Updated the offline Sharp pipeline with enclosed background detection,
+  fan hub protection and edge colour correction. Kept legacy hash recovery.
+- Compared on graphite and replaced 168 of 492 WebPs. Retained 324 originals.
+  The checked-out asset set grew by about 0.65 MiB. No product facts changed.
+- Imported 168 updates and verified all 492 database image hashes against
+  the manifest. Checked API and Vite response hashes and rendered a cooler,
+  fan, case and graphics card on their product pages in Chrome.
+
 ## 2026-12-14 — CPU coolers and case fans
 
 - Split Cooling into CpuCooler and CaseFan. Migrated the local catalog in

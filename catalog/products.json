@@ -18,12 +18,12 @@
       "referencePriceDate": "2026-05-12"
     },
     "image": {
-      "path": "/api/catalog-images/c3e42f0ed821874056ddd5684ae9b1d5ef082a80f7e413ed470746a28a2330fd.webp",
+      "path": "/api/catalog-images/a1aaf8bb92a5117a80f5edae29b18dfec95ce5745d1052f5d507cbacf23bfa8a.webp",
       "sourceUrl": "https://cdna.pcpartpicker.com/static/forever/images/product/7e2d17b7b777f8b56e1b5119aa97be20.jpg",
       "widthPx": 896,
       "heightPx": 896,
-      "bytes": 38716,
-      "sha256": "c3e42f0ed821874056ddd5684ae9b1d5ef082a80f7e413ed470746a28a2330fd",
+      "bytes": 39386,
+      "sha256": "a1aaf8bb92a5117a80f5edae29b18dfec95ce5745d1052f5d507cbacf23bfa8a",
       "originalSha256": "078c6c69c120722897cc86380943c8bfe13742720e989553a366e123fd8264e9",
       "backgroundThreshold": 246
     }
@@ -105,12 +105,12 @@
       "referencePriceDate": "2026-05-12"
     },
     "image": {
-      "path": "/api/catalog-images/b7d90bf83a4f0fec74dd69c51e0d1a86df4b5d38cc1d7c32fb8a71421508992e.webp",
+      "path": "/api/catalog-images/0fbee6f18805d2246e86854521cb84e118e2df4d58f9d9c055555f577e6f7d21.webp",
       "sourceUrl": "https://cdna.pcpartpicker.com/static/forever/images/product/49fca908d8863ded4df790bd3af6bc12.jpg",
       "widthPx": 896,
       "heightPx": 896,
-      "bytes": 55304,
-      "sha256": "b7d90bf83a4f0fec74dd69c51e0d1a86df4b5d38cc1d7c32fb8a71421508992e",
+      "bytes": 58480,
+      "sha256": "0fbee6f18805d2246e86854521cb84e118e2df4d58f9d9c055555f577e6f7d21",
       "originalSha256": "74d67fafaced955586257a5a74fcf12ab1911f17758886fd48a72d4d11730a5f",
       "backgroundThreshold": 246
     }
@@ -134,12 +134,12 @@
       "referencePriceDate": "2026-05-12"
     },
     "image": {
-      "path": "/api/catalog-images/bcb2597811622127bdd472414b73705c9c169b7b6e6993d17aad14f1a2fc082b.webp",
+      "path": "/api/catalog-images/7ab0afda017d9f4abf41ff7caa3affe8950ac88589d584d7f875598c74b7475f.webp",
       "sourceUrl": "https://cdna.pcpartpicker.com/static/forever/images/product/c091adac8120c424d3fcf03bec914302.jpg",
       "widthPx": 896,
       "heightPx": 896,
-      "bytes": 37016,
-      "sha256": "bcb2597811622127bdd472414b73705c9c169b7b6e6993d17aad14f1a2fc082b",
+      "bytes": 38080,
+      "sha256": "7ab0afda017d9f4abf41ff7caa3affe8950ac88589d584d7f875598c74b7475f",
       "originalSha256": "7f5d0a874fd5b60ac8a9efc70eb80748309f0612ff1cb604d57a87f8613a76a3",
       "backgroundThreshold": 246
     }
@@ -250,12 +250,12 @@
       "referencePriceDate": "2026-05-12"
     },
     "image": {
-      "path": "/api/catalog-images/8c540f7774452f5fd20c59e2a3777ed5440d99228fa2e226572c9ba6b620b149.webp",
+      "path": "/api/catalog-images/47dcd58c5a2805fbed0f856541fd65f636a0667f76a2af56553f7a9d5b6e6658.webp",
       "sourceUrl": "https://cdna.pcpartpicker.com/static/forever/images/product/a0f5a161d8c7ff3c6b0827423537a029.jpg",
       "widthPx": 896,
       "heightPx": 896,
-      "bytes": 34550,
-      "sha256": "8c540f7774452f5fd20c59e2a3777ed5440d99228fa2e226572c9ba6b620b149",
+      "bytes": 35508,
+      "sha256": "47dcd58c5a2805fbed0f856541fd65f636a0667f76a2af56553f7a9d5b6e6658",
       "originalSha256": "7084e96e622f3c4e1373062bf67d6902a5bad6c022ae84e2557e5f34b69965a2",
       "backgroundThreshold": 246
     }
@@ -279,12 +279,12 @@
       "referencePriceDate": "2026-05-12"
     },
     "image": {
-      "path": "/api/catalog-images/81ceb7521e19b9c465f297d826e33ec0413285935941f98a7dc52c70578cfd82.webp",
+      "path": "/api/catalog-images/53fe2bba8d49fcffeffa38729ae38f420ccedd5203dd23a6d019c2dbd3cb79f4.webp",
       "sourceUrl": "https://cdna.pcpartpicker.com/static/forever/images/product/9b4cefb2e43f2c358f3a97a31e1be90b.jpg",
       "widthPx": 896,
       "heightPx": 896,
-      "bytes": 45842,
-      "sha256": "81ceb7521e19b9c465f297d826e33ec0413285935941f98a7dc52c70578cfd82",
+      "bytes": 47048,
+      "sha256": "53fe2bba8d49fcffeffa38729ae38f420ccedd5203dd23a6d019c2dbd3cb79f4",
       "originalSha256": "6dc540b505f9a8f7a0c5420d224dd2db0834fc6e5b742a9349ce29aac975cb8f",
       "backgroundThreshold": 246
     }
@@ -308,12 +308,12 @@
       "referencePriceDate": "2026-05-12"
     },
     "image": {
-      "path": "/api/catalog-images/aef57009576c296e03aedb36dd3a191890bd58bbfbf16c61f231a9da877a0efd.webp",
+      "path": "/api/catalog-images/df6e793b04ecaa003c57e6ba09d3ef5767abde921be68ab725dfb83ddc833fd6.webp",
       "sourceUrl": "https://cdna.pcpartpicker.com/static/forever/images/product/a0931f2db7bb9c37a199429c85a0d2e1.jpg",
       "widthPx": 896,
       "heightPx": 896,
-      "bytes": 51222,
-      "sha256": "aef57009576c296e03aedb36dd3a191890bd58bbfbf16c61f231a9da877a0efd",
+      "bytes": 51216,
+      "sha256": "df6e793b04ecaa003c57e6ba09d3ef5767abde921be68ab725dfb83ddc833fd6",
       "originalSha256": "e43c0197843b431c5336a3c8fb4fa734a06fa2bab8abfd156cf4983cad89f7a9",
       "backgroundThreshold": 246
     }
@@ -395,12 +395,12 @@
       "referencePriceDate": "2026-05-12"
     },
     "image": {
-      "path": "/api/catalog-images/2b08e01674028b33ecd47c112939b6437b2399136279b28a2804c9ac4d773631.webp",
+      "path": "/api/catalog-images/90c2e33ff27e8202b73b42110b8991c5096dfd6f3172026f01ce9fefa243481b.webp",
       "sourceUrl": "https://cdna.pcpartpicker.com/static/forever/images/product/8148c56c91723188e32a508682fa9854.jpg",
       "widthPx": 896,
       "heightPx": 896,
-      "bytes": 34776,
-      "sha256": "2b08e01674028b33ecd47c112939b6437b2399136279b28a2804c9ac4d773631",
+      "bytes": 35886,
+      "sha256": "90c2e33ff27e8202b73b42110b8991c5096dfd6f3172026f01ce9fefa243481b",
       "originalSha256": "392d286c3b1eb6f361614eb40aa5b7901f302b972adfabf2787df084fda92ea3",
       "backgroundThreshold": 246
     }
@@ -453,12 +453,12 @@
       "referencePriceDate": "2026-05-12"
     },
     "image": {
-      "path": "/api/catalog-images/ad27b65dea51da39b80d50500b807499acd0f471522dfb982e6ebf4fe474cbc0.webp",
+      "path": "/api/catalog-images/07a9e29801243ba5ef4acd481945e421956cf14b0cd7e4a31729b5bb2f3d672e.webp",
       "sourceUrl": "https://cdna.pcpartpicker.com/static/forever/images/product/c9117c605854e9387e57cd69ebca2415.jpg",
       "widthPx": 896,
       "heightPx": 896,
-      "bytes": 37446,
-      "sha256": "ad27b65dea51da39b80d50500b807499acd0f471522dfb982e6ebf4fe474cbc0",
+      "bytes": 38666,
+      "sha256": "07a9e29801243ba5ef4acd481945e421956cf14b0cd7e4a31729b5bb2f3d672e",
       "originalSha256": "0c4a38eb60c57677401d5ded45b8ca4c1eaa7aca6fe00e481dd0a444e04f6f6f",
       "backgroundThreshold": 246
     }
@@ -482,12 +482,12 @@
       "referencePriceDate": "2026-05-12"
     },
     "image": {
-      "path": "/api/catalog-images/8f509eae6f4abe6f41b1c9bc8878c01303418bcfa87b45cc2a9bd589b78ae434.webp",
+      "path": "/api/catalog-images/914ae30f3126533b5d47a85f2d92da06105e0f9906deddc146031d8213aecba9.webp",
       "sourceUrl": "https://cdna.pcpartpicker.com/static/forever/images/product/d658fbb8695607dc4964431e6b6b9373.jpg",
       "widthPx": 896,
       "heightPx": 896,
-      "bytes": 53492,
-      "sha256": "8f509eae6f4abe6f41b1c9bc8878c01303418bcfa87b45cc2a9bd589b78ae434",
+      "bytes": 53912,
+      "sha256": "914ae30f3126533b5d47a85f2d92da06105e0f9906deddc146031d8213aecba9",
       "originalSha256": "8e0abba360ad8b138f1f9c49163f0a22f7ea0db82bda4695902589910dc06fbc",
       "backgroundThreshold": 246
     }
@@ -569,12 +569,12 @@
       "referencePriceDate": "2026-05-12"
     },
     "image": {
-      "path": "/api/catalog-images/68a0f386f927a2a59ebe141a9db2735c6d3f54a0edb7f9ca1f9a6cd34d95faa0.webp",
+      "path": "/api/catalog-images/fb58d79695b30a733cfa5c1033e65b3f28d7e9c50bc15aeecb0d0cd4422b3e14.webp",
       "sourceUrl": "https://cdna.pcpartpicker.com/static/forever/images/product/ce5ffddc2c5a21f074f6abcc6e972249.jpg",
       "widthPx": 896,
       "heightPx": 896,
-      "bytes": 58698,
-      "sha256": "68a0f386f927a2a59ebe141a9db2735c6d3f54a0edb7f9ca1f9a6cd34d95faa0",
+      "bytes": 59928,
+      "sha256": "fb58d79695b30a733cfa5c1033e65b3f28d7e9c50bc15aeecb0d0cd4422b3e14",
       "originalSha256": "3d6672918c271ebbf03358a2e5dceca4e26cae71d029cca105f825a8949b4b69",
       "backgroundThreshold": 246
     }
@@ -598,12 +598,12 @@
       "referencePriceDate": "2026-05-12"
     },
     "image": {
-      "path": "/api/catalog-images/5f630ec2940946ab9fa98cb03ff2769fb87e5332b1a716c160babb30c7fdd0a3.webp",
+      "path": "/api/catalog-images/759a3bdb0485bf99fdf0533d3d494445207e2a13567d156e9586179563ca09cf.webp",
       "sourceUrl": "https://cdna.pcpartpicker.com/static/forever/images/product/f0d757d712dd7145ecf00152653e5ec1.jpg",
       "widthPx": 896,
       "heightPx": 896,
-      "bytes": 39572,
-      "sha256": "5f630ec2940946ab9fa98cb03ff2769fb87e5332b1a716c160babb30c7fdd0a3",
+      "bytes": 42446,
+      "sha256": "759a3bdb0485bf99fdf0533d3d494445207e2a13567d156e9586179563ca09cf",
       "originalSha256": "7f650fe403cc0b748f7a8a584e66e1df6004ef550c4676a724ee0abef0164524",
       "backgroundThreshold": 246
     }
@@ -627,12 +627,12 @@
       "referencePriceDate": "2026-05-12"
     },
     "image": {
-      "path": "/api/catalog-images/75e95490f8b539a390fc68d004dfa22921e1dded259bd0d7f8dce7e09d78541c.webp",
+      "path": "/api/catalog-images/4fd5e077248f5db36df86eda3246d09e5de42d033cb9c61ec3e9f4d1f13403d4.webp",
       "sourceUrl": "https://cdna.pcpartpicker.com/static/forever/images/product/8de723005cfc1b85071c4abf4d76bd4e.jpg",
       "widthPx": 896,
       "heightPx": 896,
-      "bytes": 36590,
-      "sha256": "75e95490f8b539a390fc68d004dfa22921e1dded259bd0d7f8dce7e09d78541c",
+      "bytes": 40310,
+      "sha256": "4fd5e077248f5db36df86eda3246d09e5de42d033cb9c61ec3e9f4d1f13403d4",
       "originalSha256": "7ef4b03ee47b5f8148c5d394ee2b1e25d59cea211d9ab2270eda003725a2eab3",
       "backgroundThreshold": 246
     }
@@ -656,12 +656,12 @@
       "referencePriceDate": "2026-05-12"
     },
     "image": {
-      "path": "/api/catalog-images/a9da4469236c23f94017407ff2a81636c8301410a4604c6b93d59099ec6655ce.webp",
+      "path": "/api/catalog-images/2340d6c4ad2d2e5115f015560ff7c6081e8168734eb9132b834a47874c544678.webp",
       "sourceUrl": "https://cdna.pcpartpicker.com/static/forever/images/product/19fb12d5828d3ae540e91eefa4160b79.jpg",
       "widthPx": 896,
       "heightPx": 896,
-      "bytes": 33640,
-      "sha256": "a9da4469236c23f94017407ff2a81636c8301410a4604c6b93d59099ec6655ce",
+      "bytes": 34330,
+      "sha256": "2340d6c4ad2d2e5115f015560ff7c6081e8168734eb9132b834a47874c544678",
       "originalSha256": "f0acd5b8c97ca57f56d0cb7f8cea8dc279320699d663c2211a69fcf0ff629a96",
       "backgroundThreshold": 246
     }
@@ -685,12 +685,12 @@
       "referencePriceDate": "2026-05-12"
     },
     "image": {
-      "path": "/api/catalog-images/0228c78641c894a817921adf5d7952bb6152f2c0299cc8787d725ddf60d7e0c6.webp",
+      "path": "/api/catalog-images/d0715ab9b09afc30f7f01e0c1e8dbaefeff7c00724e1a5038dc2a65b27900b58.webp",
       "sourceUrl": "https://cdna.pcpartpicker.com/static/forever/images/product/1dd09dfdc581be6224a323d49d714c7f.jpg",
       "widthPx": 896,
       "heightPx": 896,
-      "bytes": 57016,
-      "sha256": "0228c78641c894a817921adf5d7952bb6152f2c0299cc8787d725ddf60d7e0c6",
+      "bytes": 57206,
+      "sha256": "d0715ab9b09afc30f7f01e0c1e8dbaefeff7c00724e1a5038dc2a65b27900b58",
       "originalSha256": "efcd451f38aaca901885bf11ff3b6f1cdd33e2c08502dacfdc6e7702c2cd34e7",
       "backgroundThreshold": 246
     }
@@ -714,12 +714,12 @@
       "referencePriceDate": "2026-05-12"
     },
     "image": {
-      "path": "/api/catalog-images/f8c901895d8547a2cb2e3a932cfd0e9f2d560e4dd3008202b881e4aa70792f3e.webp",
+      "path": "/api/catalog-images/abcf874ffa08997d8a9b916459fe9c2a2fd3b058874de5cb589ab5543bb683aa.webp",
       "sourceUrl": "https://cdna.pcpartpicker.com/static/forever/images/product/1d7073a2deda3bd22963a7e248bbe3e4.jpg",
       "widthPx": 896,
       "heightPx": 896,
-      "bytes": 64548,
-      "sha256": "f8c901895d8547a2cb2e3a932cfd0e9f2d560e4dd3008202b881e4aa70792f3e",
+      "bytes": 64692,
+      "sha256": "abcf874ffa08997d8a9b916459fe9c2a2fd3b058874de5cb589ab5543bb683aa",
       "originalSha256": "64884d866eb5a9db562bf864820fc22646f2cd098851fde3578063ccb838ff96",
       "backgroundThreshold": 246
     }
@@ -772,12 +772,12 @@
       "referencePriceDate": "2026-05-12"
     },
     "image": {
-      "path": "/api/catalog-images/3acf534c0ec7019b5f8984aa3dceb9ed01032f4b8d14c30fa2f7fa8d7ef29942.webp",
+      "path": "/api/catalog-images/79dd9fecd0e862aa783929426b01657dea9dc32b52db02a71a74657e0ff4dae9.webp",
       "sourceUrl": "https://cdna.pcpartpicker.com/static/forever/images/product/b69e4a2d3dd9f8fac9ed6bf1b631b0ce.jpg",
       "widthPx": 896,
       "heightPx": 896,
-      "bytes": 39544,
-      "sha256": "3acf534c0ec7019b5f8984aa3dceb9ed01032f4b8d14c30fa2f7fa8d7ef29942",
+      "bytes": 40850,
+      "sha256": "79dd9fecd0e862aa783929426b01657dea9dc32b52db02a71a74657e0ff4dae9",
       "originalSha256": "e30c87d6378cd0eabe3e7938430d1cf4e26b194db73b1481c95cfed729237e1d",
       "backgroundThreshold": 246
     }
@@ -830,12 +830,12 @@
       "referencePriceDate": "2026-05-12"
     },
     "image": {
-      "path": "/api/catalog-images/d4b199b1bf7912918549fca1b7b1aa5ac42de589fc956476e8618893ef0a23fd.webp",
+      "path": "/api/catalog-images/9ec966b9bccfb7c5427d5c77622b105eab853f394273ab326483802a1f4d9fff.webp",
       "sourceUrl": "https://cdna.pcpartpicker.com/static/forever/images/product/f599944d7bed683e57062447764ce9d9.jpg",
       "widthPx": 896,
       "heightPx": 896,
-      "bytes": 55252,
-      "sha256": "d4b199b1bf7912918549fca1b7b1aa5ac42de589fc956476e8618893ef0a23fd",
+      "bytes": 56790,
+      "sha256": "9ec966b9bccfb7c5427d5c77622b105eab853f394273ab326483802a1f4d9fff",
       "originalSha256": "60d8d61232f5fc89babd2c5eb011675cb6a71008ac4e709a59c9008e95a1ac1a",
       "backgroundThreshold": 246
     }
@@ -859,12 +859,12 @@
       "referencePriceDate": "2026-05-12"
     },
     "image": {
-      "path": "/api/catalog-images/de60ea58b38680be0caac125912c14d7d7b2bb18035b89c25b4e49e1cf604239.webp",
+      "path": "/api/catalog-images/6f2b1d277714af347d543f66ffd5304bd2f05f81ed6aba2d32b7f7932684376b.webp",
       "sourceUrl": "https://cdna.pcpartpicker.com/static/forever/images/product/fcf1376b4011b81307f2eb83fb68d582.jpg",
       "widthPx": 896,
       "heightPx": 896,
-      "bytes": 36376,
-      "sha256": "de60ea58b38680be0caac125912c14d7d7b2bb18035b89c25b4e49e1cf604239",
+      "bytes": 36954,
+      "sha256": "6f2b1d277714af347d543f66ffd5304bd2f05f81ed6aba2d32b7f7932684376b",
       "originalSha256": "78e80210a4a631b5d740a5de41febb8f59d62b62211b777a22b565fa53a22513",
       "backgroundThreshold": 246
     }
@@ -917,12 +917,12 @@
       "referencePriceDate": "2026-05-12"
     },
     "image": {
-      "path": "/api/catalog-images/ec94299f7b2eb8417b3c10f48b5c69dec3d4a5d7c1b78638e42b9484e7593677.webp",
+      "path": "/api/catalog-images/67bfcdb838a12d9d6094b0f04ba8cdca3a559f7a6c0e431c730e1fa9cb2ad9dc.webp",
       "sourceUrl": "https://cdna.pcpartpicker.com/static/forever/images/product/3f727799b9fc5e83f0e8953759946bd2.jpg",
       "widthPx": 896,
       "heightPx": 896,
-      "bytes": 37388,
-      "sha256": "ec94299f7b2eb8417b3c10f48b5c69dec3d4a5d7c1b78638e42b9484e7593677",
+      "bytes": 39508,
+      "sha256": "67bfcdb838a12d9d6094b0f04ba8cdca3a559f7a6c0e431c730e1fa9cb2ad9dc",
       "originalSha256": "e8e8f50878c1dac2d62b7a34177a63a9e1cef077e876ea72f4ab21f0f832f671",
       "backgroundThreshold": 246
     }
@@ -975,12 +975,12 @@
       "referencePriceDate": "2026-05-12"
     },
     "image": {
-      "path": "/api/catalog-images/1da4f7ab0848b012fe67d7cd2e1a2061e727565a492ba669240c4f9e13663321.webp",
+      "path": "/api/catalog-images/8900a96db594c1af97b367695fc10888427443945702ea65a368db4e48e1cae2.webp",
       "sourceUrl": "https://cdna.pcpartpicker.com/static/forever/images/product/c67d8f42c0e57b268f068172e9a3f571.jpg",
       "widthPx": 896,
       "heightPx": 896,
-      "bytes": 38516,
-      "sha256": "1da4f7ab0848b012fe67d7cd2e1a2061e727565a492ba669240c4f9e13663321",
+      "bytes": 39376,
+      "sha256": "8900a96db594c1af97b367695fc10888427443945702ea65a368db4e48e1cae2",
       "originalSha256": "05115b39bcf9cf40c339a9e7b339b2a3e696606c0bf6ba88026b7a46fb26ea51",
       "backgroundThreshold": 246
     }
@@ -1062,12 +1062,12 @@
       "referencePriceDate": "2026-05-12"
     },
     "image": {
-      "path": "/api/catalog-images/6afa0efc6ffb92a51d89eb5c2257ae9dc1616bffb2bb47dacd51131e0f6126f9.webp",
+      "path": "/api/catalog-images/cbeb40be79355082fa1cf853da2f3645e40472ffff864efcc33d28d463b7817c.webp",
       "sourceUrl": "https://cdna.pcpartpicker.com/static/forever/images/product/2c2a93ae222699dace151a0f718e21c0.jpg",
       "widthPx": 896,
       "heightPx": 896,
-      "bytes": 33116,
-      "sha256": "6afa0efc6ffb92a51d89eb5c2257ae9dc1616bffb2bb47dacd51131e0f6126f9",
+      "bytes": 34840,
+      "sha256": "cbeb40be79355082fa1cf853da2f3645e40472ffff864efcc33d28d463b7817c",
       "originalSha256": "f01362b62b105879949de990ee0c0dd04f5ce38de80153341da225cd1d4cd86e",
       "backgroundThreshold": 246
     }
@@ -1120,12 +1120,12 @@
       "referencePriceDate": "2026-05-12"
     },
     "image": {
-      "path": "/api/catalog-images/3494f63f8dea8a1ee6e68e9d852f463736c30f78be61108879722c935cbc3dae.webp",
+      "path": "/api/catalog-images/f8808c0fc78897b8043fe211d603f39c53713b83b6334a7c860f6de42556be15.webp",
       "sourceUrl": "https://cdna.pcpartpicker.com/static/forever/images/product/3f7037db801def4db8418df8e7498e6a.jpg",
       "widthPx": 896,
       "heightPx": 896,
-      "bytes": 28956,
-      "sha256": "3494f63f8dea8a1ee6e68e9d852f463736c30f78be61108879722c935cbc3dae",
+      "bytes": 29048,
+      "sha256": "f8808c0fc78897b8043fe211d603f39c53713b83b6334a7c860f6de42556be15",
       "originalSha256": "db8b55fcff71402434b867a0ed79f301858752d8c3491e3e1779208df81a88cc",
       "backgroundThreshold": 246
     }
@@ -1178,12 +1178,12 @@
       "referencePriceDate": "2026-05-12"
     },
     "image": {
-      "path": "/api/catalog-images/a423744934734f87d323e58a1cd24066965c88b046ee2951b9a798a8897c54c8.webp",
+      "path": "/api/catalog-images/4dc5bf975205025d74b112c91bcc72682fbd39363ab2fa8c072108364b116d46.webp",
       "sourceUrl": "https://cdna.pcpartpicker.com/static/forever/images/product/4ac0c32ed331c672ee51af4d468f3d72.jpg",
       "widthPx": 896,
       "heightPx": 896,
-      "bytes": 53564,
-      "sha256": "a423744934734f87d323e58a1cd24066965c88b046ee2951b9a798a8897c54c8",
+      "bytes": 57826,
+      "sha256": "4dc5bf975205025d74b112c91bcc72682fbd39363ab2fa8c072108364b116d46",
       "originalSha256": "57e31c8dcc329d2d21f9af7348beae5166b8b7ee914d0c9aee75c4f1957ea59d",
       "backgroundThreshold": 246
     }
@@ -1207,12 +1207,12 @@
       "referencePriceDate": "2026-05-12"
     },
     "image": {
-      "path": "/api/catalog-images/7fc7a81d572d42921c5fa9e5b489df1e36e6c576e0d4c000b16f1ed91cf58d8e.webp",
+      "path": "/api/catalog-images/8e11ba96d25e6bbc4d53fd9a9847a9f1bdaf826ec6953dcd7d4bfc90b20d8451.webp",
       "sourceUrl": "https://cdna.pcpartpicker.com/static/forever/images/product/b9d3c68bbf713cdd1211f3792040ce95.jpg",
       "widthPx": 896,
       "heightPx": 896,
-      "bytes": 71106,
-      "sha256": "7fc7a81d572d42921c5fa9e5b489df1e36e6c576e0d4c000b16f1ed91cf58d8e",
+      "bytes": 72866,
+      "sha256": "8e11ba96d25e6bbc4d53fd9a9847a9f1bdaf826ec6953dcd7d4bfc90b20d8451",
       "originalSha256": "90c8c3f60dcf0b0ac9aebf83a6ca921ffdb02cf903d6f17602abba8f30d3a4e5",
       "backgroundThreshold": 246
     }
@@ -1294,12 +1294,12 @@
       "referencePriceDate": "2026-05-12"
     },
     "image": {
-      "path": "/api/catalog-images/6c7fdebc7196ec66227cd89e8dddb6fe38652535f8b0e67be9cc2ac7c2fe92e7.webp",
+      "path": "/api/catalog-images/367e217faf81e76e3cc1d0665163f4894b2267021a35412f227a56ed517d4dbd.webp",
       "sourceUrl": "https://cdna.pcpartpicker.com/static/forever/images/product/6e6bcad6744a6a7302394f2edf5a6e34.jpg",
       "widthPx": 896,
       "heightPx": 896,
-      "bytes": 36892,
-      "sha256": "6c7fdebc7196ec66227cd89e8dddb6fe38652535f8b0e67be9cc2ac7c2fe92e7",
+      "bytes": 39310,
+      "sha256": "367e217faf81e76e3cc1d0665163f4894b2267021a35412f227a56ed517d4dbd",
       "originalSha256": "30ab0cfad47daa4c50900cfd11d68e7f269b4b4a1ded9dd8d682032e4a2edb41",
       "backgroundThreshold": 246
     }
@@ -1410,12 +1410,12 @@
       "referencePriceDate": "2026-05-12"
     },
     "image": {
-      "path": "/api/catalog-images/e60492efec6c16fe48c4d2981c8fc9b20c810fbbc82e684c3be45c4b46ca6676.webp",
+      "path": "/api/catalog-images/8b2654e0faf92d84a88aa925e57078452a974bdac69fbbd98f15a6a4661e79db.webp",
       "sourceUrl": "https://cdna.pcpartpicker.com/static/forever/images/product/b6ab2ee57b91c56a92a3da6346e47627.jpg",
       "widthPx": 896,
       "heightPx": 896,
-      "bytes": 32844,
-      "sha256": "e60492efec6c16fe48c4d2981c8fc9b20c810fbbc82e684c3be45c4b46ca6676",
+      "bytes": 33454,
+      "sha256": "8b2654e0faf92d84a88aa925e57078452a974bdac69fbbd98f15a6a4661e79db",
       "originalSha256": "82a647098fcc5bfc6b62df34b6060a9bbc132ecbea3853a77726664c14f7cfe6",
       "backgroundThreshold": 246
     }
@@ -1439,12 +1439,12 @@
       "referencePriceDate": "2026-05-12"
     },
     "image": {
-      "path": "/api/catalog-images/fde2108d7964cb2126f5cd7736e7db54cdbe33b928afc501e8a4c924ab3ecbfd.webp",
+      "path": "/api/catalog-images/e04332f9129a7c0a407bad165c0a4d97c161c2f2220737d69e1c3606191a5ea0.webp",
       "sourceUrl": "https://cdna.pcpartpicker.com/static/forever/images/product/86f90b80222ce0831fa4c548b8af3df2.jpg",
       "widthPx": 896,
       "heightPx": 896,
-      "bytes": 36214,
-      "sha256": "fde2108d7964cb2126f5cd7736e7db54cdbe33b928afc501e8a4c924ab3ecbfd",
+      "bytes": 36802,
+      "sha256": "e04332f9129a7c0a407bad165c0a4d97c161c2f2220737d69e1c3606191a5ea0",
       "originalSha256": "3fc7aa31f9a2dc3479b3acf92e74546281e2e077eaaaa1c47c40cdd9d93f07c8",
       "backgroundThreshold": 246
     }
@@ -1468,12 +1468,12 @@
       "referencePriceDate": "2026-05-12"
     },
     "image": {
-      "path": "/api/catalog-images/b32e34b356d53aa870a6bf4e1b04bd917fa1ba123326bf64c5a9c0720434cd8b.webp",
+      "path": "/api/catalog-images/339cda4776c207b73c7d0249a64c84c08386c1328235e065cadf2e06bdf3e15a.webp",
       "sourceUrl": "https://cdna.pcpartpicker.com/static/forever/images/product/d7dea28613ac935e748d330d16ffea69.jpg",
       "widthPx": 896,
       "heightPx": 896,
-      "bytes": 52848,
-      "sha256": "b32e34b356d53aa870a6bf4e1b04bd917fa1ba123326bf64c5a9c0720434cd8b",
+      "bytes": 55996,
+      "sha256": "339cda4776c207b73c7d0249a64c84c08386c1328235e065cadf2e06bdf3e15a",
       "originalSha256": "4214d733b71cdafcec63496241e175bf7d515df4ede4c8db8d9dd68b230c84d3",
       "backgroundThreshold": 246
     }
@@ -1497,12 +1497,12 @@
       "referencePriceDate": "2026-05-12"
     },
     "image": {
-      "path": "/api/catalog-images/299803e775807e0e7be082ac51484d8080329410bdbcfe6a5536fe3c09c3b6b3.webp",
+      "path": "/api/catalog-images/f129b83f970045ddd654468d69dbe84acb0d9168feffd06e4d741a541aa26179.webp",
       "sourceUrl": "https://cdna.pcpartpicker.com/static/forever/images/product/43c4d752d1441ed420dd80502e718918.jpg",
       "widthPx": 896,
       "heightPx": 896,
-      "bytes": 124046,
-      "sha256": "299803e775807e0e7be082ac51484d8080329410bdbcfe6a5536fe3c09c3b6b3",
+      "bytes": 126466,
+      "sha256": "f129b83f970045ddd654468d69dbe84acb0d9168feffd06e4d741a541aa26179",
       "originalSha256": "6914c24d7b61e773691ba89f0a18a7e0e48623f113e992ae3461bed17ac2294d",
       "backgroundThreshold": 246
     }
@@ -1642,12 +1642,12 @@
       "referencePriceDate": "2026-05-12"
     },
     "image": {
-      "path": "/api/catalog-images/324256fcf42590ecede506fe935906ec13da218f7c1b6cbbb342d476dbbe60bb.webp",
+      "path": "/api/catalog-images/112186fb313215cefed0d05605fccaaf9ea04587ef9a34a5f2e1072cf65b2922.webp",
       "sourceUrl": "https://cdna.pcpartpicker.com/static/forever/images/product/65f2a2e1999cd06b510b8ee145a2c14f.jpg",
       "widthPx": 896,
       "heightPx": 896,
-      "bytes": 40318,
-      "sha256": "324256fcf42590ecede506fe935906ec13da218f7c1b6cbbb342d476dbbe60bb",
+      "bytes": 41976,
+      "sha256": "112186fb313215cefed0d05605fccaaf9ea04587ef9a34a5f2e1072cf65b2922",
       "originalSha256": "72cbcb56cb2f793d9cd473ce86e5c546115e40014e85e13c47148bd2815cbb7b",
       "backgroundThreshold": 246
     }
@@ -1863,12 +1863,12 @@
       "referencePriceDate": "2026-05-12"
     },
     "image": {
-      "path": "/api/catalog-images/c8d7f181ad5cbc2f784ed63ac54e137cb4c43b6ba4093d879236591dd7818d5a.webp",
+      "path": "/api/catalog-images/a3103e786b2202f403142b1574852ae467c904503e393add0eba9b5d892ff04f.webp",
       "sourceUrl": "https://cdna.pcpartpicker.com/static/forever/images/product/3a24ca834f2b252f719640f8b8448b6c.jpg",
       "widthPx": 896,
       "heightPx": 896,
-      "bytes": 61224,
-      "sha256": "c8d7f181ad5cbc2f784ed63ac54e137cb4c43b6ba4093d879236591dd7818d5a",
+      "bytes": 63886,
+      "sha256": "a3103e786b2202f403142b1574852ae467c904503e393add0eba9b5d892ff04f",
       "originalSha256": "e24dbc878e8486ff974ec16f0ad791f84bbf3838fa73081ca0c6e8b19b23132c",
       "backgroundThreshold": 165
     }
@@ -1989,12 +1989,12 @@
       "referencePriceDate": "2026-05-12"
     },
     "image": {
-      "path": "/api/catalog-images/7673f9a72e6947f3f759b3e71584783cbd88a17499070406b8e5c8be9f4f9150.webp",
+      "path": "/api/catalog-images/91e02f657721b7b024d2d414a4e2607f4a03c2be622c2ad0278ef93757c4e403.webp",
       "sourceUrl": "https://cdna.pcpartpicker.com/static/forever/images/product/03d2c7690b9a62e9131a8514ea3c0dfa.jpg",
       "widthPx": 896,
       "heightPx": 896,
-      "bytes": 94348,
-      "sha256": "7673f9a72e6947f3f759b3e71584783cbd88a17499070406b8e5c8be9f4f9150",
+      "bytes": 98850,
+      "sha256": "91e02f657721b7b024d2d414a4e2607f4a03c2be622c2ad0278ef93757c4e403",
       "originalSha256": "b55bc56e1190875dd36cb59b82f9dd8552fdc94087c0c2ccc907f3426b603bce",
       "backgroundThreshold": 246
     }
@@ -2101,12 +2101,12 @@
       "referencePriceDate": "2026-05-12"
     },
     "image": {
-      "path": "/api/catalog-images/f5a719b3fd7908200148f256f6a1f2ab23b57ac3e13a6dbf2f3968d13d516bcf.webp",
+      "path": "/api/catalog-images/142c7be0f37e08c7255ff0a5685fae031ba65900c85f9caf27351920bd5e58a0.webp",
       "sourceUrl": "https://cdna.pcpartpicker.com/static/forever/images/product/bc78f36e2f174fd73acf57aeb849cf11.jpg",
       "widthPx": 896,
       "heightPx": 896,
-      "bytes": 93456,
-      "sha256": "f5a719b3fd7908200148f256f6a1f2ab23b57ac3e13a6dbf2f3968d13d516bcf",
+      "bytes": 96982,
+      "sha256": "142c7be0f37e08c7255ff0a5685fae031ba65900c85f9caf27351920bd5e58a0",
       "originalSha256": "a9d32a49c41779d6f553ad9dd6057d9c4b4d7011ed2b6fc2a0f6a76dc1e6cdb5",
       "backgroundThreshold": 213
     }
@@ -2143,12 +2143,12 @@
       "referencePriceDate": "2026-05-12"
     },
     "image": {
-      "path": "/api/catalog-images/4330014c1d1d2ca4169e718d99cb1c124320135a40e5650b618cf0ddb492ee5b.webp",
+      "path": "/api/catalog-images/035af313da4f5a9c83a872770db32771a623a21d9985bfc430215193325e2cc9.webp",
       "sourceUrl": "https://cdna.pcpartpicker.com/static/forever/images/product/b8721c74d96c94c4b3dfb8c97a7aaae1.jpg",
       "widthPx": 896,
       "heightPx": 896,
-      "bytes": 112518,
-      "sha256": "4330014c1d1d2ca4169e718d99cb1c124320135a40e5650b618cf0ddb492ee5b",
+      "bytes": 116108,
+      "sha256": "035af313da4f5a9c83a872770db32771a623a21d9985bfc430215193325e2cc9",
       "originalSha256": "353ad4ebcfc646db346ab17ceb6ab493b712f2727bf8b757d0aceb1af94e8eac",
       "backgroundThreshold": 213
     }
@@ -2185,12 +2185,12 @@
       "referencePriceDate": "2026-05-12"
     },
     "image": {
-      "path": "/api/catalog-images/4188820c519d192db2443329120417bf0295c7ca8bd46e7a7a6e218eee621325.webp",
+      "path": "/api/catalog-images/08c10c2431cff248734ebe9b79900c3887745addcd739bfd1f0fdaa3988230c6.webp",
       "sourceUrl": "https://cdna.pcpartpicker.com/static/forever/images/product/eb80afdef342a39e4cebd7e8d614e815.jpg",
       "widthPx": 896,
       "heightPx": 896,
-      "bytes": 93014,
-      "sha256": "4188820c519d192db2443329120417bf0295c7ca8bd46e7a7a6e218eee621325",
+      "bytes": 96894,
+      "sha256": "08c10c2431cff248734ebe9b79900c3887745addcd739bfd1f0fdaa3988230c6",
       "originalSha256": "c2192efa3031c8b594cd0dd722355becdff8017d37b56d2059a381289fc635d6",
       "backgroundThreshold": 165
     }
@@ -2300,12 +2300,12 @@
       "referencePriceDate": "2026-05-12"
     },
     "image": {
-      "path": "/api/catalog-images/a4b3390397fcfdbb46694cb1f6c4b336ff34f70c595b6ff085a389adf60b7bf2.webp",
+      "path": "/api/catalog-images/411bae98e7ec9f327803ee9b14e7810fb36a2494c1c9ad4e0ae81c19a466a16e.webp",
       "sourceUrl": "https://cdna.pcpartpicker.com/static/forever/images/product/a0b2a92bb4ec2c95b5e492c9513b2c0b.jpg",
       "widthPx": 896,
       "heightPx": 896,
-      "bytes": 29262,
-      "sha256": "a4b3390397fcfdbb46694cb1f6c4b336ff34f70c595b6ff085a389adf60b7bf2",
+      "bytes": 30380,
+      "sha256": "411bae98e7ec9f327803ee9b14e7810fb36a2494c1c9ad4e0ae81c19a466a16e",
       "originalSha256": "4a308668d5d64bc554b8ca7a0b8ee87de433ebdcbf5331999d60b42033489143",
       "backgroundThreshold": 246
     }
@@ -2336,12 +2336,12 @@
       "referencePriceDate": "2026-05-12"
     },
     "image": {
-      "path": "/api/catalog-images/d35476cb4cca00417d9156d911e0a7dd7c85c35822aac0e78a5346dd723af5fa.webp",
+      "path": "/api/catalog-images/cdc82f2e7e4ab072d0dd4f5b7de843a1fe55356ed36dce4e5ffab37757e733f1.webp",
       "sourceUrl": "https://cdna.pcpartpicker.com/static/forever/images/product/4b3cb378557216401dabfeb2bb0719e1.jpg",
       "widthPx": 896,
       "heightPx": 896,
-      "bytes": 32712,
-      "sha256": "d35476cb4cca00417d9156d911e0a7dd7c85c35822aac0e78a5346dd723af5fa",
+      "bytes": 34718,
+      "sha256": "cdc82f2e7e4ab072d0dd4f5b7de843a1fe55356ed36dce4e5ffab37757e733f1",
       "originalSha256": "2a5ca642d91860cfa4c5bcf5bc472060a0af1732dc05d7059d5cbd639f1cccd7",
       "backgroundThreshold": 246
     }
@@ -2372,12 +2372,12 @@
       "referencePriceDate": "2026-05-12"
     },
     "image": {
-      "path": "/api/catalog-images/7aefb3a6cf2e42243040277abce8b2430ba60a1e1a277b40e88cde12c8943f5c.webp",
+      "path": "/api/catalog-images/e1235fb7428ff4b0cb3d7065ae6b6434cfd3899dba8ca75b5be6aa7634be429a.webp",
       "sourceUrl": "https://cdna.pcpartpicker.com/static/forever/images/product/8c1a0efcef96c3455d3ecd2bdc4a4fa7.jpg",
       "widthPx": 896,
       "heightPx": 896,
-      "bytes": 32350,
-      "sha256": "7aefb3a6cf2e42243040277abce8b2430ba60a1e1a277b40e88cde12c8943f5c",
+      "bytes": 32668,
+      "sha256": "e1235fb7428ff4b0cb3d7065ae6b6434cfd3899dba8ca75b5be6aa7634be429a",
       "originalSha256": "b1f746d82a8dba41096b75c4ca54f7641c36f35e204e4bd56ed6aaf1364ec4aa",
       "backgroundThreshold": 246
     }
@@ -2403,12 +2403,12 @@
       "referencePriceDate": "2026-05-12"
     },
     "image": {
-      "path": "/api/catalog-images/60bee8c6c0ab3d691543cb8346d5dfd42e93c91b449578f0352e5adc442b8989.webp",
+      "path": "/api/catalog-images/7c72e01ee4083ff710e55ce03bfcbc8acb6df6a83c5152bb6855ab3b0492ef46.webp",
       "sourceUrl": "https://cdna.pcpartpicker.com/static/forever/images/product/6f29e592f8d32dc9571c6b5f8965a5cb.jpg",
       "widthPx": 896,
       "heightPx": 896,
-      "bytes": 38820,
-      "sha256": "60bee8c6c0ab3d691543cb8346d5dfd42e93c91b449578f0352e5adc442b8989",
+      "bytes": 44036,
+      "sha256": "7c72e01ee4083ff710e55ce03bfcbc8acb6df6a83c5152bb6855ab3b0492ef46",
       "originalSha256": "2be357f4373315928bfa6acac6492f015083af8b956961d713d7154a4e6d26a2",
       "backgroundThreshold": 246
     }
@@ -2434,12 +2434,12 @@
       "referencePriceDate": "2026-05-12"
     },
     "image": {
-      "path": "/api/catalog-images/8c3465b6124152d22bc931a4fbef296f6f46a24e9c8cc5c1223310107d8ec868.webp",
+      "path": "/api/catalog-images/cd57d71bf4feed7b8da934dfb279b14ea9773a41fe3ba0fa766ffd8fe0b7e271.webp",
       "sourceUrl": "https://cdna.pcpartpicker.com/static/forever/images/product/fd99aab7f118f143c3e5fb3ffbe7634c.jpg",
       "widthPx": 896,
       "heightPx": 896,
-      "bytes": 26456,
-      "sha256": "8c3465b6124152d22bc931a4fbef296f6f46a24e9c8cc5c1223310107d8ec868",
+      "bytes": 27584,
+      "sha256": "cd57d71bf4feed7b8da934dfb279b14ea9773a41fe3ba0fa766ffd8fe0b7e271",
       "originalSha256": "a3c1a4428991d9f0b90cf16ae72853cbeabb90b2ad492b466f5d2f0956786b1c",
       "backgroundThreshold": 246
     }
@@ -2501,12 +2501,12 @@
       "referencePriceDate": "2026-05-12"
     },
     "image": {
-      "path": "/api/catalog-images/358ff1c751612a9ce9d7b4d53f909b71a931a54968103a85f40b5c3cffeb48fe.webp",
+      "path": "/api/catalog-images/f58e1a37919bfc747a568fe651bf238a602f29940a982fe3cebe7df316909800.webp",
       "sourceUrl": "https://cdna.pcpartpicker.com/static/forever/images/product/6254fe41ae3b29682baddb5bc3088cab.jpg",
       "widthPx": 896,
       "heightPx": 896,
-      "bytes": 48668,
-      "sha256": "358ff1c751612a9ce9d7b4d53f909b71a931a54968103a85f40b5c3cffeb48fe",
+      "bytes": 53010,
+      "sha256": "f58e1a37919bfc747a568fe651bf238a602f29940a982fe3cebe7df316909800",
       "originalSha256": "db19ee280691bd7cf840b6d6ade0318728fd1d4953190cd7a24a0f100624c2d7",
       "backgroundThreshold": 246
     }
@@ -2613,12 +2613,12 @@
       "referencePriceDate": "2026-05-12"
     },
     "image": {
-      "path": "/api/catalog-images/0ff48e95f5cc43130c039a73b4f81b0a02f2244011edd0e42188a32d0d8d3e88.webp",
+      "path": "/api/catalog-images/0393591c5bf0f2a98a8185387be032b9a4883f1575b1ce1e598b441b4f7ca928.webp",
       "sourceUrl": "https://cdna.pcpartpicker.com/static/forever/images/product/e04055d053782012caa3bc582c97080c.jpg",
       "widthPx": 896,
       "heightPx": 896,
-      "bytes": 28606,
-      "sha256": "0ff48e95f5cc43130c039a73b4f81b0a02f2244011edd0e42188a32d0d8d3e88",
+      "bytes": 30456,
+      "sha256": "0393591c5bf0f2a98a8185387be032b9a4883f1575b1ce1e598b441b4f7ca928",
       "originalSha256": "56b2d65d1d1199f9ac5f4f34f25d76b5ff0d052b25f51b426fa537c6d153254e",
       "backgroundThreshold": 246
     }
@@ -2644,12 +2644,12 @@
       "referencePriceDate": "2026-05-12"
     },
     "image": {
-      "path": "/api/catalog-images/99648c77ad1352d79245cd64ba713650a2f274c6e3e5abafe0f691b664993f46.webp",
+      "path": "/api/catalog-images/cdf0b77127c9f6fcdccdfed6ed97a4820b51539529672e8c62c52dabd1e330f4.webp",
       "sourceUrl": "https://cdna.pcpartpicker.com/static/forever/images/product/352d14da4f6e847989132472aa4dc95f.jpg",
       "widthPx": 896,
       "heightPx": 896,
-      "bytes": 30016,
-      "sha256": "99648c77ad1352d79245cd64ba713650a2f274c6e3e5abafe0f691b664993f46",
+      "bytes": 30608,
+      "sha256": "cdf0b77127c9f6fcdccdfed6ed97a4820b51539529672e8c62c52dabd1e330f4",
       "originalSha256": "5d74e71b9447c0f5ba848738fb7d414a0e66fcebee9cc3277a537e16f668620d",
       "backgroundThreshold": 165
     }
@@ -2680,12 +2680,12 @@
       "referencePriceDate": "2026-05-12"
     },
     "image": {
-      "path": "/api/catalog-images/a5d9d07c0d57ec76b562fbe14c54db627a3b462283815a5b55d729644940a8ed.webp",
+      "path": "/api/catalog-images/3da9e1ddc99beebfabe9edd13ec5cfbc05543a0b08646916bfaa76e59b33b438.webp",
       "sourceUrl": "https://cdna.pcpartpicker.com/static/forever/images/product/0b209838f82705f4fd013688affda29d.jpg",
       "widthPx": 896,
       "heightPx": 896,
-      "bytes": 66192,
-      "sha256": "a5d9d07c0d57ec76b562fbe14c54db627a3b462283815a5b55d729644940a8ed",
+      "bytes": 71878,
+      "sha256": "3da9e1ddc99beebfabe9edd13ec5cfbc05543a0b08646916bfaa76e59b33b438",
       "originalSha256": "68f3b6f36b37ffe2cff64744fadbc27ed8b6a19b7b70e65e434a4afa64d1d698",
       "backgroundThreshold": 246
     }
@@ -2711,12 +2711,12 @@
       "referencePriceDate": "2026-05-12"
     },
     "image": {
-      "path": "/api/catalog-images/413a0b9c2b9ba70a7766223f9be46b951ac91bcb7b795713291e1abbae768a83.webp",
+      "path": "/api/catalog-images/ab7eda8787a7e2f6ab2f225fbaa83f14d67d979b2ebe5a5127b08c23e86f3826.webp",
       "sourceUrl": "https://cdna.pcpartpicker.com/static/forever/images/product/dbf906f66e7770c4049fd4ef7b9014b5.jpg",
       "widthPx": 896,
       "heightPx": 896,
-      "bytes": 30864,
-      "sha256": "413a0b9c2b9ba70a7766223f9be46b951ac91bcb7b795713291e1abbae768a83",
+      "bytes": 31784,
+      "sha256": "ab7eda8787a7e2f6ab2f225fbaa83f14d67d979b2ebe5a5127b08c23e86f3826",
       "originalSha256": "769a2fc1497c228fbc14d6d766a4c7c48e8f000f31bc9560a264615cd86e05c1",
       "backgroundThreshold": 165
     }
@@ -2742,12 +2742,12 @@
       "referencePriceDate": "2026-05-12"
     },
     "image": {
-      "path": "/api/catalog-images/a0ef9e2e01ac093a12c387fff270c1cf993266345b9be555146cc7fed55e6afa.webp",
+      "path": "/api/catalog-images/943cec765360836d7941c6548bf0aeb18a27ec18208d4124077d93fd6ef519ad.webp",
       "sourceUrl": "https://cdna.pcpartpicker.com/static/forever/images/product/2362b7257dd759eadb5d830d3234f97e.jpg",
       "widthPx": 896,
       "heightPx": 896,
-      "bytes": 40014,
-      "sha256": "a0ef9e2e01ac093a12c387fff270c1cf993266345b9be555146cc7fed55e6afa",
+      "bytes": 42262,
+      "sha256": "943cec765360836d7941c6548bf0aeb18a27ec18208d4124077d93fd6ef519ad",
       "originalSha256": "328b7f1f344849a3430518472f330648d332e31318e08a6b7daca7791163ef0b",
       "backgroundThreshold": 246
     }
@@ -3097,12 +3097,12 @@
       "referencePriceDate": "2026-05-12"
     },
     "image": {
-      "path": "/api/catalog-images/5cec0400a966edb9d5b0b880ab16f58d6a3352f75825ada44a8314e2125924bf.webp",
+      "path": "/api/catalog-images/52369b1f7259cbd1ba33a9e35142e837595574627fd5251abf7e3b7a6e8b56bd.webp",
       "sourceUrl": "https://cdna.pcpartpicker.com/static/forever/images/product/adc1a4087a4dd593fe49b79e6373bfd4.jpg",
       "widthPx": 896,
       "heightPx": 896,
-      "bytes": 99990,
-      "sha256": "5cec0400a966edb9d5b0b880ab16f58d6a3352f75825ada44a8314e2125924bf",
+      "bytes": 99874,
+      "sha256": "52369b1f7259cbd1ba33a9e35142e837595574627fd5251abf7e3b7a6e8b56bd",
       "originalSha256": "483436aa0a928200490621742150abc47ba6de05783fe50ed9f480547a580275",
       "backgroundThreshold": 246
     }
@@ -3204,12 +3204,12 @@
       "referencePriceDate": "2026-05-12"
     },
     "image": {
-      "path": "/api/catalog-images/a9c1afbd3529b4659ee87886310e6026cc0c5ecdbaf03583c0d9c658aa9e1877.webp",
+      "path": "/api/catalog-images/a67cd9848280799f11cde394ace3713c0f3423b949b3992d876bfacd87b439c8.webp",
       "sourceUrl": "https://cdna.pcpartpicker.com/static/forever/images/product/7b7e8cf40e763260dde7362ecc53ce5c.jpg",
       "widthPx": 896,
       "heightPx": 896,
-      "bytes": 82950,
-      "sha256": "a9c1afbd3529b4659ee87886310e6026cc0c5ecdbaf03583c0d9c658aa9e1877",
+      "bytes": 82612,
+      "sha256": "a67cd9848280799f11cde394ace3713c0f3423b949b3992d876bfacd87b439c8",
       "originalSha256": "fb47332bde0a5c459d3a150fc842ce100be3803c43bb28487e4326a0070f3949",
       "backgroundThreshold": 246
     }
@@ -3235,12 +3235,12 @@
       "referencePriceDate": "2026-05-12"
     },
     "image": {
-      "path": "/api/catalog-images/61feb284ee78ee0973ee8969be1da71cdc252b282d68b03f863deb2c59c086c0.webp",
+      "path": "/api/catalog-images/957ccaa7caa8bd0d23e416bba4addaeaba7e36ab9225db0724990e96b2daea84.webp",
       "sourceUrl": "https://cdna.pcpartpicker.com/static/forever/images/product/39b44057eccd6eb120ce03241efb9758.jpg",
       "widthPx": 896,
       "heightPx": 896,
-      "bytes": 30740,
-      "sha256": "61feb284ee78ee0973ee8969be1da71cdc252b282d68b03f863deb2c59c086c0",
+      "bytes": 34314,
+      "sha256": "957ccaa7caa8bd0d23e416bba4addaeaba7e36ab9225db0724990e96b2daea84",
       "originalSha256": "ea22cb2d6aa1c2ec06f1903082beaf174595abeaf090ecca9279d7ea7edadb6b",
       "backgroundThreshold": 246
     }
@@ -3266,12 +3266,12 @@
       "referencePriceDate": "2026-05-12"
     },
     "image": {
-      "path": "/api/catalog-images/d50f29320228e7839f2e9c9bd2ae7df0928da8ffa8393fbb17c2590da634a843.webp",
+      "path": "/api/catalog-images/528fbc71edbfe74851511add50d3178bb14dac6fddd50efe0c34bc26249bcd86.webp",
       "sourceUrl": "https://cdna.pcpartpicker.com/static/forever/images/product/ea53c568adee3b4cfd95df87cd04c30b.jpg",
       "widthPx": 896,
       "heightPx": 896,
-      "bytes": 52938,
-      "sha256": "d50f29320228e7839f2e9c9bd2ae7df0928da8ffa8393fbb17c2590da634a843",
+      "bytes": 55914,
+      "sha256": "528fbc71edbfe74851511add50d3178bb14dac6fddd50efe0c34bc26249bcd86",
       "originalSha256": "c8aa617fb6337e8bd94ca4fcfc7c931b50e44648e15b5ad53d023373a2093c27",
       "backgroundThreshold": 246
     }
@@ -3359,12 +3359,12 @@
       "referencePriceDate": "2026-05-12"
     },
     "image": {
-      "path": "/api/catalog-images/777f75d95c83157072daa6ff301fc12698558f89011bce1b3cca716b5f17c48a.webp",
+      "path": "/api/catalog-images/782bfdb525ad328c29a56a89e01d585661f033ca882b3971c70a30babdc4bb47.webp",
       "sourceUrl": "https://cdna.pcpartpicker.com/static/forever/images/product/17af431eeae6b8cc280717a7f3bf3da3.jpg",
       "widthPx": 896,
       "heightPx": 896,
-      "bytes": 53318,
-      "sha256": "777f75d95c83157072daa6ff301fc12698558f89011bce1b3cca716b5f17c48a",
+      "bytes": 55968,
+      "sha256": "782bfdb525ad328c29a56a89e01d585661f033ca882b3971c70a30babdc4bb47",
       "originalSha256": "e0cc9029516f85a7411da484dcb20730fe4aae48fc1c8c78e71a9157447fd4e5",
       "backgroundThreshold": 246
     }
@@ -3452,12 +3452,12 @@
       "referencePriceDate": "2026-05-12"
     },
     "image": {
-      "path": "/api/catalog-images/d86f26ee8b53fa5d98bb05cee16ec5cfeba42223e6f480cd6c4d071d9a20eff5.webp",
+      "path": "/api/catalog-images/a78033ae6e3c97d6e5e22a41655f44055d6425d745742bed916c36285ddcbe2b.webp",
       "sourceUrl": "https://cdna.pcpartpicker.com/static/forever/images/product/8a277ab7166d97b45d51dcd463ebdf05.jpg",
       "widthPx": 896,
       "heightPx": 896,
-      "bytes": 37738,
-      "sha256": "d86f26ee8b53fa5d98bb05cee16ec5cfeba42223e6f480cd6c4d071d9a20eff5",
+      "bytes": 39364,
+      "sha256": "a78033ae6e3c97d6e5e22a41655f44055d6425d745742bed916c36285ddcbe2b",
       "originalSha256": "63944f9616c9cc06e1f788ab4da177f982dfae5a8bf3ced04e963567001bdce8",
       "backgroundThreshold": 246
     }
@@ -3483,12 +3483,12 @@
       "referencePriceDate": "2026-05-12"
     },
     "image": {
-      "path": "/api/catalog-images/ed35ae79d922d9c330ccf43718787dd292a11b5734611f30b9fa3334502f9d70.webp",
+      "path": "/api/catalog-images/0064aa0d0a3fae1ea318d19dbddabd5986aface315f2f48219e7a75b5aa65d43.webp",
       "sourceUrl": "https://cdna.pcpartpicker.com/static/forever/images/product/6bda3e4685a8a28b5cd9d04ef76eb46b.jpg",
       "widthPx": 896,
       "heightPx": 896,
-      "bytes": 60230,
-      "sha256": "ed35ae79d922d9c330ccf43718787dd292a11b5734611f30b9fa3334502f9d70",
+      "bytes": 63844,
+      "sha256": "0064aa0d0a3fae1ea318d19dbddabd5986aface315f2f48219e7a75b5aa65d43",
       "originalSha256": "ca941dce8add3ec59b518c17a0f22200f1f009c10903f5f195d3e3a4bfb1e9bc",
       "backgroundThreshold": 246
     }
@@ -3545,12 +3545,12 @@
       "referencePriceDate": "2026-05-12"
     },
     "image": {
-      "path": "/api/catalog-images/37ecbe5d32f3dffa77975df117f00549cbea9ed74b6bd75b5b0ed10755ea1494.webp",
+      "path": "/api/catalog-images/1b805ffeb4e7aaec23ee58c9e5ba3423fdc8296640235b7cb22ee648759b2222.webp",
       "sourceUrl": "https://cdna.pcpartpicker.com/static/forever/images/product/db396e34666ddd8c969793de517feb28.jpg",
       "widthPx": 896,
       "heightPx": 896,
-      "bytes": 37364,
-      "sha256": "37ecbe5d32f3dffa77975df117f00549cbea9ed74b6bd75b5b0ed10755ea1494",
+      "bytes": 38978,
+      "sha256": "1b805ffeb4e7aaec23ee58c9e5ba3423fdc8296640235b7cb22ee648759b2222",
       "originalSha256": "9ad519263d0e3708364e827cb577f8b78ec25e74fbf6f1e90fbb8d1970f663bf",
       "backgroundThreshold": 246
     }
@@ -3576,12 +3576,12 @@
       "referencePriceDate": "2026-05-12"
     },
     "image": {
-      "path": "/api/catalog-images/f7ad46c8b8100ac9f1b2e0fba34d80b3b6488a07fda93e745154dddc178d5093.webp",
+      "path": "/api/catalog-images/51b0fcd6ec145dc274f8bdcdd3e15e6de64e33083d46a567f939d45ebd0df2a3.webp",
       "sourceUrl": "https://cdna.pcpartpicker.com/static/forever/images/product/de672a3cd34e1068797bc0899a99697c.jpg",
       "widthPx": 896,
       "heightPx": 896,
-      "bytes": 31062,
-      "sha256": "f7ad46c8b8100ac9f1b2e0fba34d80b3b6488a07fda93e745154dddc178d5093",
+      "bytes": 35438,
+      "sha256": "51b0fcd6ec145dc274f8bdcdd3e15e6de64e33083d46a567f939d45ebd0df2a3",
       "originalSha256": "9a854961714ab304f5d8c0d491052494b39eeb00abd637476d605a730e2022c7",
       "backgroundThreshold": 246
     }
@@ -3638,14 +3638,14 @@
       "referencePriceDate": "2026-05-12"
     },
     "image": {
-      "path": "/api/catalog-images/8e2d42d436543cbc175f656d49daf55fe6932c539265df557fa744b5df518216.webp",
+      "path": "/api/catalog-images/278eb678c792dc26c97dfa789e7886adf5ff6048174e557ff31411774fc76523.webp",
       "sourceUrl": "https://cdna.pcpartpicker.com/static/forever/images/product/74eb06f2fb382fa0fc5f3476f8d8d039.jpg",
       "widthPx": 896,
       "heightPx": 896,
-      "bytes": 49798,
-      "sha256": "8e2d42d436543cbc175f656d49daf55fe6932c539265df557fa744b5df518216",
+      "bytes": 54508,
+      "sha256": "278eb678c792dc26c97dfa789e7886adf5ff6048174e557ff31411774fc76523",
       "originalSha256": "fa59dd370453708e12142009aac599a70fde3940186255f47226540235555be6",
-      "backgroundThreshold": 246
+      "backgroundThreshold": 180
     }
   },
   {
@@ -3669,12 +3669,12 @@
       "referencePriceDate": "2026-05-12"
     },
     "image": {
-      "path": "/api/catalog-images/758731e09206f607aa681f9edfd5c5b0c62db657d87c1a492e972275ac5a8974.webp",
+      "path": "/api/catalog-images/ff1f1cd0b57c262f95bba6bd4f2210c1845f26c639120b05ee5d02af6eff55dd.webp",
       "sourceUrl": "https://cdna.pcpartpicker.com/static/forever/images/product/6dcbd73f46d20ca37c1e80a00f3ef206.jpg",
       "widthPx": 896,
       "heightPx": 896,
-      "bytes": 108990,
-      "sha256": "758731e09206f607aa681f9edfd5c5b0c62db657d87c1a492e972275ac5a8974",
+      "bytes": 109318,
+      "sha256": "ff1f1cd0b57c262f95bba6bd4f2210c1845f26c639120b05ee5d02af6eff55dd",
       "originalSha256": "7975584f1112b0ee5d3c51169752e0d1da07c3f3abb4a3e3fae0777847f8e040",
       "backgroundThreshold": 246
     }
@@ -3700,12 +3700,12 @@
       "referencePriceDate": "2026-05-12"
     },
     "image": {
-      "path": "/api/catalog-images/ae388f2577fa08ec7d45410d7caab4b643565d59792519c8ed2e49c9172ea3f1.webp",
+      "path": "/api/catalog-images/bb4c22755ae28b475d13778b7fd69025f813bc181ba0c3b47f99fc9efe3f4995.webp",
       "sourceUrl": "https://cdna.pcpartpicker.com/static/forever/images/product/28e8ce6b41464b892862574420f45b63.jpg",
       "widthPx": 896,
       "heightPx": 896,
-      "bytes": 94520,
-      "sha256": "ae388f2577fa08ec7d45410d7caab4b643565d59792519c8ed2e49c9172ea3f1",
+      "bytes": 97938,
+      "sha256": "bb4c22755ae28b475d13778b7fd69025f813bc181ba0c3b47f99fc9efe3f4995",
       "originalSha256": "5e24a6b2911035c9e8b6f3c58e8c39f144dc8f780a401245d93f30efd45c0379",
       "backgroundThreshold": 246
     }
@@ -3731,12 +3731,12 @@
       "referencePriceDate": "2026-05-12"
     },
     "image": {
-      "path": "/api/catalog-images/8a5cb2865ed2ede12ab2cf3ab0e51c8ffc3b467d14635c35fe3b696d1815eb8a.webp",
+      "path": "/api/catalog-images/c91978a9bd929f0773a41c5239d62c87490b80f007875c17e1ef6eb7f1bcae0b.webp",
       "sourceUrl": "https://cdna.pcpartpicker.com/static/forever/images/product/3d487ee6ea150ca534c123f409cbae68.jpg",
       "widthPx": 896,
       "heightPx": 896,
-      "bytes": 88736,
-      "sha256": "8a5cb2865ed2ede12ab2cf3ab0e51c8ffc3b467d14635c35fe3b696d1815eb8a",
+      "bytes": 93216,
+      "sha256": "c91978a9bd929f0773a41c5239d62c87490b80f007875c17e1ef6eb7f1bcae0b",
       "originalSha256": "bc104386d6ad81698b24e8ff071f28e7c7abb0a8ce93b8bf7e8d30a96e4c3edf",
       "backgroundThreshold": 246
     }
@@ -3824,12 +3824,12 @@
       "referencePriceDate": "2026-05-12"
     },
     "image": {
-      "path": "/api/catalog-images/8daa3fd0a695744d00a54cc86703e0d8d3894f51db0e86facc5d14deaa48c0c1.webp",
+      "path": "/api/catalog-images/a7d667222e99231ffa0fb77d917633fdcad65155d3b8c0cb3270f588c9c7f311.webp",
       "sourceUrl": "https://cdna.pcpartpicker.com/static/forever/images/product/f22d681ccfd01238e756443a474f400b.jpg",
       "widthPx": 896,
       "heightPx": 896,
-      "bytes": 96988,
-      "sha256": "8daa3fd0a695744d00a54cc86703e0d8d3894f51db0e86facc5d14deaa48c0c1",
+      "bytes": 100434,
+      "sha256": "a7d667222e99231ffa0fb77d917633fdcad65155d3b8c0cb3270f588c9c7f311",
       "originalSha256": "4e1d08bf1af8d6ce89721238c7c240dd1f41f92aba569f638cac47c5a08be080",
       "backgroundThreshold": 246
     }
@@ -3855,12 +3855,12 @@
       "referencePriceDate": "2026-05-12"
     },
     "image": {
-      "path": "/api/catalog-images/5f26b175ec8f587783e32f5216099ee2d850895f215ef3db1785b59a90cc9e0b.webp",
+      "path": "/api/catalog-images/0b4589990f7111579837ac82c734dfdff13e0dd52f2890bbea28323b10374b24.webp",
       "sourceUrl": "https://cdna.pcpartpicker.com/static/forever/images/product/aeb8a7dad48da098b42945e9439076fe.jpg",
       "widthPx": 896,
       "heightPx": 896,
-      "bytes": 89056,
-      "sha256": "5f26b175ec8f587783e32f5216099ee2d850895f215ef3db1785b59a90cc9e0b",
+      "bytes": 90840,
+      "sha256": "0b4589990f7111579837ac82c734dfdff13e0dd52f2890bbea28323b10374b24",
       "originalSha256": "e92a7018467fb3b5129a86189f990a2905f665fe15d69cfb58f1f653f27d8ff3",
       "backgroundThreshold": 246
     }
@@ -4041,12 +4041,12 @@
       "referencePriceDate": "2026-05-12"
     },
     "image": {
-      "path": "/api/catalog-images/10291ce333ac0f5a01e25d8ef5993c986b7cb2772587753872a003fb96dc2a24.webp",
+      "path": "/api/catalog-images/eae9f11b1afd4a4b7263527812cc91dc6fb2b4c3ffa21ff5ea2155790fc351c5.webp",
       "sourceUrl": "https://cdna.pcpartpicker.com/static/forever/images/product/c1cf44c1af8dfec51dc186c626c4325b.jpg",
       "widthPx": 896,
       "heightPx": 896,
-      "bytes": 99268,
-      "sha256": "10291ce333ac0f5a01e25d8ef5993c986b7cb2772587753872a003fb96dc2a24",
+      "bytes": 100958,
+      "sha256": "eae9f11b1afd4a4b7263527812cc91dc6fb2b4c3ffa21ff5ea2155790fc351c5",
       "originalSha256": "b4bd4f2ce32dc028b1fb367ab2c55e0d17504c0e8069be23ac7da6f4889db741",
       "backgroundThreshold": 246
     }
@@ -4072,12 +4072,12 @@
       "referencePriceDate": "2026-05-12"
     },
     "image": {
-      "path": "/api/catalog-images/b2046efb37e9679108c5b14ef538ffbc6a2baf982005f254ec87bb8abdf777d2.webp",
+      "path": "/api/catalog-images/59dbf20b87cb52492fc6e199f4182d1fa8c902efc0e2754b8ef4927a9c153eed.webp",
       "sourceUrl": "https://cdna.pcpartpicker.com/static/forever/images/product/e454bdc289a21a76440be26aaacc1c38.jpg",
       "widthPx": 896,
       "heightPx": 896,
-      "bytes": 81460,
-      "sha256": "b2046efb37e9679108c5b14ef538ffbc6a2baf982005f254ec87bb8abdf777d2",
+      "bytes": 83874,
+      "sha256": "59dbf20b87cb52492fc6e199f4182d1fa8c902efc0e2754b8ef4927a9c153eed",
       "originalSha256": "95ccda1511819de7e826da779e71ea42e1ecff846da1c6a86efdc886b8c33515",
       "backgroundThreshold": 246
     }
@@ -4103,12 +4103,12 @@
       "referencePriceDate": "2026-05-12"
     },
     "image": {
-      "path": "/api/catalog-images/c123643fac4f1eda58470ef0c8e45e765c9db9ad430c0390a1c8d3163344c958.webp",
+      "path": "/api/catalog-images/ef1245d79d034807133a8ad6776993c006cc42bda1605725fdc824141355bfac.webp",
       "sourceUrl": "https://cdna.pcpartpicker.com/static/forever/images/product/1ebd6134830c29b410b9f6c0f7d15957.jpg",
       "widthPx": 896,
       "heightPx": 896,
-      "bytes": 72788,
-      "sha256": "c123643fac4f1eda58470ef0c8e45e765c9db9ad430c0390a1c8d3163344c958",
+      "bytes": 76998,
+      "sha256": "ef1245d79d034807133a8ad6776993c006cc42bda1605725fdc824141355bfac",
       "originalSha256": "a2ad5ac9174152b8cfaccca438c5f4cb0c13305134ac845116e9fbd06e74abe7",
       "backgroundThreshold": 246
     }
@@ -4165,12 +4165,12 @@
       "referencePriceDate": "2026-05-12"
     },
     "image": {
-      "path": "/api/catalog-images/a267a0ab0be30888bc9e3fd0caa121cf7bfaa4e534aedc07588df00eae2d030a.webp",
+      "path": "/api/catalog-images/cc840a21378644ff58709b1d4480b30d96d7fdcc1ad568289f421bde9ac548d2.webp",
       "sourceUrl": "https://cdna.pcpartpicker.com/static/forever/images/product/c4627c92bb33a5c35c247e2b415d25ed.jpg",
       "widthPx": 896,
       "heightPx": 896,
-      "bytes": 82420,
-      "sha256": "a267a0ab0be30888bc9e3fd0caa121cf7bfaa4e534aedc07588df00eae2d030a",
+      "bytes": 84712,
+      "sha256": "cc840a21378644ff58709b1d4480b30d96d7fdcc1ad568289f421bde9ac548d2",
       "originalSha256": "5619e6c6babbd8765dc96c0a0c3e831790f7c8b7b310fbaa5911445bbfbe832b",
       "backgroundThreshold": 246
     }
@@ -4196,12 +4196,12 @@
       "referencePriceDate": "2026-05-12"
     },
     "image": {
-      "path": "/api/catalog-images/11e9f73eda9d7b627affa21cae1e943f2af2ef0b11f390a657688019d2fa53fb.webp",
+      "path": "/api/catalog-images/0b91866b6e043817c34b9b876142d6d0a3f9d05404e52b5288cb8b9675da3459.webp",
       "sourceUrl": "https://cdna.pcpartpicker.com/static/forever/images/product/cb9e06cb50bcc3690faba12e20b5efea.jpg",
       "widthPx": 896,
       "heightPx": 896,
-      "bytes": 66646,
-      "sha256": "11e9f73eda9d7b627affa21cae1e943f2af2ef0b11f390a657688019d2fa53fb",
+      "bytes": 69876,
+      "sha256": "0b91866b6e043817c34b9b876142d6d0a3f9d05404e52b5288cb8b9675da3459",
       "originalSha256": "cc208a432e800af884a25ad96fe3d2c45a12e816d87cb8c59179f0a145194b3a",
       "backgroundThreshold": 246
     }
@@ -4258,12 +4258,12 @@
       "referencePriceDate": "2026-05-12"
     },
     "image": {
-      "path": "/api/catalog-images/eb710e170fa373673a5eeac9dd6745af8e456e63dac920028510dea1eed767da.webp",
+      "path": "/api/catalog-images/c5557ad28a45493d275800bd87580df89cc59c810239a5b490678544c0630812.webp",
       "sourceUrl": "https://cdna.pcpartpicker.com/static/forever/images/product/ff4b4e2c7f72b014f39f1864b19e7250.jpg",
       "widthPx": 896,
       "heightPx": 896,
-      "bytes": 200666,
-      "sha256": "eb710e170fa373673a5eeac9dd6745af8e456e63dac920028510dea1eed767da",
+      "bytes": 203672,
+      "sha256": "c5557ad28a45493d275800bd87580df89cc59c810239a5b490678544c0630812",
       "originalSha256": "cb24da7aba2bcbb38adfc774002253ee82df156ecf3dac3054b4683eee130ab9",
       "backgroundThreshold": 246
     }
@@ -4289,12 +4289,12 @@
       "referencePriceDate": "2026-05-12"
     },
     "image": {
-      "path": "/api/catalog-images/44301fb3f7c776a6d4b2a88553cbd0f647c4fd9a59a48c1f56475c880761ae27.webp",
+      "path": "/api/catalog-images/70bdaabc96e5a64a84b74785915e3777f2bb88884450397c18bbcc5b7cfa0b27.webp",
       "sourceUrl": "https://cdna.pcpartpicker.com/static/forever/images/product/f52a9a0b2a28f096b5b1e5bf02707224.jpg",
       "widthPx": 896,
       "heightPx": 896,
-      "bytes": 146584,
-      "sha256": "44301fb3f7c776a6d4b2a88553cbd0f647c4fd9a59a48c1f56475c880761ae27",
+      "bytes": 151128,
+      "sha256": "70bdaabc96e5a64a84b74785915e3777f2bb88884450397c18bbcc5b7cfa0b27",
       "originalSha256": "7d635b41a2baf29d5f5b0e2d490ead6a994c39ccafb3f00150129d5d5f968b25",
       "backgroundThreshold": 246
     }
@@ -4320,12 +4320,12 @@
       "referencePriceDate": "2026-05-12"
     },
     "image": {
-      "path": "/api/catalog-images/8e72292e601a2057ab20fc1492d725dceb9a160552bad21a26ae0f8972a43a06.webp",
+      "path": "/api/catalog-images/2e672d10191035fb38edf6231035fd0369f118635d67a36d4c09ce755d412788.webp",
       "sourceUrl": "https://cdna.pcpartpicker.com/static/forever/images/product/9435af2197a80fcb37bc356ec9b83413.jpg",
       "widthPx": 896,
       "heightPx": 896,
-      "bytes": 70312,
-      "sha256": "8e72292e601a2057ab20fc1492d725dceb9a160552bad21a26ae0f8972a43a06",
+      "bytes": 72380,
+      "sha256": "2e672d10191035fb38edf6231035fd0369f118635d67a36d4c09ce755d412788",
       "originalSha256": "3fe0a528817f4f05746bd1ed43ded70a98d2cecd60396fda4e32fdcd5c59bc00",
       "backgroundThreshold": 246
     }
@@ -4351,12 +4351,12 @@
       "referencePriceDate": "2026-05-12"
     },
     "image": {
-      "path": "/api/catalog-images/9f6c614de6fccb194631fc7ee9b25e2a1a84ef4f4ddc3ad9e47c45f96e80a90c.webp",
+      "path": "/api/catalog-images/4214b46640195f02526effc25429c8272bff4c20be8093e48a7c76f21a0bd374.webp",
       "sourceUrl": "https://cdna.pcpartpicker.com/static/forever/images/product/ad69b238cf570ec07fb8a00adda58eda.jpg",
       "widthPx": 896,
       "heightPx": 896,
-      "bytes": 156526,
-      "sha256": "9f6c614de6fccb194631fc7ee9b25e2a1a84ef4f4ddc3ad9e47c45f96e80a90c",
+      "bytes": 159730,
+      "sha256": "4214b46640195f02526effc25429c8272bff4c20be8093e48a7c76f21a0bd374",
       "originalSha256": "8106c194da3341b91b593700ec10492812c117cf4eda68cbc0e0c22aa2db5aeb",
       "backgroundThreshold": 246
     }
@@ -4444,12 +4444,12 @@
       "referencePriceDate": "2026-05-12"
     },
     "image": {
-      "path": "/api/catalog-images/75ec67fe42878fac3e3a8108bc129ac1b9e934b54ca3cba8bcb997753b4e1680.webp",
+      "path": "/api/catalog-images/8e35435ac1261de32769c00cde919530a97f59a571614e0aa9923b2dece09110.webp",
       "sourceUrl": "https://cdna.pcpartpicker.com/static/forever/images/product/cf20560e7e4a9e474fcb4c88238e4ffd.jpg",
       "widthPx": 896,
       "heightPx": 896,
-      "bytes": 101394,
-      "sha256": "75ec67fe42878fac3e3a8108bc129ac1b9e934b54ca3cba8bcb997753b4e1680",
+      "bytes": 104990,
+      "sha256": "8e35435ac1261de32769c00cde919530a97f59a571614e0aa9923b2dece09110",
       "originalSha256": "d9f54601fe964ea24cddf21602a871bc4ce94fe36c81cb2b01cd2ab9b6a2ebbd",
       "backgroundThreshold": 246
     }
@@ -4475,12 +4475,12 @@
       "referencePriceDate": "2026-05-12"
     },
     "image": {
-      "path": "/api/catalog-images/e541d90786da8714ae34e9cd1f328509ffa2689098ea99fd9186c4420964c494.webp",
+      "path": "/api/catalog-images/9fc8d1893b61d8c2aa3e754c30163b9a897ee0db2e63331623516d04705aef5f.webp",
       "sourceUrl": "https://cdna.pcpartpicker.com/static/forever/images/product/3ba98d49243674bac25ebc39e6cc1fbc.jpg",
       "widthPx": 896,
       "heightPx": 896,
-      "bytes": 120566,
-      "sha256": "e541d90786da8714ae34e9cd1f328509ffa2689098ea99fd9186c4420964c494",
+      "bytes": 120740,
+      "sha256": "9fc8d1893b61d8c2aa3e754c30163b9a897ee0db2e63331623516d04705aef5f",
       "originalSha256": "8f0977b7a60d411ad792d2a2ed9c3fcad6320e66c7db0d6ce5c79e550aade507",
       "backgroundThreshold": 246
     }
@@ -4568,12 +4568,12 @@
       "referencePriceDate": "2026-05-12"
     },
     "image": {
-      "path": "/api/catalog-images/f6a8b4650c33f1400e4ab6b7502d36b43865e6e60cd4374c102129dc5add5eda.webp",
+      "path": "/api/catalog-images/e741a25b19df15531d4d2c77c8f048097a0add8a15c85d472553215470943ce5.webp",
       "sourceUrl": "https://cdna.pcpartpicker.com/static/forever/images/product/87329029966463ec6eac31fad52fae85.jpg",
       "widthPx": 896,
       "heightPx": 896,
-      "bytes": 172140,
-      "sha256": "f6a8b4650c33f1400e4ab6b7502d36b43865e6e60cd4374c102129dc5add5eda",
+      "bytes": 174258,
+      "sha256": "e741a25b19df15531d4d2c77c8f048097a0add8a15c85d472553215470943ce5",
       "originalSha256": "66d359c5a7402a3ee86d0deff0c8aff5069967ce3dd9f1d55bf029baeb63f272",
       "backgroundThreshold": 246
     }
@@ -4661,12 +4661,12 @@
       "referencePriceDate": "2026-05-12"
     },
     "image": {
-      "path": "/api/catalog-images/b6af47fd6ab933e568b39cb867289c306395dd45e92efa9031092af079c648ce.webp",
+      "path": "/api/catalog-images/fbaa2214ea0016d708a918eb8f462e7e1efbd8b358c7d9dbcee011c7d6436b85.webp",
       "sourceUrl": "https://cdna.pcpartpicker.com/static/forever/images/product/d3a0054902d36d38a60d09d83698d7c8.jpg",
       "widthPx": 896,
       "heightPx": 896,
-      "bytes": 101580,
-      "sha256": "b6af47fd6ab933e568b39cb867289c306395dd45e92efa9031092af079c648ce",
+      "bytes": 104478,
+      "sha256": "fbaa2214ea0016d708a918eb8f462e7e1efbd8b358c7d9dbcee011c7d6436b85",
       "originalSha256": "c17444ae39063c98c7e30f60e1fa56c0e7b04a6e4508a03b8ea0320e5f321e67",
       "backgroundThreshold": 246
     }
@@ -4692,12 +4692,12 @@
       "referencePriceDate": "2026-05-12"
     },
     "image": {
-      "path": "/api/catalog-images/634449b3fcb7ca2283149551625aaaa745dd29980db6d55a33f14e97afd66b4a.webp",
+      "path": "/api/catalog-images/f3b695c8102db53d2b69e8d588a6abae350ede0f1aaa6276572eb2e38563c2b0.webp",
       "sourceUrl": "https://cdna.pcpartpicker.com/static/forever/images/product/2a9181a93dc5c38ea219e25f07ff1322.jpg",
       "widthPx": 896,
       "heightPx": 896,
-      "bytes": 79852,
-      "sha256": "634449b3fcb7ca2283149551625aaaa745dd29980db6d55a33f14e97afd66b4a",
+      "bytes": 85908,
+      "sha256": "f3b695c8102db53d2b69e8d588a6abae350ede0f1aaa6276572eb2e38563c2b0",
       "originalSha256": "d654a1d4a63005f032e64e8c060ada7f71f25d365b8577acedefa7d5b5a1b612",
       "backgroundThreshold": 246
     }
@@ -4723,12 +4723,12 @@
       "referencePriceDate": "2026-05-12"
     },
     "image": {
-      "path": "/api/catalog-images/7a07cce32356e92427c876a13308a63605ba613572def9c0ab98770fc41b2b97.webp",
+      "path": "/api/catalog-images/c6c1d4ba53a3230560808b05c3af8319051d01d4bc11ccf0020ec6a7d2701857.webp",
       "sourceUrl": "https://cdna.pcpartpicker.com/static/forever/images/product/e114446516cb565272b30e82624774be.jpg",
       "widthPx": 896,
       "heightPx": 896,
-      "bytes": 76388,
-      "sha256": "7a07cce32356e92427c876a13308a63605ba613572def9c0ab98770fc41b2b97",
+      "bytes": 80124,
+      "sha256": "c6c1d4ba53a3230560808b05c3af8319051d01d4bc11ccf0020ec6a7d2701857",
       "originalSha256": "e07f6fedfaccaf7e55380d17724e45564df557938369ac0ed492df6590bcf4ff",
       "backgroundThreshold": 246
     }
@@ -4754,12 +4754,12 @@
       "referencePriceDate": "2026-05-12"
     },
     "image": {
-      "path": "/api/catalog-images/05f9dddb19f5891d7aa2542638ce5063c89c5a291c5456490d2a2d9759a98d26.webp",
+      "path": "/api/catalog-images/a6a28411009f634151f61f6ba90a140d3fb0646248fc7a8b5ce2d650ae9bc908.webp",
       "sourceUrl": "https://cdna.pcpartpicker.com/static/forever/images/product/ff33ebb87ed9f5fa5f9c54d6d316ae82.jpg",
       "widthPx": 896,
       "heightPx": 896,
-      "bytes": 117992,
-      "sha256": "05f9dddb19f5891d7aa2542638ce5063c89c5a291c5456490d2a2d9759a98d26",
+      "bytes": 123448,
+      "sha256": "a6a28411009f634151f61f6ba90a140d3fb0646248fc7a8b5ce2d650ae9bc908",
       "originalSha256": "57584b212236f7928ab57f13ac9bfcc1f23367da34a5b7bb98a2bd2c5fd09bce",
       "backgroundThreshold": 246
     }
@@ -4785,12 +4785,12 @@
       "referencePriceDate": "2026-05-12"
     },
     "image": {
-      "path": "/api/catalog-images/144baaebe636b1436d969b0938dd3098ba40502a5b7c4c245699f3a20adf87e0.webp",
+      "path": "/api/catalog-images/6549c56e2ee2dcdf27e97cae9b23d25d43d7503e9707a5f2221a78df80c6732e.webp",
       "sourceUrl": "https://cdna.pcpartpicker.com/static/forever/images/product/dc9235e0d8052745493eb900bb9df6f6.jpg",
       "widthPx": 896,
       "heightPx": 896,
-      "bytes": 79816,
-      "sha256": "144baaebe636b1436d969b0938dd3098ba40502a5b7c4c245699f3a20adf87e0",
+      "bytes": 81938,
+      "sha256": "6549c56e2ee2dcdf27e97cae9b23d25d43d7503e9707a5f2221a78df80c6732e",
       "originalSha256": "5a64c27d33e0c10b7da375b0c21bdbb0bba2d0314b42f1cfc437b733a3e42292",
       "backgroundThreshold": 246
     }
@@ -4816,12 +4816,12 @@
       "referencePriceDate": "2026-05-12"
     },
     "image": {
-      "path": "/api/catalog-images/b60fd88c46834817cf46c3dfe94ea42883b17bab1f4e874126e097a9a003c096.webp",
+      "path": "/api/catalog-images/5e6a4f8c756eb9c2423124cb741eb782738c555331f65bb90ace03842abea7f2.webp",
       "sourceUrl": "https://cdna.pcpartpicker.com/static/forever/images/product/ec3fc6477ed914f51a028bc29f0e20aa.jpg",
       "widthPx": 896,
       "heightPx": 896,
-      "bytes": 81300,
-      "sha256": "b60fd88c46834817cf46c3dfe94ea42883b17bab1f4e874126e097a9a003c096",
+      "bytes": 86998,
+      "sha256": "5e6a4f8c756eb9c2423124cb741eb782738c555331f65bb90ace03842abea7f2",
       "originalSha256": "a0d76d9640274577adba2f8259f91e51d5a6c25ce2acfdbbef469d5670f10378",
       "backgroundThreshold": 246
     }
@@ -4909,12 +4909,12 @@
       "referencePriceDate": "2026-05-12"
     },
     "image": {
-      "path": "/api/catalog-images/8fe89c2aeca2a94fee015262d3722893e4301bef043062e24ead5650a7cbb94a.webp",
+      "path": "/api/catalog-images/92238f394041ce8bdc759c5e95711cf7a1d966bb4af44a2d994441e4b5fb01b6.webp",
       "sourceUrl": "https://cdna.pcpartpicker.com/static/forever/images/product/32edc55907aae5cb63ec877846bb73ac.jpg",
       "widthPx": 896,
       "heightPx": 896,
-      "bytes": 69510,
-      "sha256": "8fe89c2aeca2a94fee015262d3722893e4301bef043062e24ead5650a7cbb94a",
+      "bytes": 72728,
+      "sha256": "92238f394041ce8bdc759c5e95711cf7a1d966bb4af44a2d994441e4b5fb01b6",
       "originalSha256": "222b3965f8ac9ee6c66c8090460d7412e1a7da7262dff4af6441677849adc1d6",
       "backgroundThreshold": 246
     }
@@ -4940,12 +4940,12 @@
       "referencePriceDate": "2026-05-12"
     },
     "image": {
-      "path": "/api/catalog-images/99b8e71bec0efea6c1cae41b7bb4399e52ca2e1ace1da8e44c543c6857b09492.webp",
+      "path": "/api/catalog-images/1f74484db7e4ac7fc020b2030b1689935f8858a179f26ded92d52c7ab14f63d2.webp",
       "sourceUrl": "https://cdna.pcpartpicker.com/static/forever/images/product/dbb71bb11592fff92343d7d68db13544.jpg",
       "widthPx": 896,
       "heightPx": 896,
-      "bytes": 87802,
-      "sha256": "99b8e71bec0efea6c1cae41b7bb4399e52ca2e1ace1da8e44c543c6857b09492",
+      "bytes": 88328,
+      "sha256": "1f74484db7e4ac7fc020b2030b1689935f8858a179f26ded92d52c7ab14f63d2",
       "originalSha256": "8a8bb5b98bb7b7ed83495f9211f852ba053e12ce6dd6dbfe983c99e076d06327",
       "backgroundThreshold": 246
     }
@@ -4971,12 +4971,12 @@
       "referencePriceDate": "2026-05-12"
     },
     "image": {
-      "path": "/api/catalog-images/0223e0f190b9fd39eca8964f678ae0b4db65850f03cd6945be283a60e18d1955.webp",
+      "path": "/api/catalog-images/bc824ac79a4500e86d538290dee32c37ed490378747f9d5b5d4c059503dae467.webp",
       "sourceUrl": "https://cdna.pcpartpicker.com/static/forever/images/product/e6ec6fd92a901825fcbcc79fea85c79f.jpg",
       "widthPx": 896,
       "heightPx": 896,
-      "bytes": 69108,
-      "sha256": "0223e0f190b9fd39eca8964f678ae0b4db65850f03cd6945be283a60e18d1955",
+      "bytes": 71940,
+      "sha256": "bc824ac79a4500e86d538290dee32c37ed490378747f9d5b5d4c059503dae467",
       "originalSha256": "e565cba06d7e08ad21a012fa3a48e09690852378ac32dc002882a972d267978e",
       "backgroundThreshold": 246
     }
@@ -5095,12 +5095,12 @@
       "referencePriceDate": "2026-05-12"
     },
     "image": {
-      "path": "/api/catalog-images/967e624055f5045e3ffb6f7fa888dfd431396065abf23265fdc8e2421467c123.webp",
+      "path": "/api/catalog-images/ccf5b67ba5a7ea368c2ff2671de863610e7bea7448591b35e96208ef8dfb888b.webp",
       "sourceUrl": "https://cdna.pcpartpicker.com/static/forever/images/product/a14b5a84c03bd229c4a6b4882da29013.jpg",
       "widthPx": 896,
       "heightPx": 896,
-      "bytes": 66412,
-      "sha256": "967e624055f5045e3ffb6f7fa888dfd431396065abf23265fdc8e2421467c123",
+      "bytes": 68108,
+      "sha256": "ccf5b67ba5a7ea368c2ff2671de863610e7bea7448591b35e96208ef8dfb888b",
       "originalSha256": "b02bf768978aa94e07de081446868db72fe588d7922f93822bd87521f3e7b490",
       "backgroundThreshold": 246
     }
@@ -5126,12 +5126,12 @@
       "referencePriceDate": "2026-05-12"
     },
     "image": {
-      "path": "/api/catalog-images/0782364fd4214e8a837bd0bfe9ffa5b3c650bf74718ffd757a8bdbc07f71cf9a.webp",
+      "path": "/api/catalog-images/ae4b9129e94f809fa78741bcb981b7faf01b02cfcf0d8f4f628e151633e7704b.webp",
       "sourceUrl": "https://cdna.pcpartpicker.com/static/forever/images/product/da67975baa3e2a69497334af8eee81ce.jpg",
       "widthPx": 896,
       "heightPx": 896,
-      "bytes": 122792,
-      "sha256": "0782364fd4214e8a837bd0bfe9ffa5b3c650bf74718ffd757a8bdbc07f71cf9a",
+      "bytes": 124280,
+      "sha256": "ae4b9129e94f809fa78741bcb981b7faf01b02cfcf0d8f4f628e151633e7704b",
       "originalSha256": "a979ec5b86e4febd1cefbb0adb823ad59f2f7d39028ba7693876473b01cb0d23",
       "backgroundThreshold": 246
     }
@@ -5157,12 +5157,12 @@
       "referencePriceDate": "2026-05-12"
     },
     "image": {
-      "path": "/api/catalog-images/7c1cd05f72b1314cbfc96a75256d3135e6fd5741a09e5cabb8dae805c2c98ddb.webp",
+      "path": "/api/catalog-images/d162a9cb0c9c0d436811f651f17c057c72a068f5d847e416c879f83f51cf39d2.webp",
       "sourceUrl": "https://cdna.pcpartpicker.com/static/forever/images/product/1d8ae56612d85a6804f4da9a9bc4c5e4.jpg",
       "widthPx": 896,
       "heightPx": 896,
-      "bytes": 62072,
-      "sha256": "7c1cd05f72b1314cbfc96a75256d3135e6fd5741a09e5cabb8dae805c2c98ddb",
+      "bytes": 66072,
+      "sha256": "d162a9cb0c9c0d436811f651f17c057c72a068f5d847e416c879f83f51cf39d2",
       "originalSha256": "1dcbe6e6086e4853992a531988f20ab737198ebdee2c0c56b60f02e4d16d92b4",
       "backgroundThreshold": 246
     }
@@ -5312,12 +5312,12 @@
       "referencePriceDate": "2026-05-12"
     },
     "image": {
-      "path": "/api/catalog-images/81e0c2431267358135852a1c88b14c98ee7e50cdb78b525f6303d221bed38d62.webp",
+      "path": "/api/catalog-images/0fddb52d8a5fc1e529c93d20bcad113495c8d7054e52adb752e8dfb68a958c42.webp",
       "sourceUrl": "https://cdna.pcpartpicker.com/static/forever/images/product/69a825f37db70263d7e51fb24fb8e887.jpg",
       "widthPx": 896,
       "heightPx": 896,
-      "bytes": 150370,
-      "sha256": "81e0c2431267358135852a1c88b14c98ee7e50cdb78b525f6303d221bed38d62",
+      "bytes": 152656,
+      "sha256": "0fddb52d8a5fc1e529c93d20bcad113495c8d7054e52adb752e8dfb68a958c42",
       "originalSha256": "b4dbb33f7894680d9a9b34495dae3dbfb5682eb255cf17e63d131adc2e6a631d",
       "backgroundThreshold": 246
     }
@@ -5405,12 +5405,12 @@
       "referencePriceDate": "2026-05-12"
     },
     "image": {
-      "path": "/api/catalog-images/dbc6aeac96b12ac8d620d29fd0bd29f3751897b331e7781c6d881f3340c8f899.webp",
+      "path": "/api/catalog-images/35a67d910edfe8c05ddefaa7d9451cd095ce69540538b206bc66950fcb747624.webp",
       "sourceUrl": "https://cdna.pcpartpicker.com/static/forever/images/product/03862fe576104a6e89282ca9a5bc8148.jpg",
       "widthPx": 896,
       "heightPx": 896,
-      "bytes": 114394,
-      "sha256": "dbc6aeac96b12ac8d620d29fd0bd29f3751897b331e7781c6d881f3340c8f899",
+      "bytes": 119492,
+      "sha256": "35a67d910edfe8c05ddefaa7d9451cd095ce69540538b206bc66950fcb747624",
       "originalSha256": "78519ac250ab15a9d77c51e9b759f7704c992cfeba8beeeb24fe51965c88e2c9",
       "backgroundThreshold": 246
     }
@@ -5498,12 +5498,12 @@
       "referencePriceDate": "2026-05-12"
     },
     "image": {
-      "path": "/api/catalog-images/aa5ba5d865d66413fcabce5097f569a7fae74f34ebc9e75a4aea5cd6bb3b0525.webp",
+      "path": "/api/catalog-images/86b9ba79ae6ccee86f22c65f1132e674c5d7292d64180352acbe24b7a6efb6f7.webp",
       "sourceUrl": "https://cdna.pcpartpicker.com/static/forever/images/product/ae9c14173c768f2fa9ad4d3c957e94a0.jpg",
       "widthPx": 896,
       "heightPx": 896,
-      "bytes": 39562,
-      "sha256": "aa5ba5d865d66413fcabce5097f569a7fae74f34ebc9e75a4aea5cd6bb3b0525",
+      "bytes": 42788,
+      "sha256": "86b9ba79ae6ccee86f22c65f1132e674c5d7292d64180352acbe24b7a6efb6f7",
       "originalSha256": "e956f857b3ec537905082483cef184539da7e79b3cf8dec2ad13901c98a20649",
       "backgroundThreshold": 246
     }
@@ -5560,12 +5560,12 @@
       "referencePriceDate": "2026-05-12"
     },
     "image": {
-      "path": "/api/catalog-images/7cf814659159399a0953846dece947c365637e4be3c459cf524bafaf57794c11.webp",
+      "path": "/api/catalog-images/52e3b2c560a353fb469c2aa3841b009afb56815a16f6829894fd9123644a88d3.webp",
       "sourceUrl": "https://cdna.pcpartpicker.com/static/forever/images/product/c75eee87606a7ee1b5f90816fc5a16ea.jpg",
       "widthPx": 896,
       "heightPx": 896,
-      "bytes": 56152,
-      "sha256": "7cf814659159399a0953846dece947c365637e4be3c459cf524bafaf57794c11",
+      "bytes": 61770,
+      "sha256": "52e3b2c560a353fb469c2aa3841b009afb56815a16f6829894fd9123644a88d3",
       "originalSha256": "60604146f746983179cc07ea1122d527f75dd67609a94be3eeca355e921d2249",
       "backgroundThreshold": 246
     }
@@ -5653,12 +5653,12 @@
       "referencePriceDate": "2026-05-12"
     },
     "image": {
-      "path": "/api/catalog-images/32772d6be446389b639e54d7d77fa61c625d0cca395c764a960cb29e14c0267e.webp",
+      "path": "/api/catalog-images/c19a3928f3d53fe399e16dbdcec515a24145a8deafdffea4d85e206e4595553c.webp",
       "sourceUrl": "https://cdna.pcpartpicker.com/static/forever/images/product/5f09867b54e9ad932b4dd1bc767f6238.jpg",
       "widthPx": 896,
       "heightPx": 896,
-      "bytes": 58738,
-      "sha256": "32772d6be446389b639e54d7d77fa61c625d0cca395c764a960cb29e14c0267e",
+      "bytes": 59466,
+      "sha256": "c19a3928f3d53fe399e16dbdcec515a24145a8deafdffea4d85e206e4595553c",
       "originalSha256": "9840c54fd6d614a19020fd8e76d919f32be2db22203cbd1f2f5734d01ac5ee7b",
       "backgroundThreshold": 246
     }
@@ -5684,12 +5684,12 @@
       "referencePriceDate": "2026-05-12"
     },
     "image": {
-      "path": "/api/catalog-images/a61c0442d9df9d8bdd07eea00cb1e9ae58d923293557cd384ecb66169ab3766a.webp",
+      "path": "/api/catalog-images/d52d1c0c4ab6e72b322bed10030751074ffc776db0126be1eb512283b466ef62.webp",
       "sourceUrl": "https://cdna.pcpartpicker.com/static/forever/images/product/96753a64597c28e46bf80ef7064b214b.jpg",
       "widthPx": 896,
       "heightPx": 896,
-      "bytes": 40334,
-      "sha256": "a61c0442d9df9d8bdd07eea00cb1e9ae58d923293557cd384ecb66169ab3766a",
+      "bytes": 43696,
+      "sha256": "d52d1c0c4ab6e72b322bed10030751074ffc776db0126be1eb512283b466ef62",
       "originalSha256": "84d8934a9b2363bfad9453b77a19e11c8b4b8b5ade5bcdb6cd54076ccab33145",
       "backgroundThreshold": 246
     }
@@ -5715,12 +5715,12 @@
       "referencePriceDate": "2026-05-12"
     },
     "image": {
-      "path": "/api/catalog-images/294a84d47ed42f212e17e7ef1b1083b231f99eb2668066a68ac6474b7a59328d.webp",
+      "path": "/api/catalog-images/c59bc3ea166d7d06e2e202edef41707aecf8a2aba22f45a5083037b26bb35747.webp",
       "sourceUrl": "https://cdna.pcpartpicker.com/static/forever/images/product/f5b1674c2d725945298cd1f11d305fb7.jpg",
       "widthPx": 896,
       "heightPx": 896,
-      "bytes": 39414,
-      "sha256": "294a84d47ed42f212e17e7ef1b1083b231f99eb2668066a68ac6474b7a59328d",
+      "bytes": 40550,
+      "sha256": "c59bc3ea166d7d06e2e202edef41707aecf8a2aba22f45a5083037b26bb35747",
       "originalSha256": "fb23558c05ea9354f5f6354916d8bcedbe64cab7490b3f9d2e0dec4b719fc513",
       "backgroundThreshold": 246
     }
@@ -5839,12 +5839,12 @@
       "referencePriceDate": "2026-05-12"
     },
     "image": {
-      "path": "/api/catalog-images/364c18d2f0071b0caf4921fda34de7049d63c889b11ef60c78acee9d3c77aa92.webp",
+      "path": "/api/catalog-images/318c6db6e259686c013be7a833f2db9a6e7b0e14bc80e9b7d8baabc96e7ed062.webp",
       "sourceUrl": "https://cdna.pcpartpicker.com/static/forever/images/product/a6e59e45a1d663e7daa43f2eb72c9b2b.jpg",
       "widthPx": 896,
       "heightPx": 896,
-      "bytes": 45698,
-      "sha256": "364c18d2f0071b0caf4921fda34de7049d63c889b11ef60c78acee9d3c77aa92",
+      "bytes": 48228,
+      "sha256": "318c6db6e259686c013be7a833f2db9a6e7b0e14bc80e9b7d8baabc96e7ed062",
       "originalSha256": "d469964f6558f5dbdf7c7b52bad7f3dd28102a557124e813357b8ce184d3f4ad",
       "backgroundThreshold": 246
     }
@@ -5963,12 +5963,12 @@
       "referencePriceDate": "2026-05-12"
     },
     "image": {
-      "path": "/api/catalog-images/4af10bfc66c841758b075a7b44cbda5c07d16648dd8aa31dacc169d7a0f85ca0.webp",
+      "path": "/api/catalog-images/b5cb0200128ecaed659ba7c2534cd54d2caf74d8a41ebc90e2da04cef8cfdca3.webp",
       "sourceUrl": "https://cdna.pcpartpicker.com/static/forever/images/product/315e07375f481e900ace3c889f1712ec.jpg",
       "widthPx": 896,
       "heightPx": 896,
-      "bytes": 36238,
-      "sha256": "4af10bfc66c841758b075a7b44cbda5c07d16648dd8aa31dacc169d7a0f85ca0",
+      "bytes": 37002,
+      "sha256": "b5cb0200128ecaed659ba7c2534cd54d2caf74d8a41ebc90e2da04cef8cfdca3",
       "originalSha256": "12dc45198b23dafcfd99d84479bdaa0db759a4633ef9e6b1ea76820c60ab6c84",
       "backgroundThreshold": 246
     }
@@ -6056,12 +6056,12 @@
       "referencePriceDate": "2026-05-12"
     },
     "image": {
-      "path": "/api/catalog-images/cc6704fb60bcfaf364867161d3bba7f39e5c0ad38c18864bec62ca25a4490bd7.webp",
+      "path": "/api/catalog-images/625eb074ec30d3b0e2bca46a23a440a4ac3ee69334df02fb430571c1957463c4.webp",
       "sourceUrl": "https://cdna.pcpartpicker.com/static/forever/images/product/235358800a11d646358ccb734e9efde5.jpg",
       "widthPx": 896,
       "heightPx": 896,
-      "bytes": 20940,
-      "sha256": "cc6704fb60bcfaf364867161d3bba7f39e5c0ad38c18864bec62ca25a4490bd7",
+      "bytes": 22248,
+      "sha256": "625eb074ec30d3b0e2bca46a23a440a4ac3ee69334df02fb430571c1957463c4",
       "originalSha256": "b9568443d38c41ec42905f2d547b646cc43e9a209c0834d7e341be7a85e323e5",
       "backgroundThreshold": 246
     }
@@ -6180,12 +6180,12 @@
       "referencePriceDate": "2026-05-12"
     },
     "image": {
-      "path": "/api/catalog-images/b365de24e1e1ca30883f97b95ce161ac89a52edb575942ef3ebb59c6cfc0923b.webp",
+      "path": "/api/catalog-images/68d2197598e5408dcc863b7180a5e41a5cd06f27841a665696d215677e93f9cc.webp",
       "sourceUrl": "https://cdna.pcpartpicker.com/static/forever/images/product/2bd00f9c70e64226475ef438ba030157.jpg",
       "widthPx": 896,
       "heightPx": 896,
-      "bytes": 62160,
-      "sha256": "b365de24e1e1ca30883f97b95ce161ac89a52edb575942ef3ebb59c6cfc0923b",
+      "bytes": 64184,
+      "sha256": "68d2197598e5408dcc863b7180a5e41a5cd06f27841a665696d215677e93f9cc",
       "originalSha256": "795d568d83ec4c6b3494d5923e1fa5d53a7c25697ff4db3c31cfe513d8560deb",
       "backgroundThreshold": 246
     }
@@ -6366,12 +6366,12 @@
       "referencePriceDate": "2026-05-12"
     },
     "image": {
-      "path": "/api/catalog-images/a9c19c4753eb5364d91e1273df1aae3efe638bedc4aca7b25faa0adbddd4e43e.webp",
+      "path": "/api/catalog-images/8d29a07520c90697a86c46880cd015b7f95de1bfa11edfa5d3e1b8996b84d202.webp",
       "sourceUrl": "https://cdna.pcpartpicker.com/static/forever/images/product/332fe880e8def29585f15f72927e21a2.jpg",
       "widthPx": 896,
       "heightPx": 896,
-      "bytes": 17952,
-      "sha256": "a9c19c4753eb5364d91e1273df1aae3efe638bedc4aca7b25faa0adbddd4e43e",
+      "bytes": 19636,
+      "sha256": "8d29a07520c90697a86c46880cd015b7f95de1bfa11edfa5d3e1b8996b84d202",
       "originalSha256": "313b4c2c2569706442720aeea2ff19d728cfa161adae0565f77285663ab6ba85",
       "backgroundThreshold": 246
     }
@@ -6552,12 +6552,12 @@
       "referencePriceDate": "2026-05-12"
     },
     "image": {
-      "path": "/api/catalog-images/2839893ddbf9d73e8dcc6cbb6ad98365a5254cea5da30d0a9f6721c643e901c3.webp",
+      "path": "/api/catalog-images/a72bfd9d762b7a75c3a1a380ddba2feb977bdd785af4de186e93b4cc452192d0.webp",
       "sourceUrl": "https://cdna.pcpartpicker.com/static/forever/images/product/54ddbd8a23594ec6f8f120d748c9e559.jpg",
       "widthPx": 896,
       "heightPx": 896,
-      "bytes": 54814,
-      "sha256": "2839893ddbf9d73e8dcc6cbb6ad98365a5254cea5da30d0a9f6721c643e901c3",
+      "bytes": 55308,
+      "sha256": "a72bfd9d762b7a75c3a1a380ddba2feb977bdd785af4de186e93b4cc452192d0",
       "originalSha256": "0ece8077e502dbe86925927a5f61772d9af8b6d59c4efcb99083725aaa8b7242",
       "backgroundThreshold": 246
     }
@@ -6707,12 +6707,12 @@
       "referencePriceDate": "2026-05-12"
     },
     "image": {
-      "path": "/api/catalog-images/de8569f1491f42294e5421487d1c4c19856646de90bc725aab6e832a225a4786.webp",
+      "path": "/api/catalog-images/30b0bda63e9a3dc66f3e53c6c53c583098e1b6d8d61b12d6a887431e03e1c1f7.webp",
       "sourceUrl": "https://cdna.pcpartpicker.com/static/forever/images/product/44511eed6b609f1979ca94fe5ed2e2ad.jpg",
       "widthPx": 896,
       "heightPx": 896,
-      "bytes": 55208,
-      "sha256": "de8569f1491f42294e5421487d1c4c19856646de90bc725aab6e832a225a4786",
+      "bytes": 56704,
+      "sha256": "30b0bda63e9a3dc66f3e53c6c53c583098e1b6d8d61b12d6a887431e03e1c1f7",
       "originalSha256": "1657e50df6bef5a7dc70cc584e7ef970b1cb6e89a7256ca20c56403aba04f464",
       "backgroundThreshold": 246
     }
@@ -6831,12 +6831,12 @@
       "referencePriceDate": "2026-05-12"
     },
     "image": {
-      "path": "/api/catalog-images/6087b57f90ab42f1f3bf75f61565ee44382fe3b7ba1dc1ab8e2d554d9455245a.webp",
+      "path": "/api/catalog-images/5defa08ccb2521ccf4b5b93cdf9307e5e1b1fc2c6bb768475726bbef0bc5520c.webp",
       "sourceUrl": "https://cdna.pcpartpicker.com/static/forever/images/product/24d251679c92dd15d250e400ea873727.jpg",
       "widthPx": 896,
       "heightPx": 896,
-      "bytes": 32814,
-      "sha256": "6087b57f90ab42f1f3bf75f61565ee44382fe3b7ba1dc1ab8e2d554d9455245a",
+      "bytes": 34364,
+      "sha256": "5defa08ccb2521ccf4b5b93cdf9307e5e1b1fc2c6bb768475726bbef0bc5520c",
       "originalSha256": "a8d58fa073e680facc7719fde28e3068066d041fc8f514125a235255ffc1ba82",
       "backgroundThreshold": 246
     }
@@ -6862,12 +6862,12 @@
       "referencePriceDate": "2026-05-12"
     },
     "image": {
-      "path": "/api/catalog-images/d7d9bc280a652a82ff3b2e5aee1f3b0b4fb513b3bcec06e451c7923037e19b6b.webp",
+      "path": "/api/catalog-images/8303d6a272bba467fb03b44181687524f6b321a774a20931a8a8893ebcd3a88b.webp",
       "sourceUrl": "https://cdna.pcpartpicker.com/static/forever/images/product/e5d0d71b07fa16cc1ac7eb3c676a7831.jpg",
       "widthPx": 896,
       "heightPx": 896,
-      "bytes": 31892,
-      "sha256": "d7d9bc280a652a82ff3b2e5aee1f3b0b4fb513b3bcec06e451c7923037e19b6b",
+      "bytes": 34180,
+      "sha256": "8303d6a272bba467fb03b44181687524f6b321a774a20931a8a8893ebcd3a88b",
       "originalSha256": "ea51aed27bbe27c46e81ed0afdffa325fae8a17a07f75059c2ddb5a128c30daa",
       "backgroundThreshold": 246
     }
@@ -6955,12 +6955,12 @@
       "referencePriceDate": "2026-05-12"
     },
     "image": {
-      "path": "/api/catalog-images/be5900c7dde4026f4ffb928967edad67dfa3e963c3cfab0f6145aca6a591db25.webp",
+      "path": "/api/catalog-images/c851dbaa672f35b2f6e2779fcdce65c7ffc4b15ac3bd011ddcbde8babb84980c.webp",
       "sourceUrl": "https://cdna.pcpartpicker.com/static/forever/images/product/6c393532a8e7ab9205dad6717bd5fd4c.jpg",
       "widthPx": 896,
       "heightPx": 896,
-      "bytes": 46966,
-      "sha256": "be5900c7dde4026f4ffb928967edad67dfa3e963c3cfab0f6145aca6a591db25",
+      "bytes": 47482,
+      "sha256": "c851dbaa672f35b2f6e2779fcdce65c7ffc4b15ac3bd011ddcbde8babb84980c",
       "originalSha256": "a7e7e81a18cc9a59a82eb830d21c0dd235524a6dbc58fb307b46f902c4449b56",
       "backgroundThreshold": 246
     }
@@ -6986,12 +6986,12 @@
       "referencePriceDate": "2026-05-12"
     },
     "image": {
-      "path": "/api/catalog-images/c239307d36b0dd123e4f8bc9202a4fb0fb5f92d2522500fd960b031ffa77751b.webp",
+      "path": "/api/catalog-images/423b61ad1a08f119e6e9c95088b1e3231eb0f572461c5c9dc55006ac06909820.webp",
       "sourceUrl": "https://cdna.pcpartpicker.com/static/forever/images/product/5365f87528ea52b75feea0e31c5fc002.jpg",
       "widthPx": 896,
       "heightPx": 896,
-      "bytes": 72836,
-      "sha256": "c239307d36b0dd123e4f8bc9202a4fb0fb5f92d2522500fd960b031ffa77751b",
+      "bytes": 71560,
+      "sha256": "423b61ad1a08f119e6e9c95088b1e3231eb0f572461c5c9dc55006ac06909820",
       "originalSha256": "35a42788a7a5bb8dc5a474bbfe5a8fc31813d8bff0c70dbd605d8559b71614d4",
       "backgroundThreshold": 246
     }
@@ -7017,12 +7017,12 @@
       "referencePriceDate": "2026-05-12"
     },
     "image": {
-      "path": "/api/catalog-images/4a9d9c6598f40aef8679f270e4e6609206636589d29c37779e0e5164f5326457.webp",
+      "path": "/api/catalog-images/5068c04cd97fb78bd3ca50c2652209b9da2b35ec990a1381a995ab83de78f2bb.webp",
       "sourceUrl": "https://cdna.pcpartpicker.com/static/forever/images/product/b28dc47f2e7061f2dba49b2b5bd6d335.jpg",
       "widthPx": 896,
       "heightPx": 896,
-      "bytes": 26822,
-      "sha256": "4a9d9c6598f40aef8679f270e4e6609206636589d29c37779e0e5164f5326457",
+      "bytes": 27846,
+      "sha256": "5068c04cd97fb78bd3ca50c2652209b9da2b35ec990a1381a995ab83de78f2bb",
       "originalSha256": "d7013608328e53fa21029f0e3f76e7f28955cddae7e0e9f83f369c506e70c941",
       "backgroundThreshold": 246
     }
@@ -7110,12 +7110,12 @@
       "referencePriceDate": "2026-05-12"
     },
     "image": {
-      "path": "/api/catalog-images/0071b34ab5dd1460014ed022a6856aa16a71b0c75f6991154ef7ae805b5eb3c1.webp",
+      "path": "/api/catalog-images/5f0d65259ef2ab205cd27774e67f38ab43ea58e4a1b0eeb96deb81133a369d17.webp",
       "sourceUrl": "https://cdna.pcpartpicker.com/static/forever/images/product/c62f5aa1d2d902523596f383c7946a7b.jpg",
       "widthPx": 896,
       "heightPx": 896,
-      "bytes": 18006,
-      "sha256": "0071b34ab5dd1460014ed022a6856aa16a71b0c75f6991154ef7ae805b5eb3c1",
+      "bytes": 17868,
+      "sha256": "5f0d65259ef2ab205cd27774e67f38ab43ea58e4a1b0eeb96deb81133a369d17",
       "originalSha256": "c24a5aabbc54c2029417c7673592ecba2c58986e0928b85a1cc516c70b02855a",
       "backgroundThreshold": 246
     }
@@ -7172,12 +7172,12 @@
       "referencePriceDate": "2026-05-12"
     },
     "image": {
-      "path": "/api/catalog-images/aabb15d9efbc037ec88ddc89fe4d2c374dcbe59f8fb641926f0e0b011526eea6.webp",
+      "path": "/api/catalog-images/19d73f42b2ed88fa0db43538fd3ee4281a06496782d7e7347a55fa5ff3361d8b.webp",
       "sourceUrl": "https://cdna.pcpartpicker.com/static/forever/images/product/da86891b02e878306315994a9a2734b7.jpg",
       "widthPx": 896,
       "heightPx": 896,
-      "bytes": 51100,
-      "sha256": "aabb15d9efbc037ec88ddc89fe4d2c374dcbe59f8fb641926f0e0b011526eea6",
+      "bytes": 52782,
+      "sha256": "19d73f42b2ed88fa0db43538fd3ee4281a06496782d7e7347a55fa5ff3361d8b",
       "originalSha256": "fa5ddf3844a82574552b1e7f1b855888b23d6f84524b7b36efea4eb156af315c",
       "backgroundThreshold": 246
     }
@@ -7203,12 +7203,12 @@
       "referencePriceDate": "2026-05-12"
     },
     "image": {
-      "path": "/api/catalog-images/97fd35a24f181a68fdcc17b6352dcd6dbdf5322dd0ef4cccb0cc591fa93a173a.webp",
+      "path": "/api/catalog-images/ea13e78b7d7ebb1af383fc7b943a5c4b62c16ed647dd780b96412d2ad3317e07.webp",
       "sourceUrl": "https://cdna.pcpartpicker.com/static/forever/images/product/c7b5b7dacbecdcdd0e073b761193eef6.jpg",
       "widthPx": 896,
       "heightPx": 896,
-      "bytes": 36574,
-      "sha256": "97fd35a24f181a68fdcc17b6352dcd6dbdf5322dd0ef4cccb0cc591fa93a173a",
+      "bytes": 39020,
+      "sha256": "ea13e78b7d7ebb1af383fc7b943a5c4b62c16ed647dd780b96412d2ad3317e07",
       "originalSha256": "5843601c92a4768960be244f969bf89a0278218da441a2a6e2d5f89ec7df580c",
       "backgroundThreshold": 246
     }
@@ -7513,12 +7513,12 @@
       "referencePriceDate": "2026-05-12"
     },
     "image": {
-      "path": "/api/catalog-images/adab05522a8c10bd96fc2e76c42b4c521768330fd56137d91c882e1d9134aa24.webp",
+      "path": "/api/catalog-images/a3d51bd89a674a0d0a22cf9917539870204d1935560f8c1a76dfd81e9d6037ed.webp",
       "sourceUrl": "https://cdna.pcpartpicker.com/static/forever/images/product/f37f4e84d0e0631658a7773d084f089b.jpg",
       "widthPx": 896,
       "heightPx": 896,
-      "bytes": 39410,
-      "sha256": "adab05522a8c10bd96fc2e76c42b4c521768330fd56137d91c882e1d9134aa24",
+      "bytes": 41392,
+      "sha256": "a3d51bd89a674a0d0a22cf9917539870204d1935560f8c1a76dfd81e9d6037ed",
       "originalSha256": "53064ed333d498fa018c53203b5a013f3428e67b0307b3b387b33f8ee17bf4a3",
       "backgroundThreshold": 246
     }
@@ -7575,12 +7575,12 @@
       "referencePriceDate": "2026-05-12"
     },
     "image": {
-      "path": "/api/catalog-images/6e1c4cb74d37326c42688382f3875c1f6b24669bd3db61e6d052bf503977c398.webp",
+      "path": "/api/catalog-images/86618b32a6adf4caffbf2f1c9800fcf72ad4308b3f10b325f94a350be97a6499.webp",
       "sourceUrl": "https://cdna.pcpartpicker.com/static/forever/images/product/1a0e1f64fd9de50cc37c9373d7bb48d6.jpg",
       "widthPx": 896,
       "heightPx": 896,
-      "bytes": 66900,
-      "sha256": "6e1c4cb74d37326c42688382f3875c1f6b24669bd3db61e6d052bf503977c398",
+      "bytes": 69762,
+      "sha256": "86618b32a6adf4caffbf2f1c9800fcf72ad4308b3f10b325f94a350be97a6499",
       "originalSha256": "fae7246fcf3e9143ec21ac2f948610931207d5f367edf4fa4e0ab54fdb33e49a",
       "backgroundThreshold": 246
     }
@@ -7606,12 +7606,12 @@
       "referencePriceDate": "2026-05-12"
     },
     "image": {
-      "path": "/api/catalog-images/dda7e89e0c7281257564a59a5d97d87c6c9f3e5b63e31b0dfcb7632b64aa70b7.webp",
+      "path": "/api/catalog-images/5685349d866fb371ce7a106052d04e1a52a2e7a96db973286544d6dd5eb497f2.webp",
       "sourceUrl": "https://cdna.pcpartpicker.com/static/forever/images/product/2b903d1b9fb20f692f6c9d815376de49.jpg",
       "widthPx": 896,
       "heightPx": 896,
-      "bytes": 36032,
-      "sha256": "dda7e89e0c7281257564a59a5d97d87c6c9f3e5b63e31b0dfcb7632b64aa70b7",
+      "bytes": 36500,
+      "sha256": "5685349d866fb371ce7a106052d04e1a52a2e7a96db973286544d6dd5eb497f2",
       "originalSha256": "60e974a844132780c2a71aa3852a1ed44b5730110042bd4d0ccd50685ab647f3",
       "backgroundThreshold": 246
     }
@@ -7637,12 +7637,12 @@
       "referencePriceDate": "2026-05-12"
     },
     "image": {
-      "path": "/api/catalog-images/aad6ed789f63c254f614fec4255413451740e8dd0f45a533966a785bd60549a4.webp",
+      "path": "/api/catalog-images/2001a3fa4b45592224ff10aa599eb534a67c7c8c2e3a01ce6f85bff07a890883.webp",
       "sourceUrl": "https://cdna.pcpartpicker.com/static/forever/images/product/cdef80d378b1ec2bf07dff0b42837897.jpg",
       "widthPx": 896,
       "heightPx": 896,
-      "bytes": 58560,
-      "sha256": "aad6ed789f63c254f614fec4255413451740e8dd0f45a533966a785bd60549a4",
+      "bytes": 62072,
+      "sha256": "2001a3fa4b45592224ff10aa599eb534a67c7c8c2e3a01ce6f85bff07a890883",
       "originalSha256": "c1d1b2a4d7133aa6c37ae0c7ddf4d376114828be1347ff7f2dbc1e67c11f868e",
       "backgroundThreshold": 246
     }
@@ -7761,12 +7761,12 @@
       "referencePriceDate": "2026-05-12"
     },
     "image": {
-      "path": "/api/catalog-images/49b9306f797ea453b73019967e52907bbfe9c9b5ce65a7b845654263ddc884a8.webp",
+      "path": "/api/catalog-images/e119ef0c3a980132bdeedfd7ab56d75ea45472499f4e8aed65e3a138ab6cce31.webp",
       "sourceUrl": "https://cdna.pcpartpicker.com/static/forever/images/product/e04f7c7b9bb44e66f4518b2d99d5798d.jpg",
       "widthPx": 896,
       "heightPx": 896,
-      "bytes": 21904,
-      "sha256": "49b9306f797ea453b73019967e52907bbfe9c9b5ce65a7b845654263ddc884a8",
+      "bytes": 23842,
+      "sha256": "e119ef0c3a980132bdeedfd7ab56d75ea45472499f4e8aed65e3a138ab6cce31",
       "originalSha256": "95d30593b8d346262b5b0734e79f96de8c2d82b19f22f842b4b8cc2238cad8cd",
       "backgroundThreshold": 246
     }
@@ -7792,12 +7792,12 @@
       "referencePriceDate": "2026-05-12"
     },
     "image": {
-      "path": "/api/catalog-images/f1aafcc72594eb1676fbbb8989b72e74014389c639a5c7bde8b347c0ea7d3afa.webp",
+      "path": "/api/catalog-images/7c1ba25a04dc8c4fe6620338b07a283b93cd2d45c60c04aef391206634317730.webp",
       "sourceUrl": "https://cdna.pcpartpicker.com/static/forever/images/product/fc8889b70fba1d57031e100cf6562622.jpg",
       "widthPx": 896,
       "heightPx": 896,
-      "bytes": 26194,
-      "sha256": "f1aafcc72594eb1676fbbb8989b72e74014389c639a5c7bde8b347c0ea7d3afa",
+      "bytes": 27302,
+      "sha256": "7c1ba25a04dc8c4fe6620338b07a283b93cd2d45c60c04aef391206634317730",
       "originalSha256": "522c9fc54074a2ac6b05a6b47aefebf00da09a288d2a8237be7a94559dfc2788",
       "backgroundThreshold": 246
     }
@@ -7823,12 +7823,12 @@
       "referencePriceDate": "2026-05-12"
     },
     "image": {
-      "path": "/api/catalog-images/a1af5637774010c95dc8229a6d0b1c456b7c74fe891842e68d112e461db851b4.webp",
+      "path": "/api/catalog-images/1bcaabcfe70b87bfbb281e54e71cb20d908b81402e68f299e522cd4e254f70bb.webp",
       "sourceUrl": "https://cdna.pcpartpicker.com/static/forever/images/product/b897eb9b6b500cbebe80985cb7c8ba7e.jpg",
       "widthPx": 896,
       "heightPx": 896,
-      "bytes": 36342,
-      "sha256": "a1af5637774010c95dc8229a6d0b1c456b7c74fe891842e68d112e461db851b4",
+      "bytes": 38358,
+      "sha256": "1bcaabcfe70b87bfbb281e54e71cb20d908b81402e68f299e522cd4e254f70bb",
       "originalSha256": "b2fa7e239522f4ab218b160bb23745b87cf6cbd36d3a10a43b709827cee1aa85",
       "backgroundThreshold": 246
     }
@@ -8040,12 +8040,12 @@
       "referencePriceDate": "2026-05-12"
     },
     "image": {
-      "path": "/api/catalog-images/a62de4154ca30e23eee3a8aa84d70d6ceb55bce8e00d858d4a98053d566e2b13.webp",
+      "path": "/api/catalog-images/24425bdd1177d651c5ea7f962f4f6a961f274ebb43878d04c67566772edc82e0.webp",
       "sourceUrl": "https://cdna.pcpartpicker.com/static/forever/images/product/664aadb9f84d7293d083671b43c1f898.jpg",
       "widthPx": 896,
       "heightPx": 896,
-      "bytes": 33678,
-      "sha256": "a62de4154ca30e23eee3a8aa84d70d6ceb55bce8e00d858d4a98053d566e2b13",
+      "bytes": 35800,
+      "sha256": "24425bdd1177d651c5ea7f962f4f6a961f274ebb43878d04c67566772edc82e0",
       "originalSha256": "89c5d46c6fa748dde2c57a4ddfbfabc0bc12963965e8f684aef7d87c156ba7c0",
       "backgroundThreshold": 246
     }
@@ -8071,12 +8071,12 @@
       "referencePriceDate": "2026-05-12"
     },
     "image": {
-      "path": "/api/catalog-images/367f86d09f89db0907242abf664764d9efb9283e608e9959aea21525c2721572.webp",
+      "path": "/api/catalog-images/13f6126c8f019ddd9ea02d2d6f862bdbb968e35aac811fef558f9ef0e8b2e3e9.webp",
       "sourceUrl": "https://cdna.pcpartpicker.com/static/forever/images/product/01ad6b516b12c519dfb76ed08a2a7ef3.jpg",
       "widthPx": 896,
       "heightPx": 896,
-      "bytes": 36066,
-      "sha256": "367f86d09f89db0907242abf664764d9efb9283e608e9959aea21525c2721572",
+      "bytes": 37810,
+      "sha256": "13f6126c8f019ddd9ea02d2d6f862bdbb968e35aac811fef558f9ef0e8b2e3e9",
       "originalSha256": "66650b2f68b7e00e6928ca1f004e2721cfe6164f9722d5bb96906df8173ffd98",
       "backgroundThreshold": 246
     }
@@ -8195,12 +8195,12 @@
       "referencePriceDate": "2026-05-12"
     },
     "image": {
-      "path": "/api/catalog-images/fbf8136097a0e926077bffcbee251b9320e0ed451394a6531d05737a90a810ab.webp",
+      "path": "/api/catalog-images/0cad13fb1f19e8b38d842b83e2570dd468fcbcaacd9409ffbf0d4878283ced0d.webp",
       "sourceUrl": "https://cdna.pcpartpicker.com/static/forever/images/product/d54a12ece6338a1a71ecaa145f58f616.jpg",
       "widthPx": 896,
       "heightPx": 896,
-      "bytes": 20832,
-      "sha256": "fbf8136097a0e926077bffcbee251b9320e0ed451394a6531d05737a90a810ab",
+      "bytes": 23602,
+      "sha256": "0cad13fb1f19e8b38d842b83e2570dd468fcbcaacd9409ffbf0d4878283ced0d",
       "originalSha256": "241259b59a922e093bdb22cec17b6f7fa3d5a614e892fa93a73cbafac0d4069b",
       "backgroundThreshold": 246
     }
@@ -8598,12 +8598,12 @@
       "referencePriceDate": "2026-05-12"
     },
     "image": {
-      "path": "/api/catalog-images/8e962dcbe63fffabca35160f8508e33de6339e8ef5fbd8ac93a5b6314606a622.webp",
+      "path": "/api/catalog-images/9d3bcea712895e2f5a407e6388d37148eba40193a5cab9822e780d0ecdd4634b.webp",
       "sourceUrl": "https://cdna.pcpartpicker.com/static/forever/images/product/13eff9fb98909107806f62c493d3775f.jpg",
       "widthPx": 896,
       "heightPx": 896,
-      "bytes": 31356,
-      "sha256": "8e962dcbe63fffabca35160f8508e33de6339e8ef5fbd8ac93a5b6314606a622",
+      "bytes": 31994,
+      "sha256": "9d3bcea712895e2f5a407e6388d37148eba40193a5cab9822e780d0ecdd4634b",
       "originalSha256": "a8493c46e3271688350740240a379779bdb29eb813ddc45689286d5b7fd047b4",
       "backgroundThreshold": 246
     }
@@ -8629,12 +8629,12 @@
       "referencePriceDate": "2026-05-12"
     },
     "image": {
-      "path": "/api/catalog-images/ad0b875c4ed6081775717a5550f37a7546af95d07c8f48c636e972feaf1f18d0.webp",
+      "path": "/api/catalog-images/43ea7bdb7adcd647e0434a32ec4ef9bd5c4c3bdec3ab00caa3949e93825af17e.webp",
       "sourceUrl": "https://cdna.pcpartpicker.com/static/forever/images/product/62ef9620cb99292a8f9adf9ad72c49b3.jpg",
       "widthPx": 896,
       "heightPx": 896,
-      "bytes": 47508,
-      "sha256": "ad0b875c4ed6081775717a5550f37a7546af95d07c8f48c636e972feaf1f18d0",
+      "bytes": 49738,
+      "sha256": "43ea7bdb7adcd647e0434a32ec4ef9bd5c4c3bdec3ab00caa3949e93825af17e",
       "originalSha256": "f152ae9a0842f7eba4af760d8dfeec0d8c8560d625be441df5c71a50c52393a2",
       "backgroundThreshold": 246
     }
@@ -8660,12 +8660,12 @@
       "referencePriceDate": "2026-05-12"
     },
     "image": {
-      "path": "/api/catalog-images/6fec210802dcd6933a6e6d88f12bde1c2f0537dd5b7f34b6705f289dd40ab6e3.webp",
+      "path": "/api/catalog-images/76fa5b49018487bfd9e5b596cdf31b4dc13e46ccf541fe31605b9f7504826a1c.webp",
       "sourceUrl": "https://cdna.pcpartpicker.com/static/forever/images/product/b2412d4f6cdb883eafbc4a27afa07878.jpg",
       "widthPx": 896,
       "heightPx": 896,
-      "bytes": 32510,
-      "sha256": "6fec210802dcd6933a6e6d88f12bde1c2f0537dd5b7f34b6705f289dd40ab6e3",
+      "bytes": 33800,
+      "sha256": "76fa5b49018487bfd9e5b596cdf31b4dc13e46ccf541fe31605b9f7504826a1c",
       "originalSha256": "50a6a3ec179e0ef660dd2fadd4814e82f85104bbbc5fda6d72d3d1850dc4acde",
       "backgroundThreshold": 246
     }
@@ -8877,12 +8877,12 @@
       "referencePriceDate": "2026-05-12"
     },
     "image": {
-      "path": "/api/catalog-images/38212fd52a6bdf9b1f43ea202cf273fb776348a3e1d5df60860cdce7d633a6ea.webp",
+      "path": "/api/catalog-images/e9fca322217959a2de00142b7550bb00b24701397f54ea921ae49ceb54210ff1.webp",
       "sourceUrl": "https://cdna.pcpartpicker.com/static/forever/images/product/8b610f0ec032392a7b1007b5dbe0925d.jpg",
       "widthPx": 896,
       "heightPx": 896,
-      "bytes": 25660,
-      "sha256": "38212fd52a6bdf9b1f43ea202cf273fb776348a3e1d5df60860cdce7d633a6ea",
+      "bytes": 27344,
+      "sha256": "e9fca322217959a2de00142b7550bb00b24701397f54ea921ae49ceb54210ff1",
       "originalSha256": "044a85560db204be766d9a416f1076a52f7ac249008aa031e12ed97532b5247a",
       "backgroundThreshold": 246
     }
@@ -8970,12 +8970,12 @@
       "referencePriceDate": "2026-05-12"
     },
     "image": {
-      "path": "/api/catalog-images/5453dfdca429856a7ddd3f7ff32da9e29997473a26270bb0e70055ff1fd56a92.webp",
+      "path": "/api/catalog-images/d3e279506723a1d69beb9c240308e4a23992fadefff133861294811e8ac09cb3.webp",
       "sourceUrl": "https://cdna.pcpartpicker.com/static/forever/images/product/e66fc9e6326af9ce97e3bd50268f61a2.jpg",
       "widthPx": 896,
       "heightPx": 896,
-      "bytes": 25106,
-      "sha256": "5453dfdca429856a7ddd3f7ff32da9e29997473a26270bb0e70055ff1fd56a92",
+      "bytes": 27084,
+      "sha256": "d3e279506723a1d69beb9c240308e4a23992fadefff133861294811e8ac09cb3",
       "originalSha256": "ca7e3f54c1e57461279c47a9e3ff869d7b263301aaf3884327de91b0e0a3fc42",
       "backgroundThreshold": 246
     }
@@ -9060,12 +9060,12 @@
       "referencePriceDate": "2026-05-12"
     },
     "image": {
-      "path": "/api/catalog-images/23bd663544360f3fd5eb3d161aebc7023308495e88e6966574cb446ac3d72530.webp",
+      "path": "/api/catalog-images/62da5395aea141374791ee2d92f4672507f746832413a638abf2a75386efe39f.webp",
       "sourceUrl": "https://cdna.pcpartpicker.com/static/forever/images/product/0161407080353d18971dcccd15dc3722.jpg",
       "widthPx": 896,
       "heightPx": 896,
-      "bytes": 39690,
-      "sha256": "23bd663544360f3fd5eb3d161aebc7023308495e88e6966574cb446ac3d72530",
+      "bytes": 40548,
+      "sha256": "62da5395aea141374791ee2d92f4672507f746832413a638abf2a75386efe39f",
       "originalSha256": "b0d026bd5bc9a3bbd59852cf96272989b93e19bf6bad7e55433f50c84687abee",
       "backgroundThreshold": 246
     }
@@ -9150,12 +9150,12 @@
       "referencePriceDate": "2026-05-12"
     },
     "image": {
-      "path": "/api/catalog-images/0060c7cfb57f774b7ece2a2447f54f2eb3096550124611026cf6710caeef08d9.webp",
+      "path": "/api/catalog-images/30a15e7bc34512fef95e5d35bb651195d6b34441e5c5035a9221f55242fdfd9c.webp",
       "sourceUrl": "https://cdna.pcpartpicker.com/static/forever/images/product/67f500a12c85e2179f6cbad6cc4838cb.jpg",
       "widthPx": 896,
       "heightPx": 896,
-      "bytes": 63878,
-      "sha256": "0060c7cfb57f774b7ece2a2447f54f2eb3096550124611026cf6710caeef08d9",
+      "bytes": 64538,
+      "sha256": "30a15e7bc34512fef95e5d35bb651195d6b34441e5c5035a9221f55242fdfd9c",
       "originalSha256": "bb1b5a0b318669052c410c48a7535344afc177b30d19efa1710218545190452a",
       "backgroundThreshold": 246
     }
@@ -9180,12 +9180,12 @@
       "referencePriceDate": "2026-05-12"
     },
     "image": {
-      "path": "/api/catalog-images/6ac27158f1bb49e610a6c1a3116e454ecb6709ceb62295918a70e5cad02ea76e.webp",
+      "path": "/api/catalog-images/a10b5c5542202026349c5125afbb052ad0ca1843f430b7d9271d7c827091c915.webp",
       "sourceUrl": "https://cdna.pcpartpicker.com/static/forever/images/product/a276b7c0da9743accbc0a6e0d88732df.jpg",
       "widthPx": 896,
       "heightPx": 896,
-      "bytes": 69848,
-      "sha256": "6ac27158f1bb49e610a6c1a3116e454ecb6709ceb62295918a70e5cad02ea76e",
+      "bytes": 70318,
+      "sha256": "a10b5c5542202026349c5125afbb052ad0ca1843f430b7d9271d7c827091c915",
       "originalSha256": "0115ce72802492b62aee8912bb70eab4cc041a431a43099897a56f3fc51af887",
       "backgroundThreshold": 246
     }
@@ -9210,12 +9210,12 @@
       "referencePriceDate": "2026-05-12"
     },
     "image": {
-      "path": "/api/catalog-images/58bc8e4c3a611378db6c327e288a8c5beadd2c1e8527ead50c0b67a1a42cf29c.webp",
+      "path": "/api/catalog-images/fde1504f7011aa9f1d3020a8d0ff8c4953afa445205c588376459fb77d322787.webp",
       "sourceUrl": "https://cdna.pcpartpicker.com/static/forever/images/product/b593bb95ec0b9a1c2e4bf889f2a8dd32.jpg",
       "widthPx": 896,
       "heightPx": 896,
-      "bytes": 35384,
-      "sha256": "58bc8e4c3a611378db6c327e288a8c5beadd2c1e8527ead50c0b67a1a42cf29c",
+      "bytes": 36312,
+      "sha256": "fde1504f7011aa9f1d3020a8d0ff8c4953afa445205c588376459fb77d322787",
       "originalSha256": "c715e395794a118337a34adc0ac703e491cb65e64bbe81daa5ed6009df23613b",
       "backgroundThreshold": 246
     }
@@ -9240,12 +9240,12 @@
       "referencePriceDate": "2026-05-12"
     },
     "image": {
-      "path": "/api/catalog-images/38130990d2944c4b640424e24da29454c210dd7df289035e3482a3ad0cfdbc10.webp",
+      "path": "/api/catalog-images/2ef32c1d2c673c7a2bde54820a1ed60d928206a8ee0faadeb8b43778633d1f0c.webp",
       "sourceUrl": "https://cdna.pcpartpicker.com/static/forever/images/product/0f3e8c7fec641072601f855e0e3f8cf2.jpg",
       "widthPx": 896,
       "heightPx": 896,
-      "bytes": 41670,
-      "sha256": "38130990d2944c4b640424e24da29454c210dd7df289035e3482a3ad0cfdbc10",
+      "bytes": 43664,
+      "sha256": "2ef32c1d2c673c7a2bde54820a1ed60d928206a8ee0faadeb8b43778633d1f0c",
       "originalSha256": "4e532cddbd95906d4c0e2091d0dd8e642dd2a926d41e7a2d1936352d845e4f70",
       "backgroundThreshold": 246
     }
@@ -9300,12 +9300,12 @@
       "referencePriceDate": "2026-05-12"
     },
     "image": {
-      "path": "/api/catalog-images/98793642a10383640e362906c9b3f911b7dc31250da406d69002a1817977af9f.webp",
+      "path": "/api/catalog-images/5c011d80dd1fd27b94e9d237a47b776048711b5399bbe15b93959648e314522e.webp",
       "sourceUrl": "https://cdna.pcpartpicker.com/static/forever/images/product/4801f8a610ec271e57ce976632af40de.jpg",
       "widthPx": 896,
       "heightPx": 896,
-      "bytes": 31912,
-      "sha256": "98793642a10383640e362906c9b3f911b7dc31250da406d69002a1817977af9f",
+      "bytes": 33356,
+      "sha256": "5c011d80dd1fd27b94e9d237a47b776048711b5399bbe15b93959648e314522e",
       "originalSha256": "1a0d9a615abc20c09658daf8225244b0b52c1e0c668be85810d5d2445922a63e",
       "backgroundThreshold": 246
     }
@@ -9360,12 +9360,12 @@
       "referencePriceDate": "2026-05-12"
     },
     "image": {
-      "path": "/api/catalog-images/1aefea80c0cbeaed7dd888da074ac931c33d4488c8474cb019b00dc281ea35de.webp",
+      "path": "/api/catalog-images/b1cd7b517afb59d1709568a4df54685706299f56b48b024bed69f2204b82a6db.webp",
       "sourceUrl": "https://cdna.pcpartpicker.com/static/forever/images/product/fdfa1b89cb54fb91483ca1fbc6b57f3f.jpg",
       "widthPx": 896,
       "heightPx": 896,
-      "bytes": 57940,
-      "sha256": "1aefea80c0cbeaed7dd888da074ac931c33d4488c8474cb019b00dc281ea35de",
+      "bytes": 59016,
+      "sha256": "b1cd7b517afb59d1709568a4df54685706299f56b48b024bed69f2204b82a6db",
       "originalSha256": "10d8559a893d731ffce883e91f65caf6098bfa1fe1ea0d407fe58008feee5a13",
       "backgroundThreshold": 246
     }
@@ -9420,12 +9420,12 @@
       "referencePriceDate": "2026-05-12"
     },
     "image": {
-      "path": "/api/catalog-images/f6ad960dd92249ebe0238513cb9a2686a4cdecc4d4519e233f256093ee58b754.webp",
+      "path": "/api/catalog-images/148342b426ad1c5dda2df02721b72a7f6fb52f0f1bade4ced712c42abe949c76.webp",
       "sourceUrl": "https://cdna.pcpartpicker.com/static/forever/images/product/119d0908566b15ced62e41f53a108469.jpg",
       "widthPx": 896,
       "heightPx": 896,
-      "bytes": 72326,
-      "sha256": "f6ad960dd92249ebe0238513cb9a2686a4cdecc4d4519e233f256093ee58b754",
+      "bytes": 74096,
+      "sha256": "148342b426ad1c5dda2df02721b72a7f6fb52f0f1bade4ced712c42abe949c76",
       "originalSha256": "912b737cd29c3244bc4c3a12ab86654f69d866552c8fb9754d34d1bd3ac896a3",
       "backgroundThreshold": 246
     }
@@ -9450,12 +9450,12 @@
       "referencePriceDate": "2026-05-12"
     },
     "image": {
-      "path": "/api/catalog-images/f5d68b5f607abfb2cc79f9c5c11996cf0a77bd206c3d034e2327f385ad92e047.webp",
+      "path": "/api/catalog-images/aa1593838f60ed5aed94885367171433a3c4f18a268effdf9a755c6344435127.webp",
       "sourceUrl": "https://cdna.pcpartpicker.com/static/forever/images/product/23a1e1dd2f60fa785cdb2997371feabf.jpg",
       "widthPx": 896,
       "heightPx": 896,
-      "bytes": 47484,
-      "sha256": "f5d68b5f607abfb2cc79f9c5c11996cf0a77bd206c3d034e2327f385ad92e047",
+      "bytes": 49398,
+      "sha256": "aa1593838f60ed5aed94885367171433a3c4f18a268effdf9a755c6344435127",
       "originalSha256": "2c241ee4721908741d25aa11ed2e8ca431cfa43441a784fbcd078894ddd88e48",
       "backgroundThreshold": 246
     }
@@ -9480,12 +9480,12 @@
       "referencePriceDate": "2026-05-12"
     },
     "image": {
-      "path": "/api/catalog-images/a350a729ed549151026e6e51ee20ffebbf9f2995ccc4d8c2dd14d68ca3828836.webp",
+      "path": "/api/catalog-images/3612c66b0e89a7bcf202f889f98dd45853713baeb37634fd0346735592ad2b8e.webp",
       "sourceUrl": "https://cdna.pcpartpicker.com/static/forever/images/product/772cce097c55469671a0d75ea4aca83a.jpg",
       "widthPx": 896,
       "heightPx": 896,
-      "bytes": 107332,
-      "sha256": "a350a729ed549151026e6e51ee20ffebbf9f2995ccc4d8c2dd14d68ca3828836",
+      "bytes": 105750,
+      "sha256": "3612c66b0e89a7bcf202f889f98dd45853713baeb37634fd0346735592ad2b8e",
       "originalSha256": "be2d43c77c984df55d6174e436428bbbd9187911a76f96737558ab2228b013da",
       "backgroundThreshold": 246
     }
@@ -9510,12 +9510,12 @@
       "referencePriceDate": "2026-05-12"
     },
     "image": {
-      "path": "/api/catalog-images/529cb75290313d122fa61e9343024fb4b6da09fa2290647668236f87c5938bc5.webp",
+      "path": "/api/catalog-images/4a85b6c475c0500d29402766157adf51dd78d32d7ec55ccf0cd66f82dd48bbb2.webp",
       "sourceUrl": "https://cdna.pcpartpicker.com/static/forever/images/product/cd30fd761012460241548ac2a5a9f8a4.jpg",
       "widthPx": 896,
       "heightPx": 896,
-      "bytes": 60954,
-      "sha256": "529cb75290313d122fa61e9343024fb4b6da09fa2290647668236f87c5938bc5",
+      "bytes": 64784,
+      "sha256": "4a85b6c475c0500d29402766157adf51dd78d32d7ec55ccf0cd66f82dd48bbb2",
       "originalSha256": "ef8571bd54204035c80710b95fef3568147eb897be5e61abfc06abb0d85051d3",
       "backgroundThreshold": 246
     }
@@ -9540,12 +9540,12 @@
       "referencePriceDate": "2026-05-12"
     },
     "image": {
-      "path": "/api/catalog-images/a470e5bd5b6efb8635f742ca80f16c9b063a50f2138ae06391d72a3aa13afe47.webp",
+      "path": "/api/catalog-images/492c7f5db1064091196b4e233f949ca9973872a37d2af6b396a93a8e8330a3c9.webp",
       "sourceUrl": "https://cdna.pcpartpicker.com/static/forever/images/product/9d924ea894f7a9c206bb6cd8c71a4ced.jpg",
       "widthPx": 896,
       "heightPx": 896,
-      "bytes": 46502,
-      "sha256": "a470e5bd5b6efb8635f742ca80f16c9b063a50f2138ae06391d72a3aa13afe47",
+      "bytes": 47500,
+      "sha256": "492c7f5db1064091196b4e233f949ca9973872a37d2af6b396a93a8e8330a3c9",
       "originalSha256": "b946a904f61bcf740c1eccf633157dc81625daa8915f2530489c6c9131c3664c",
       "backgroundThreshold": 246
     }
@@ -9630,12 +9630,12 @@
       "referencePriceDate": "2026-05-12"
     },
     "image": {
-      "path": "/api/catalog-images/e44e0689e326804832d6b28fbdaafdfff562fe50a9a05a8bfa7cc72f951b1955.webp",
+      "path": "/api/catalog-images/700537200231b56c03c86c35911f321831b54d65cb2afeb6a6aefdcc54cdf390.webp",
       "sourceUrl": "https://cdna.pcpartpicker.com/static/forever/images/product/7a8d66854d65f497aca573e84772d861.jpg",
       "widthPx": 896,
       "heightPx": 896,
-      "bytes": 80834,
-      "sha256": "e44e0689e326804832d6b28fbdaafdfff562fe50a9a05a8bfa7cc72f951b1955",
+      "bytes": 82718,
+      "sha256": "700537200231b56c03c86c35911f321831b54d65cb2afeb6a6aefdcc54cdf390",
       "originalSha256": "0ae48ad8238f340b29a3ff1a703e7b6cedb0dd09b6dfceb509f11cf5f1b43dfc",
       "backgroundThreshold": 246
     }
@@ -9660,12 +9660,12 @@
       "referencePriceDate": "2026-05-12"
     },
     "image": {
-      "path": "/api/catalog-images/cedf7db47b8f964ef72201afebf0b29fb4ec139e66d327efab184be3470bb7bc.webp",
+      "path": "/api/catalog-images/531fe439ef410449b43850241918fe67d355fc88fe182a6ecfdd748dd1ca0fd2.webp",
       "sourceUrl": "https://cdna.pcpartpicker.com/static/forever/images/product/d3d588536b23037ec14a155a67de9e4a.jpg",
       "widthPx": 896,
       "heightPx": 896,
-      "bytes": 52296,
-      "sha256": "cedf7db47b8f964ef72201afebf0b29fb4ec139e66d327efab184be3470bb7bc",
+      "bytes": 55448,
+      "sha256": "531fe439ef410449b43850241918fe67d355fc88fe182a6ecfdd748dd1ca0fd2",
       "originalSha256": "802139b1ac2c573ba9bdc1aec1856edbe967751626b86561cb23598d2b4e02d4",
       "backgroundThreshold": 246
     }
@@ -9690,12 +9690,12 @@
       "referencePriceDate": "2026-05-12"
     },
     "image": {
-      "path": "/api/catalog-images/47282fda2bae964793d4c07be1cbbb6bf1d439c879402d817e10a58cf8b57803.webp",
+      "path": "/api/catalog-images/5de26de9de69da40b63abcabc4a312abff9410b0bb72bd600b12029fe212c324.webp",
       "sourceUrl": "https://cdna.pcpartpicker.com/static/forever/images/product/a6cfb4e58daecb7b49fb19b0f5268a56.jpg",
       "widthPx": 896,
       "heightPx": 896,
-      "bytes": 66052,
-      "sha256": "47282fda2bae964793d4c07be1cbbb6bf1d439c879402d817e10a58cf8b57803",
+      "bytes": 68120,
+      "sha256": "5de26de9de69da40b63abcabc4a312abff9410b0bb72bd600b12029fe212c324",
       "originalSha256": "c8cd5611f1bc029620f5b0cb4889bed9443f455c0c79ce2c196bd40e41cb3923",
       "backgroundThreshold": 246
     }
@@ -9750,12 +9750,12 @@
       "referencePriceDate": "2026-05-12"
     },
     "image": {
-      "path": "/api/catalog-images/398afdce5ae389fda4c7e65ae490a2197cdfaf26ac3c8323ba0808b717f7ea89.webp",
+      "path": "/api/catalog-images/aa58389fb1968ca8978c732686409814f8f4f4506c52165b4c42efe3c762df62.webp",
       "sourceUrl": "https://cdna.pcpartpicker.com/static/forever/images/product/cd60fa832766b1f16ca684bcd7c10e4f.jpg",
       "widthPx": 896,
       "heightPx": 896,
-      "bytes": 47074,
-      "sha256": "398afdce5ae389fda4c7e65ae490a2197cdfaf26ac3c8323ba0808b717f7ea89",
+      "bytes": 49986,
+      "sha256": "aa58389fb1968ca8978c732686409814f8f4f4506c52165b4c42efe3c762df62",
       "originalSha256": "42c81c3df31cf3b3f8ae4c1d0e0ebaf484f820e8ef82121ad0635302f709d6cc",
       "backgroundThreshold": 246
     }
@@ -9780,12 +9780,12 @@
       "referencePriceDate": "2026-05-12"
     },
     "image": {
-      "path": "/api/catalog-images/5234584ba0ab041b0eb9d184f7386901f1d8ee1ea98abc4e54c3987d99308ec1.webp",
+      "path": "/api/catalog-images/25f83039120af87046c204326977c6885828c697c8ee353624ae8180e2fea003.webp",
       "sourceUrl": "https://cdna.pcpartpicker.com/static/forever/images/product/4438465b282a947c070b4758cdccfdd5.jpg",
       "widthPx": 896,
       "heightPx": 896,
-      "bytes": 58720,
-      "sha256": "5234584ba0ab041b0eb9d184f7386901f1d8ee1ea98abc4e54c3987d99308ec1",
+      "bytes": 61546,
+      "sha256": "25f83039120af87046c204326977c6885828c697c8ee353624ae8180e2fea003",
       "originalSha256": "772d2bde29461f036235a8bea701803da7666f977f1238f4a8ba1a18a7fb77b5",
       "backgroundThreshold": 246
     }
@@ -9810,12 +9810,12 @@
       "referencePriceDate": "2026-05-12"
     },
     "image": {
-      "path": "/api/catalog-images/1763e6f7d2245875e09dbf08bbf35baf5c685a79edcfec8ccb8012ff95e4ca6c.webp",
+      "path": "/api/catalog-images/9e8865b0b48ef0d83b6e3e518eb2504a99ae990a6907134d71d98b393d736e8a.webp",
       "sourceUrl": "https://cdna.pcpartpicker.com/static/forever/images/product/b54895bd324afb3600e0e08af7253aae.jpg",
       "widthPx": 896,
       "heightPx": 896,
-      "bytes": 87022,
-      "sha256": "1763e6f7d2245875e09dbf08bbf35baf5c685a79edcfec8ccb8012ff95e4ca6c",
+      "bytes": 84860,
+      "sha256": "9e8865b0b48ef0d83b6e3e518eb2504a99ae990a6907134d71d98b393d736e8a",
       "originalSha256": "c8ba689a283e6b84f7c6682db4c0af5e1be9dc660d07497769d41a0ecb3250fb",
       "backgroundThreshold": 246
     }
@@ -9870,12 +9870,12 @@
       "referencePriceDate": "2026-05-12"
     },
     "image": {
-      "path": "/api/catalog-images/cb465eaa770392765ae2f3ac62a9e19c825b1a7019018d00403d3e3d94c130d9.webp",
+      "path": "/api/catalog-images/5df6d880f5f91b2584b5af2e8f60a59111a7d920f56bf9909b4721a656cf5ba7.webp",
       "sourceUrl": "https://cdna.pcpartpicker.com/static/forever/images/product/7760e2607e7488a74486e8de8d3162b5.jpg",
       "widthPx": 896,
       "heightPx": 896,
-      "bytes": 102898,
-      "sha256": "cb465eaa770392765ae2f3ac62a9e19c825b1a7019018d00403d3e3d94c130d9",
+      "bytes": 102202,
+      "sha256": "5df6d880f5f91b2584b5af2e8f60a59111a7d920f56bf9909b4721a656cf5ba7",
       "originalSha256": "b55cc361e02b3c7dcf558dce6af134935486aa4f8bd2485f7eca68f00926aba1",
       "backgroundThreshold": 246
     }
@@ -9990,12 +9990,12 @@
       "referencePriceDate": "2026-05-12"
     },
     "image": {
-      "path": "/api/catalog-images/8ac17ac4fc1bc8193d4c570490eba39bed1b79c10ca400b0818f2a971afe08ba.webp",
+      "path": "/api/catalog-images/5b2f7bac07c9b42bd8b3bb36872b13c854a3c344553c86fede8a7ba7d818bc0f.webp",
       "sourceUrl": "https://cdna.pcpartpicker.com/static/forever/images/product/932e869ee03855291c9d97907dd1832d.jpg",
       "widthPx": 896,
       "heightPx": 896,
-      "bytes": 84408,
-      "sha256": "8ac17ac4fc1bc8193d4c570490eba39bed1b79c10ca400b0818f2a971afe08ba",
+      "bytes": 83592,
+      "sha256": "5b2f7bac07c9b42bd8b3bb36872b13c854a3c344553c86fede8a7ba7d818bc0f",
       "originalSha256": "cd89c2b96540ee80de622e38d192487283f787c505dec0a0ab4ee3f41cd8f1d3",
       "backgroundThreshold": 246
     }
@@ -10020,12 +10020,12 @@
       "referencePriceDate": "2026-05-12"
     },
     "image": {
-      "path": "/api/catalog-images/26f2e7011c7f0181d4ba3e1c85ec47b4702ff6b48bd87d1025f3b5c7ddf2f556.webp",
+      "path": "/api/catalog-images/77c9360c026e0340d81eac54c0c0ba8b00457181086eb09f817efa648e69d0cd.webp",
       "sourceUrl": "https://cdna.pcpartpicker.com/static/forever/images/product/f3a93efd23ff104cce5d6916a00d547e.jpg",
       "widthPx": 896,
       "heightPx": 896,
-      "bytes": 108930,
-      "sha256": "26f2e7011c7f0181d4ba3e1c85ec47b4702ff6b48bd87d1025f3b5c7ddf2f556",
+      "bytes": 108010,
+      "sha256": "77c9360c026e0340d81eac54c0c0ba8b00457181086eb09f817efa648e69d0cd",
       "originalSha256": "4361bdb6b4ef76ba537b7d98b8ebd33c4568d3a8bcdbf62a5b16fc5c5a8dbcde",
       "backgroundThreshold": 246
     }
@@ -10050,12 +10050,12 @@
       "referencePriceDate": "2026-05-12"
     },
     "image": {
-      "path": "/api/catalog-images/5192763bd66795b6d828da07180ec97fb4ebfe96d6b669dae4e6a8541e0e9c85.webp",
+      "path": "/api/catalog-images/48635537c380d944c09b5f7b10c7abcddc4c12351a03eebd37aed8fc483e51b1.webp",
       "sourceUrl": "https://cdna.pcpartpicker.com/static/forever/images/product/4255608ed3c98ddaaf0dc26bc7d2c982.jpg",
       "widthPx": 896,
       "heightPx": 896,
-      "bytes": 103598,
-      "sha256": "5192763bd66795b6d828da07180ec97fb4ebfe96d6b669dae4e6a8541e0e9c85",
+      "bytes": 101210,
+      "sha256": "48635537c380d944c09b5f7b10c7abcddc4c12351a03eebd37aed8fc483e51b1",
       "originalSha256": "5ec8115e47c26200c46663500a178f8c9049a83969e80b44999f2bfb05ea21a1",
       "backgroundThreshold": 246
     }
@@ -10140,12 +10140,12 @@
       "referencePriceDate": "2026-05-12"
     },
     "image": {
-      "path": "/api/catalog-images/0f51cd3ecd8b0662f3fdc8f770fc97a3fca57ddc8ec683fd7c3e3617c2c2166e.webp",
+      "path": "/api/catalog-images/314ecc080a1a06b1749ffeba36034d015bb71d1931c9ab9047377f22962580bb.webp",
       "sourceUrl": "https://cdna.pcpartpicker.com/static/forever/images/product/bb4fb586eae43c6dd135c6a5b97ddb52.jpg",
       "widthPx": 896,
       "heightPx": 896,
-      "bytes": 35380,
-      "sha256": "0f51cd3ecd8b0662f3fdc8f770fc97a3fca57ddc8ec683fd7c3e3617c2c2166e",
+      "bytes": 37828,
+      "sha256": "314ecc080a1a06b1749ffeba36034d015bb71d1931c9ab9047377f22962580bb",
       "originalSha256": "c7e8225c05dfacb55bc1f288d33ef8b199da08370230348b8ad59593ecc22e10",
       "backgroundThreshold": 246
     }
@@ -10170,12 +10170,12 @@
       "referencePriceDate": "2026-05-12"
     },
     "image": {
-      "path": "/api/catalog-images/2e42a20bc0e6f529a4b00dc83ee9fa699a75ce9de72b769c9879ddf71e37dcf5.webp",
+      "path": "/api/catalog-images/5e5669e8593e8056221970047435fdf4fa7efd1a8f3cac07d9bbdb9dd3c3eced.webp",
       "sourceUrl": "https://cdna.pcpartpicker.com/static/forever/images/product/d07f7f24d04083a57ef41d3130cbd992.jpg",
       "widthPx": 896,
       "heightPx": 896,
-      "bytes": 75094,
-      "sha256": "2e42a20bc0e6f529a4b00dc83ee9fa699a75ce9de72b769c9879ddf71e37dcf5",
+      "bytes": 74678,
+      "sha256": "5e5669e8593e8056221970047435fdf4fa7efd1a8f3cac07d9bbdb9dd3c3eced",
       "originalSha256": "f032ca522eb1eed503111f0977e0af3651c56c6c679aebbd30bfde409de74bb0",
       "backgroundThreshold": 246
     }
@@ -10200,12 +10200,12 @@
       "referencePriceDate": "2026-05-12"
     },
     "image": {
-      "path": "/api/catalog-images/09cf0980ecc55f2f138295deb3e8a337370955714fb86ded6e94ea0e827d4ad4.webp",
+      "path": "/api/catalog-images/e8a369254011930b9143e6d63178e1dfa517f7fe55b3021675aada0691da704e.webp",
       "sourceUrl": "https://cdna.pcpartpicker.com/static/forever/images/product/c1c0551489e7f81cd521f6bfc7dac233.jpg",
       "widthPx": 896,
       "heightPx": 896,
-      "bytes": 21532,
-      "sha256": "09cf0980ecc55f2f138295deb3e8a337370955714fb86ded6e94ea0e827d4ad4",
+      "bytes": 22502,
+      "sha256": "e8a369254011930b9143e6d63178e1dfa517f7fe55b3021675aada0691da704e",
       "originalSha256": "968ccd05eea7aeb90487baf5a58745794fa1c7b3d5afd6c9788823b389f47769",
       "backgroundThreshold": 246
     }
@@ -10230,12 +10230,12 @@
       "referencePriceDate": "2026-05-12"
     },
     "image": {
-      "path": "/api/catalog-images/4f2d4d54c63bf2bfd776f30891cbbd4577788a598a94fcbf32d4c321ac64ec02.webp",
+      "path": "/api/catalog-images/245712487665622c94ed4d29b0aabf5c3eb220e6aad74a668a88ce5c2d36357f.webp",
       "sourceUrl": "https://cdna.pcpartpicker.com/static/forever/images/product/f016a332e2c52da6b3bc42013e651566.jpg",
       "widthPx": 896,
       "heightPx": 896,
-      "bytes": 47048,
-      "sha256": "4f2d4d54c63bf2bfd776f30891cbbd4577788a598a94fcbf32d4c321ac64ec02",
+      "bytes": 48522,
+      "sha256": "245712487665622c94ed4d29b0aabf5c3eb220e6aad74a668a88ce5c2d36357f",
       "originalSha256": "ae46dd2dc757f29c6b987cec23154d7cb1064957d50ce0a76a7478861cbcf766",
       "backgroundThreshold": 246
     }
@@ -10290,12 +10290,12 @@
       "referencePriceDate": "2026-05-12"
     },
     "image": {
-      "path": "/api/catalog-images/39c7fefdbb86eb522ace8088f846c01ee75da2b96647f344f42845fe3deb2a64.webp",
+      "path": "/api/catalog-images/e9ff9d665169b4168a685839c8a9460671fb5ab06be234d2769a304c697927a6.webp",
       "sourceUrl": "https://cdna.pcpartpicker.com/static/forever/images/product/94f5fe9dfa12cf9590ae428b8ba3da53.jpg",
       "widthPx": 896,
       "heightPx": 896,
-      "bytes": 38206,
-      "sha256": "39c7fefdbb86eb522ace8088f846c01ee75da2b96647f344f42845fe3deb2a64",
+      "bytes": 41046,
+      "sha256": "e9ff9d665169b4168a685839c8a9460671fb5ab06be234d2769a304c697927a6",
       "originalSha256": "f5464af6caa4a6c6a6ec69ef4eda9598f29363d189940807944b8ef8329e2848",
       "backgroundThreshold": 246
     }
@@ -10350,12 +10350,12 @@
       "referencePriceDate": "2026-05-12"
     },
     "image": {
-      "path": "/api/catalog-images/b937cd0e299979da157320929ea42b8818f699f092081e7f4f410784da8d40e2.webp",
+      "path": "/api/catalog-images/4710387294bef5b93bfebc1d5d6d3b5bd77b46c3d8037767eb7f31d073444bdb.webp",
       "sourceUrl": "https://cdna.pcpartpicker.com/static/forever/images/product/d85af27e38505651d2ad048fb72ee1fa.jpg",
       "widthPx": 896,
       "heightPx": 896,
-      "bytes": 45702,
-      "sha256": "b937cd0e299979da157320929ea42b8818f699f092081e7f4f410784da8d40e2",
+      "bytes": 47112,
+      "sha256": "4710387294bef5b93bfebc1d5d6d3b5bd77b46c3d8037767eb7f31d073444bdb",
       "originalSha256": "ef35c8be750b34d0ee85fddebd73303780de05c280d21943cc2b970fb254d01d",
       "backgroundThreshold": 246
     }
@@ -10380,12 +10380,12 @@
       "referencePriceDate": "2026-05-12"
     },
     "image": {
-      "path": "/api/catalog-images/040ea8db8cf7a6ca55a0767daa1b4842498f45c85a36c4adec805ed0508a4ddb.webp",
+      "path": "/api/catalog-images/62e48d3ffc8d33b3ba537b75050362c5d20911b49191da8cb740a25bec4eaf5e.webp",
       "sourceUrl": "https://cdna.pcpartpicker.com/static/forever/images/product/a3192df075922ee3bd6fe1e04301b624.jpg",
       "widthPx": 896,
       "heightPx": 896,
-      "bytes": 32716,
-      "sha256": "040ea8db8cf7a6ca55a0767daa1b4842498f45c85a36c4adec805ed0508a4ddb",
+      "bytes": 34740,
+      "sha256": "62e48d3ffc8d33b3ba537b75050362c5d20911b49191da8cb740a25bec4eaf5e",
       "originalSha256": "5f9cf4a14a305d546282db94732af5e69dac4fe5aad05d4095c9779b9082e7c6",
       "backgroundThreshold": 246
     }
@@ -10410,12 +10410,12 @@
       "referencePriceDate": "2026-05-12"
     },
     "image": {
-      "path": "/api/catalog-images/65c16dc3e471b0eea7b005c33a30464c2b0a0f5d992f678391a40cf493321866.webp",
+      "path": "/api/catalog-images/781b8c1ed331a6720b0950df2a07421efaada971e4526bb6d1f2f6e395c8e954.webp",
       "sourceUrl": "https://cdna.pcpartpicker.com/static/forever/images/product/a9f549d5905f54cf6f3e43c9a38643d5.jpg",
       "widthPx": 896,
       "heightPx": 896,
-      "bytes": 42270,
-      "sha256": "65c16dc3e471b0eea7b005c33a30464c2b0a0f5d992f678391a40cf493321866",
+      "bytes": 43442,
+      "sha256": "781b8c1ed331a6720b0950df2a07421efaada971e4526bb6d1f2f6e395c8e954",
       "originalSha256": "f039884671908298cf7ed930c5f963b2414f3e1c394fd98387dcf89a12892c40",
       "backgroundThreshold": 246
     }
@@ -10530,12 +10530,12 @@
       "referencePriceDate": "2026-05-12"
     },
     "image": {
-      "path": "/api/catalog-images/90e9288c55e383dbf5bbbe561e049dd10d499b4820daf89b54b04f18a0fe7a1a.webp",
+      "path": "/api/catalog-images/7fbed5b2c208610311a40932b1c203a52ace53f8c306fc7e0b5efa84c6b3789c.webp",
       "sourceUrl": "https://cdna.pcpartpicker.com/static/forever/images/product/448885cffd9a078d3cd0a6c8aa2305e6.jpg",
       "widthPx": 896,
       "heightPx": 896,
-      "bytes": 53896,
-      "sha256": "90e9288c55e383dbf5bbbe561e049dd10d499b4820daf89b54b04f18a0fe7a1a",
+      "bytes": 55672,
+      "sha256": "7fbed5b2c208610311a40932b1c203a52ace53f8c306fc7e0b5efa84c6b3789c",
       "originalSha256": "2d00a57c7a91a31a119510a57bd63cefe88c291ef4942fd5baa1829fa5fda311",
       "backgroundThreshold": 246
     }
@@ -10560,12 +10560,12 @@
       "referencePriceDate": "2026-05-12"
     },
     "image": {
-      "path": "/api/catalog-images/2748ed8519834de0664408f2e8e0033cd11ec274110d60973e5e6777c840f5ae.webp",
+      "path": "/api/catalog-images/f4fcda83d31186c7d55e2c80c184383493cef6a1d6d5a28d3c0a3ae8c709f0a6.webp",
       "sourceUrl": "https://cdna.pcpartpicker.com/static/forever/images/product/2fe4d7973d88d4a9d1c19f5fa3b767ca.jpg",
       "widthPx": 896,
       "heightPx": 896,
-      "bytes": 37990,
-      "sha256": "2748ed8519834de0664408f2e8e0033cd11ec274110d60973e5e6777c840f5ae",
+      "bytes": 40560,
+      "sha256": "f4fcda83d31186c7d55e2c80c184383493cef6a1d6d5a28d3c0a3ae8c709f0a6",
       "originalSha256": "2277dee0a853657af11511fe4cfbec2aede95e04adf32bb378f36843cb637814",
       "backgroundThreshold": 246
     }
@@ -10590,12 +10590,12 @@
       "referencePriceDate": "2026-05-12"
     },
     "image": {
-      "path": "/api/catalog-images/807b2602e7f53523feaf00eac1759f02277532650bf562c22dc81c6d1c933a5d.webp",
+      "path": "/api/catalog-images/6634fdbd557b2697fda5805443beec47e7220ec1c1009d02bd28fc3ca63bd2ed.webp",
       "sourceUrl": "https://cdna.pcpartpicker.com/static/forever/images/product/adc50b2db9f548ed8e1fefbdbdc80709.jpg",
       "widthPx": 896,
       "heightPx": 896,
-      "bytes": 62364,
-      "sha256": "807b2602e7f53523feaf00eac1759f02277532650bf562c22dc81c6d1c933a5d",
+      "bytes": 64366,
+      "sha256": "6634fdbd557b2697fda5805443beec47e7220ec1c1009d02bd28fc3ca63bd2ed",
       "originalSha256": "bde5ef487a30374e2914e2b2718419624ca28ca77f6ad28360e369f8d2fa5579",
       "backgroundThreshold": 246
     }
@@ -10742,12 +10742,12 @@
       "referencePriceDate": "2026-05-12"
     },
     "image": {
-      "path": "/api/catalog-images/70c5ff08120180a0c8b3e5d0f3fba5149a54ce42e5743bfefd81b392f5e8f8bc.webp",
+      "path": "/api/catalog-images/3f46a4d3e5aa735e5b33cf38a6a24fd4f3ad411a643ce6ae430277a6ce72de5e.webp",
       "sourceUrl": "https://cdna.pcpartpicker.com/static/forever/images/product/0dd4e1eecc238b78a3b4abfa14af9d50.jpg",
       "widthPx": 896,
       "heightPx": 896,
-      "bytes": 51178,
-      "sha256": "70c5ff08120180a0c8b3e5d0f3fba5149a54ce42e5743bfefd81b392f5e8f8bc",
+      "bytes": 50756,
+      "sha256": "3f46a4d3e5aa735e5b33cf38a6a24fd4f3ad411a643ce6ae430277a6ce72de5e",
       "originalSha256": "86e87cd417bb156b554375573b2ace4c3438c11addd30e993a2a338ea93a6cbd",
       "backgroundThreshold": 246
     }
@@ -10774,12 +10774,12 @@
       "referencePriceDate": "2026-05-12"
     },
     "image": {
-      "path": "/api/catalog-images/77883aef5f72c124a78d3e2a2fcda700a133d20d8432843a9f002fa4b763b6d3.webp",
+      "path": "/api/catalog-images/6a6cd7a13c40a9be182deade53296182613c32284f8f3d7400f617f1205fc670.webp",
       "sourceUrl": "https://cdna.pcpartpicker.com/static/forever/images/product/e297517330e5a91ec38e95b9377df1a0.jpg",
       "widthPx": 896,
       "heightPx": 896,
-      "bytes": 55140,
-      "sha256": "77883aef5f72c124a78d3e2a2fcda700a133d20d8432843a9f002fa4b763b6d3",
+      "bytes": 53864,
+      "sha256": "6a6cd7a13c40a9be182deade53296182613c32284f8f3d7400f617f1205fc670",
       "originalSha256": "5c1cc1474a2a0fb3d8b1306c481f74b33798dea410a85e2c1ea4c7eefda80939",
       "backgroundThreshold": 246
     }
@@ -10806,12 +10806,12 @@
       "referencePriceDate": "2026-05-12"
     },
     "image": {
-      "path": "/api/catalog-images/d23d1e9869f0e0703c359755bdeb6427485c60a5ee4d699703b4c2b0c20ea8b7.webp",
+      "path": "/api/catalog-images/a5cfa3ee02f056da635802f219ba7e5f81a8d6db7e18d915c475dc304c31eaeb.webp",
       "sourceUrl": "https://cdna.pcpartpicker.com/static/forever/images/product/016556184725a9604ae50e789f12b12c.jpg",
       "widthPx": 896,
       "heightPx": 896,
-      "bytes": 56508,
-      "sha256": "d23d1e9869f0e0703c359755bdeb6427485c60a5ee4d699703b4c2b0c20ea8b7",
+      "bytes": 55098,
+      "sha256": "a5cfa3ee02f056da635802f219ba7e5f81a8d6db7e18d915c475dc304c31eaeb",
       "originalSha256": "14c8efb5ba2011b53186b5e461ed34bbca8b7055b47a9dab8c21ac6d3e010d5c",
       "backgroundThreshold": 246
     }
@@ -10838,12 +10838,12 @@
       "referencePriceDate": "2026-05-12"
     },
     "image": {
-      "path": "/api/catalog-images/f58b1eea583a795b67317cfa7d7e1ab2ac003fbf5a11c77f7cf77385166d8e9e.webp",
+      "path": "/api/catalog-images/b419b9e7d12ba00a4e2363a65c5a696afe86ef571f4efece0e91d898e4350e2f.webp",
       "sourceUrl": "https://cdna.pcpartpicker.com/static/forever/images/product/933b1005478f139d7caf504efce06dad.jpg",
       "widthPx": 896,
       "heightPx": 896,
-      "bytes": 95892,
-      "sha256": "f58b1eea583a795b67317cfa7d7e1ab2ac003fbf5a11c77f7cf77385166d8e9e",
+      "bytes": 98754,
+      "sha256": "b419b9e7d12ba00a4e2363a65c5a696afe86ef571f4efece0e91d898e4350e2f",
       "originalSha256": "80fe1f0010cdb4b905d4734a7919f4718a58e1d1ba03e69ef8b09503af339d94",
       "backgroundThreshold": 246
     }
@@ -10870,12 +10870,12 @@
       "referencePriceDate": "2026-05-12"
     },
     "image": {
-      "path": "/api/catalog-images/8b93da766e615b79a886164866a6d2a6d3915ee19cc6a6ebc38b88d52df79062.webp",
+      "path": "/api/catalog-images/df334ba3ebb4048aba1bf2e51e8e1455355629370ee38a8663fc49ef0cc69b74.webp",
       "sourceUrl": "https://cdna.pcpartpicker.com/static/forever/images/product/0e997c3c3c311e827733420a531bf5c9.jpg",
       "widthPx": 896,
       "heightPx": 896,
-      "bytes": 68520,
-      "sha256": "8b93da766e615b79a886164866a6d2a6d3915ee19cc6a6ebc38b88d52df79062",
+      "bytes": 69780,
+      "sha256": "df334ba3ebb4048aba1bf2e51e8e1455355629370ee38a8663fc49ef0cc69b74",
       "originalSha256": "bae869296c564fd07cf56fe0596d213749f11f1ad021a8d6afb9f881ef41997f",
       "backgroundThreshold": 246
     }
@@ -10902,12 +10902,12 @@
       "referencePriceDate": "2026-05-12"
     },
     "image": {
-      "path": "/api/catalog-images/7862b4225bddd465a1cb1ec9f687fd7994d4f83fbd78fa44a7374c3088a8252a.webp",
+      "path": "/api/catalog-images/9a981041a36bc471a0bf1e4f7ec9466c8f80a6d02c8e5309f920ec7a49acdee5.webp",
       "sourceUrl": "https://cdna.pcpartpicker.com/static/forever/images/product/dd8adf5a0ffce11e405d510361739c69.jpg",
       "widthPx": 896,
       "heightPx": 896,
-      "bytes": 62078,
-      "sha256": "7862b4225bddd465a1cb1ec9f687fd7994d4f83fbd78fa44a7374c3088a8252a",
+      "bytes": 64108,
+      "sha256": "9a981041a36bc471a0bf1e4f7ec9466c8f80a6d02c8e5309f920ec7a49acdee5",
       "originalSha256": "f4a720600e4903b1a962981584d0b3ec287f7b90eb766d701568929d8c9a0660",
       "backgroundThreshold": 246
     }
@@ -10966,12 +10966,12 @@
       "referencePriceDate": "2026-05-12"
     },
     "image": {
-      "path": "/api/catalog-images/0099e7c3fab003c4e9ad6d15573fb8a3cf3ba0cd5c86d1f69c148012ccd259ce.webp",
+      "path": "/api/catalog-images/190aa6a3939d8dae50861ea47d1d35c80518e190bbd84ef56efc7f3abbd03339.webp",
       "sourceUrl": "https://cdna.pcpartpicker.com/static/forever/images/product/d2004ac108e7a38a6b45f549ff3f5a55.jpg",
       "widthPx": 896,
       "heightPx": 896,
-      "bytes": 68852,
-      "sha256": "0099e7c3fab003c4e9ad6d15573fb8a3cf3ba0cd5c86d1f69c148012ccd259ce",
+      "bytes": 69944,
+      "sha256": "190aa6a3939d8dae50861ea47d1d35c80518e190bbd84ef56efc7f3abbd03339",
       "originalSha256": "32d0fa2fac21925e83bc3d4b8e1cd888eb59b31cc5a4cb5f5e828a06006b39cc",
       "backgroundThreshold": 246
     }
@@ -11062,12 +11062,12 @@
       "referencePriceDate": "2026-05-12"
     },
     "image": {
-      "path": "/api/catalog-images/b7bc31b81198b3c293af7f652cce31297d9c62c4a8f3754cc2be59a5e7cd6a09.webp",
+      "path": "/api/catalog-images/9dec9f35df0437ca7753f9f7e5b029bda43b25ad4beb0fc2411867ff79791f0a.webp",
       "sourceUrl": "https://cdna.pcpartpicker.com/static/forever/images/product/3148f884b77b2d7abee3a3e0ad72cf73.jpg",
       "widthPx": 896,
       "heightPx": 896,
-      "bytes": 70654,
-      "sha256": "b7bc31b81198b3c293af7f652cce31297d9c62c4a8f3754cc2be59a5e7cd6a09",
+      "bytes": 72182,
+      "sha256": "9dec9f35df0437ca7753f9f7e5b029bda43b25ad4beb0fc2411867ff79791f0a",
       "originalSha256": "9d5ab4c5153fffb2f71c6ec93a1fec87481997607615ff9b8b216036f5eaeda5",
       "backgroundThreshold": 246
     }
@@ -11094,12 +11094,12 @@
       "referencePriceDate": "2026-05-12"
     },
     "image": {
-      "path": "/api/catalog-images/81ddad58bba01c3b244cfd49950e62309f95c5fe08f2dee7dcef7339bef9863e.webp",
+      "path": "/api/catalog-images/81b09e828516740fa37864f4285907f841fcfe519e7caab24e20f7d473e52e35.webp",
       "sourceUrl": "https://cdna.pcpartpicker.com/static/forever/images/product/3fb2d887e5a452db696692c8205dd369.jpg",
       "widthPx": 896,
       "heightPx": 896,
-      "bytes": 67956,
-      "sha256": "81ddad58bba01c3b244cfd49950e62309f95c5fe08f2dee7dcef7339bef9863e",
+      "bytes": 70096,
+      "sha256": "81b09e828516740fa37864f4285907f841fcfe519e7caab24e20f7d473e52e35",
       "originalSha256": "0dc43e157775cc00e1d75f8d8eb85ea7c65604eaa675bc990b51a31e837e7910",
       "backgroundThreshold": 246
     }
@@ -11126,12 +11126,12 @@
       "referencePriceDate": "2026-05-12"
     },
     "image": {
-      "path": "/api/catalog-images/33981975a89b1f097db4fcdabd3f022b137da300cd6b738ae103dc7b48eb2b60.webp",
+      "path": "/api/catalog-images/c84c43737a375fd6e6895220276e45dac7367c50ea18d7fe84974d7c898dc7ef.webp",
       "sourceUrl": "https://cdna.pcpartpicker.com/static/forever/images/product/9fd701005a49816e85072d6ed79c2951.jpg",
       "widthPx": 896,
       "heightPx": 896,
-      "bytes": 72082,
-      "sha256": "33981975a89b1f097db4fcdabd3f022b137da300cd6b738ae103dc7b48eb2b60",
+      "bytes": 73168,
+      "sha256": "c84c43737a375fd6e6895220276e45dac7367c50ea18d7fe84974d7c898dc7ef",
       "originalSha256": "384710cc417f50aaad426ee39b7aa2f9d758bdb029a0512edaff65cfa4254e77",
       "backgroundThreshold": 246
     }
@@ -11190,12 +11190,12 @@
       "referencePriceDate": "2026-05-12"
     },
     "image": {
-      "path": "/api/catalog-images/952425c6b13584a795b6f5ca1d8d378091233e2a8ea3bebf0cfb30922c2b3a01.webp",
+      "path": "/api/catalog-images/ed3123fe6afe0380b5a8734197843c5b0ddb3bb5f4ecf533b2a43a27c90f230a.webp",
       "sourceUrl": "https://cdna.pcpartpicker.com/static/forever/images/product/e30f8fbb357a16391b3a15586b9aaec4.jpg",
       "widthPx": 896,
       "heightPx": 896,
-      "bytes": 76780,
-      "sha256": "952425c6b13584a795b6f5ca1d8d378091233e2a8ea3bebf0cfb30922c2b3a01",
+      "bytes": 76464,
+      "sha256": "ed3123fe6afe0380b5a8734197843c5b0ddb3bb5f4ecf533b2a43a27c90f230a",
       "originalSha256": "0f58cfceb64e90ef3721a67477787de9d99003990c3ec8a0cb903e2075409e9f",
       "backgroundThreshold": 246
     }
@@ -11286,12 +11286,12 @@
       "referencePriceDate": "2026-05-12"
     },
     "image": {
-      "path": "/api/catalog-images/dc717098cb04646b96a54c78ce32f5fb3ca81f6c25aa68af897d4798991291a1.webp",
+      "path": "/api/catalog-images/f127838837abea7e858100eda8b64535cbae66fa1737e172269e052534122801.webp",
       "sourceUrl": "https://cdna.pcpartpicker.com/static/forever/images/product/0e6a8954c4ddd51ffeaac409a3b2f9f7.jpg",
       "widthPx": 896,
       "heightPx": 896,
-      "bytes": 93658,
-      "sha256": "dc717098cb04646b96a54c78ce32f5fb3ca81f6c25aa68af897d4798991291a1",
+      "bytes": 92056,
+      "sha256": "f127838837abea7e858100eda8b64535cbae66fa1737e172269e052534122801",
       "originalSha256": "66733e5c54aaf17b579b19fb70b940111feba70d4ee0b7c6d66a479da03b04d8",
       "backgroundThreshold": 246
     }
@@ -11318,12 +11318,12 @@
       "referencePriceDate": "2026-05-12"
     },
     "image": {
-      "path": "/api/catalog-images/31cd30d738335e641c7a5c7063dcd7ee5b380a2d77e33e1552e50846e4f6eb91.webp",
+      "path": "/api/catalog-images/99deec2583b53dd220571372e64577f58246363fbdf05e1cf962e038ceb0e715.webp",
       "sourceUrl": "https://cdna.pcpartpicker.com/static/forever/images/product/5595266ca881fcc6e5296037a601f47d.jpg",
       "widthPx": 896,
       "heightPx": 896,
-      "bytes": 75974,
-      "sha256": "31cd30d738335e641c7a5c7063dcd7ee5b380a2d77e33e1552e50846e4f6eb91",
+      "bytes": 79554,
+      "sha256": "99deec2583b53dd220571372e64577f58246363fbdf05e1cf962e038ceb0e715",
       "originalSha256": "c47646408f37e09779d92f5e6adf7dea748a9ce669d0c08a96b6147c8aa78b8f",
       "backgroundThreshold": 246
     }
@@ -11350,12 +11350,12 @@
       "referencePriceDate": "2026-05-12"
     },
     "image": {
-      "path": "/api/catalog-images/e0465d691e8b4c53f051d63f940c8f3d07f7f452cc9f8950f663211af65de9f8.webp",
+      "path": "/api/catalog-images/93bf5f3ebae985ca1f217f30e8e5e0df7311b6fe24b0b556be6afb8ed7bb4cfa.webp",
       "sourceUrl": "https://cdna.pcpartpicker.com/static/forever/images/product/a11eb27dffbe9026f93a731822e5356b.jpg",
       "widthPx": 896,
       "heightPx": 896,
-      "bytes": 47302,
-      "sha256": "e0465d691e8b4c53f051d63f940c8f3d07f7f452cc9f8950f663211af65de9f8",
+      "bytes": 48776,
+      "sha256": "93bf5f3ebae985ca1f217f30e8e5e0df7311b6fe24b0b556be6afb8ed7bb4cfa",
       "originalSha256": "17b861b932517e8321d321118480e5b647011830ad49fcf45f0292ad261d623e",
       "backgroundThreshold": 246
     }
@@ -11382,12 +11382,12 @@
       "referencePriceDate": "2026-05-12"
     },
     "image": {
-      "path": "/api/catalog-images/04fe118b4e758aec37e4bb4290785a35282e60a5c49db0b0dc055c184cbb29ee.webp",
+      "path": "/api/catalog-images/9f8078d41a79b64dd82a13a67258dd3f1721c28064203e2f7ec6e59270bfa9ba.webp",
       "sourceUrl": "https://cdna.pcpartpicker.com/static/forever/images/product/c058ff0ffb542302d5b1c75cf8658ecd.jpg",
       "widthPx": 896,
       "heightPx": 896,
-      "bytes": 45450,
-      "sha256": "04fe118b4e758aec37e4bb4290785a35282e60a5c49db0b0dc055c184cbb29ee",
+      "bytes": 44504,
+      "sha256": "9f8078d41a79b64dd82a13a67258dd3f1721c28064203e2f7ec6e59270bfa9ba",
       "originalSha256": "eab0560eaf00432f2024cabfb6f7bb98ec2923fa3bfa64c771d1eb42cd4804ff",
       "backgroundThreshold": 246
     }
@@ -11414,12 +11414,12 @@
       "referencePriceDate": "2026-05-12"
     },
     "image": {
-      "path": "/api/catalog-images/36855e5254d83f9c83bcfa3a7ffdaf5fb017dd052a6403bee0f217b4af42d753.webp",
+      "path": "/api/catalog-images/7d7d5b8f04cda1be4399b729155be11614902a940a65ae23dbe0c4537a206b20.webp",
       "sourceUrl": "https://cdna.pcpartpicker.com/static/forever/images/product/5bff625e69da1c7069c73f477b42ca41.jpg",
       "widthPx": 896,
       "heightPx": 896,
-      "bytes": 49996,
-      "sha256": "36855e5254d83f9c83bcfa3a7ffdaf5fb017dd052a6403bee0f217b4af42d753",
+      "bytes": 48934,
+      "sha256": "7d7d5b8f04cda1be4399b729155be11614902a940a65ae23dbe0c4537a206b20",
       "originalSha256": "4a53d34e1c44b4c7e15c58120a8ca9349bee445713db473784f1ec9e9e255143",
       "backgroundThreshold": 246
     }
@@ -11446,12 +11446,12 @@
       "referencePriceDate": "2026-05-12"
     },
     "image": {
-      "path": "/api/catalog-images/4546ee7002b6efc43016cf49f6ce1d1fd843db26b4006b0b22aac564f84f8b9f.webp",
+      "path": "/api/catalog-images/0230ff10498380fae622c93189d9c31fe12b8a293334b4b98381c0c9c0a1e7fe.webp",
       "sourceUrl": "https://cdna.pcpartpicker.com/static/forever/images/product/5c9986f2ca555182c65ca3541ec840ed.jpg",
       "widthPx": 896,
       "heightPx": 896,
-      "bytes": 57544,
-      "sha256": "4546ee7002b6efc43016cf49f6ce1d1fd843db26b4006b0b22aac564f84f8b9f",
+      "bytes": 55488,
+      "sha256": "0230ff10498380fae622c93189d9c31fe12b8a293334b4b98381c0c9c0a1e7fe",
       "originalSha256": "991064557cb7ab86793e344d5da6ba8391dcaad548f0139d4c0c24b2c161e16f",
       "backgroundThreshold": 246
     }
@@ -11478,12 +11478,12 @@
       "referencePriceDate": "2026-05-12"
     },
     "image": {
-      "path": "/api/catalog-images/109279db45a1042c8bd7acf8840c1891bf3532f4bde0ec6e14e17e9c5cdd1208.webp",
+      "path": "/api/catalog-images/779d8ccbc46dc03a04307454cdf736be438fb8f9738ea578ead6d2f87a0fac2d.webp",
       "sourceUrl": "https://cdna.pcpartpicker.com/static/forever/images/product/e80b8c30491ecacce783d79550aebdb9.jpg",
       "widthPx": 896,
       "heightPx": 896,
-      "bytes": 69264,
-      "sha256": "109279db45a1042c8bd7acf8840c1891bf3532f4bde0ec6e14e17e9c5cdd1208",
+      "bytes": 71312,
+      "sha256": "779d8ccbc46dc03a04307454cdf736be438fb8f9738ea578ead6d2f87a0fac2d",
       "originalSha256": "05ab9ab2b53d64d763c057f5cd93f95495b561b3f29834784ee7fc113e306503",
       "backgroundThreshold": 246
     }
@@ -11574,12 +11574,12 @@
       "referencePriceDate": "2026-05-12"
     },
     "image": {
-      "path": "/api/catalog-images/90071ec0ec5b3ea81cc69e3b7fe980f2b9aac0e16bf8f51feb1a6ef9145d8b4b.webp",
+      "path": "/api/catalog-images/006ae4d5ccb7203d7e0a4eab0db37bfdeded04b519efbfaa70b386723a5c177f.webp",
       "sourceUrl": "https://cdna.pcpartpicker.com/static/forever/images/product/9692c03fcb71660f815bb8dc783228d6.jpg",
       "widthPx": 896,
       "heightPx": 896,
-      "bytes": 109158,
-      "sha256": "90071ec0ec5b3ea81cc69e3b7fe980f2b9aac0e16bf8f51feb1a6ef9145d8b4b",
+      "bytes": 105178,
+      "sha256": "006ae4d5ccb7203d7e0a4eab0db37bfdeded04b519efbfaa70b386723a5c177f",
       "originalSha256": "c69bae2a9d49c57ffd34953c6375c74aa246327566da17cefe07db01f29beb43",
       "backgroundThreshold": 246
     }
@@ -11606,12 +11606,12 @@
       "referencePriceDate": "2026-05-12"
     },
     "image": {
-      "path": "/api/catalog-images/47ac15b7ce735cd1fbff4747fe2d0ad18f009e55bc42607289b8619a808df7c9.webp",
+      "path": "/api/catalog-images/c30df73113ab7a85aae36f3da650460da60ad36889afed889a320f4e86d2cfc7.webp",
       "sourceUrl": "https://cdna.pcpartpicker.com/static/forever/images/product/d341970c610a68f6188dd0c370743769.jpg",
       "widthPx": 896,
       "heightPx": 896,
-      "bytes": 61780,
-      "sha256": "47ac15b7ce735cd1fbff4747fe2d0ad18f009e55bc42607289b8619a808df7c9",
+      "bytes": 63026,
+      "sha256": "c30df73113ab7a85aae36f3da650460da60ad36889afed889a320f4e86d2cfc7",
       "originalSha256": "c2ec0bce2a9bc34b59c682b0a33a22e88d1ec83a20eaaf3c742ad35c2b393515",
       "backgroundThreshold": 246
     }
@@ -11670,12 +11670,12 @@
       "referencePriceDate": "2026-05-12"
     },
     "image": {
-      "path": "/api/catalog-images/59c7338f830462cc4ad26db890208a7fbd2fed5995af10eb5d3f20a82f84879c.webp",
+      "path": "/api/catalog-images/fa570778f4d514a3fa8155f7d94de1955f2acb8f877743da03a8e8d43452ee48.webp",
       "sourceUrl": "https://cdna.pcpartpicker.com/static/forever/images/product/336c7955df0312d04655dd3a13973c95.jpg",
       "widthPx": 896,
       "heightPx": 896,
-      "bytes": 46514,
-      "sha256": "59c7338f830462cc4ad26db890208a7fbd2fed5995af10eb5d3f20a82f84879c",
+      "bytes": 45392,
+      "sha256": "fa570778f4d514a3fa8155f7d94de1955f2acb8f877743da03a8e8d43452ee48",
       "originalSha256": "14109859d1ca56dbfa2595404d9509d10d03182ff7f20d25e5167cb6eebbe4c8",
       "backgroundThreshold": 246
     }
@@ -11734,12 +11734,12 @@
       "referencePriceDate": "2026-05-12"
     },
     "image": {
-      "path": "/api/catalog-images/9a9438996ead33884d5416206dff8cc1e0917a5ba0853519fb39b467e2114d03.webp",
+      "path": "/api/catalog-images/d5da0e53b579603f5512599faab0b213a07c4420955f9038a339c182d9f29e74.webp",
       "sourceUrl": "https://cdna.pcpartpicker.com/static/forever/images/product/68d59d4cd47252cb8074986bac2f0cb8.jpg",
       "widthPx": 896,
       "heightPx": 896,
-      "bytes": 55272,
-      "sha256": "9a9438996ead33884d5416206dff8cc1e0917a5ba0853519fb39b467e2114d03",
+      "bytes": 56434,
+      "sha256": "d5da0e53b579603f5512599faab0b213a07c4420955f9038a339c182d9f29e74",
       "originalSha256": "5d373ff669bca41021df4b71c8de9738a0bd358b2a664a4071fcc1a3db34f9ae",
       "backgroundThreshold": 246
     }
@@ -11798,12 +11798,12 @@
       "referencePriceDate": "2026-05-12"
     },
     "image": {
-      "path": "/api/catalog-images/a73044ed4d9fcc53ecdab6a72b2e5425ee744391b39da9305a216b335838e6e0.webp",
+      "path": "/api/catalog-images/5b73c8871485295b55f6d4c58d07bc4701ff1ac4bd5543bd96af163390dc0bfa.webp",
       "sourceUrl": "https://cdna.pcpartpicker.com/static/forever/images/product/4bbfa7511d6ffe257ac933789dfdadf7.jpg",
       "widthPx": 896,
       "heightPx": 896,
-      "bytes": 44960,
-      "sha256": "a73044ed4d9fcc53ecdab6a72b2e5425ee744391b39da9305a216b335838e6e0",
+      "bytes": 47610,
+      "sha256": "5b73c8871485295b55f6d4c58d07bc4701ff1ac4bd5543bd96af163390dc0bfa",
       "originalSha256": "5e8794d161dcdb5612f156c916b647afbed6ff75c3730e08763101e2b768239e",
       "backgroundThreshold": 246
     }
@@ -11894,12 +11894,12 @@
       "referencePriceDate": "2026-05-12"
     },
     "image": {
-      "path": "/api/catalog-images/50c344a96a6548540daee538574d596ae67ca2834ff222e5c966dc317600b7b8.webp",
+      "path": "/api/catalog-images/553042f4fc788de615971b490264801861d6c30388410dd442e626e28044b4fe.webp",
       "sourceUrl": "https://cdna.pcpartpicker.com/static/forever/images/product/74e6caafd69bcc53d6e5060a3249248d.jpg",
       "widthPx": 896,
       "heightPx": 896,
-      "bytes": 48890,
-      "sha256": "50c344a96a6548540daee538574d596ae67ca2834ff222e5c966dc317600b7b8",
+      "bytes": 46276,
+      "sha256": "553042f4fc788de615971b490264801861d6c30388410dd442e626e28044b4fe",
       "originalSha256": "a460e8f4205906fef6242b0426ab28d97858fa6c9a4970b265ce1830fde360ba",
       "backgroundThreshold": 246
     }
@@ -12022,12 +12022,12 @@
       "referencePriceDate": "2026-05-12"
     },
     "image": {
-      "path": "/api/catalog-images/bef685e2fc8c5c4b54cfee2c16c0bc86c540a3ad4705f7c3223ee0579d5f57d9.webp",
+      "path": "/api/catalog-images/7b9cef6acc8005b62824d83ff6f0e6c855a5e98a2e658e81241b92e6407ebef3.webp",
       "sourceUrl": "https://cdna.pcpartpicker.com/static/forever/images/product/c61c8871a6236f6ea0269a852ff3434b.jpg",
       "widthPx": 896,
       "heightPx": 896,
-      "bytes": 38122,
-      "sha256": "bef685e2fc8c5c4b54cfee2c16c0bc86c540a3ad4705f7c3223ee0579d5f57d9",
+      "bytes": 37230,
+      "sha256": "7b9cef6acc8005b62824d83ff6f0e6c855a5e98a2e658e81241b92e6407ebef3",
       "originalSha256": "f65a6cff3645cdf3113522ce0644a32ebee3c47b74a9dbcfff72237a5a6d6213",
       "backgroundThreshold": 246
     }
@@ -12054,12 +12054,12 @@
       "referencePriceDate": "2026-05-12"
     },
     "image": {
-      "path": "/api/catalog-images/f782f06ab45c2572902c07b28dc60f5cd0724cf2cb51cf920e3d8c7702f90b54.webp",
+      "path": "/api/catalog-images/3317fac385daa878d0338f345c061edc926fb43132d3f1d83d1ee711608ff5ac.webp",
       "sourceUrl": "https://cdna.pcpartpicker.com/static/forever/images/product/38942a1637e7445c59b8a274492115a5.jpg",
       "widthPx": 896,
       "heightPx": 896,
-      "bytes": 84762,
-      "sha256": "f782f06ab45c2572902c07b28dc60f5cd0724cf2cb51cf920e3d8c7702f90b54",
+      "bytes": 84110,
+      "sha256": "3317fac385daa878d0338f345c061edc926fb43132d3f1d83d1ee711608ff5ac",
       "originalSha256": "48027fa1099fa92ae9ff2bfb49ece635f354c01dc60edc1757992a300cf88e0c",
       "backgroundThreshold": 246
     }
@@ -12086,12 +12086,12 @@
       "referencePriceDate": "2026-05-12"
     },
     "image": {
-      "path": "/api/catalog-images/b5f8519daf67f29e21cffac08e4df7d595e6d31bcc687cb23b4921b684b76038.webp",
+      "path": "/api/catalog-images/ae38eb2408903d123f56fb4f0b3a6e03ce25e0d44cb6c47727561be3c921f4aa.webp",
       "sourceUrl": "https://cdna.pcpartpicker.com/static/forever/images/product/35f7ab309f09ad2adf51a3971ec77948.jpg",
       "widthPx": 896,
       "heightPx": 896,
-      "bytes": 57110,
-      "sha256": "b5f8519daf67f29e21cffac08e4df7d595e6d31bcc687cb23b4921b684b76038",
+      "bytes": 57416,
+      "sha256": "ae38eb2408903d123f56fb4f0b3a6e03ce25e0d44cb6c47727561be3c921f4aa",
       "originalSha256": "6caffc87d2de06770afdcb26fca458248b32007b765ce342156132ab0c1052f2",
       "backgroundThreshold": 246
     }
@@ -12118,12 +12118,12 @@
       "referencePriceDate": "2026-05-12"
     },
     "image": {
-      "path": "/api/catalog-images/6a24c4cc0c5dcedafd943230d4ee5f0e03b4d95e5d117c6bbd64620f9bb50ea0.webp",
+      "path": "/api/catalog-images/53de6167eafddc5b32fc0ca7cac763bf4c6a539a06cf7a5ff97e28afbe36d101.webp",
       "sourceUrl": "https://cdna.pcpartpicker.com/static/forever/images/product/40ab38c15b2b0ac6e8a6e597368c7f57.jpg",
       "widthPx": 896,
       "heightPx": 896,
-      "bytes": 39786,
-      "sha256": "6a24c4cc0c5dcedafd943230d4ee5f0e03b4d95e5d117c6bbd64620f9bb50ea0",
+      "bytes": 41276,
+      "sha256": "53de6167eafddc5b32fc0ca7cac763bf4c6a539a06cf7a5ff97e28afbe36d101",
       "originalSha256": "9cc7af1c0a2583c2c5fef8d8848b76d4d1fcc6fbad2c1eae6b39fbbb7198fa9b",
       "backgroundThreshold": 246
     }
@@ -12214,12 +12214,12 @@
       "referencePriceDate": "2026-05-12"
     },
     "image": {
-      "path": "/api/catalog-images/6dedd73ca974e979b1b4c76a09895fb1259be896917938db3c36d8bbe9a2a0b3.webp",
+      "path": "/api/catalog-images/cde0d0381041491b16410cddf267d040550bac05d38a559aed543b82fd4fe52d.webp",
       "sourceUrl": "https://cdna.pcpartpicker.com/static/forever/images/product/c6c707c9177df677d1b642efe8a9fb2d.jpg",
       "widthPx": 896,
       "heightPx": 896,
-      "bytes": 52914,
-      "sha256": "6dedd73ca974e979b1b4c76a09895fb1259be896917938db3c36d8bbe9a2a0b3",
+      "bytes": 53274,
+      "sha256": "cde0d0381041491b16410cddf267d040550bac05d38a559aed543b82fd4fe52d",
       "originalSha256": "e25558d70812151efd35987b86b305353567ad5c7f322ff9b96abd625d58012c",
       "backgroundThreshold": 246
     }
@@ -12246,12 +12246,12 @@
       "referencePriceDate": "2026-05-12"
     },
     "image": {
-      "path": "/api/catalog-images/19474313dfb2628b4e4ebac634627a87100f256629948bc82820e331a18458e4.webp",
+      "path": "/api/catalog-images/90088ef9c0d1a11e7388ab1927739f1e299c7c1882558c17a005d2ab6d644038.webp",
       "sourceUrl": "https://cdna.pcpartpicker.com/static/forever/images/product/a13b3baedca8b58d4ce5008b7bf5d357.jpg",
       "widthPx": 896,
       "heightPx": 896,
-      "bytes": 57394,
-      "sha256": "19474313dfb2628b4e4ebac634627a87100f256629948bc82820e331a18458e4",
+      "bytes": 55424,
+      "sha256": "90088ef9c0d1a11e7388ab1927739f1e299c7c1882558c17a005d2ab6d644038",
       "originalSha256": "c239472c53488fb517aa2d8ee431d96fda44082da88234751cd1b7bda6e77b30",
       "backgroundThreshold": 246
     }
@@ -12278,12 +12278,12 @@
       "referencePriceDate": "2026-05-12"
     },
     "image": {
-      "path": "/api/catalog-images/a53734190e2e7bda1748c718815d3e459223af14d20a95165bf4c506ac392c9f.webp",
+      "path": "/api/catalog-images/9304d3ea586bfe8178b52c9d6ec88d04488e1f97d7c7364b8b73b1a11f88af92.webp",
       "sourceUrl": "https://cdna.pcpartpicker.com/static/forever/images/product/d7a128263fc27f3eecbca4d1be407352.jpg",
       "widthPx": 896,
       "heightPx": 896,
-      "bytes": 90816,
-      "sha256": "a53734190e2e7bda1748c718815d3e459223af14d20a95165bf4c506ac392c9f",
+      "bytes": 90028,
+      "sha256": "9304d3ea586bfe8178b52c9d6ec88d04488e1f97d7c7364b8b73b1a11f88af92",
       "originalSha256": "6f9031a7491c6537dde841e7670867eff4b7a031ce8f1ae7bb9792e6d1f061f5",
       "backgroundThreshold": 246
     }
@@ -12310,12 +12310,12 @@
       "referencePriceDate": "2026-05-12"
     },
     "image": {
-      "path": "/api/catalog-images/688b16d22b2a03c05e8b8c21de6211799a3fc7f599ed3453d73b1b95043e6c2a.webp",
+      "path": "/api/catalog-images/229ff8bf395a086f1499379a469f30b74e34e9434eab17e7a9da3def643c5fd9.webp",
       "sourceUrl": "https://cdna.pcpartpicker.com/static/forever/images/product/2ef75f4f27392e26e5f2720216d42da2.jpg",
       "widthPx": 896,
       "heightPx": 896,
-      "bytes": 54260,
-      "sha256": "688b16d22b2a03c05e8b8c21de6211799a3fc7f599ed3453d73b1b95043e6c2a",
+      "bytes": 53048,
+      "sha256": "229ff8bf395a086f1499379a469f30b74e34e9434eab17e7a9da3def643c5fd9",
       "originalSha256": "b7c5bf741b882cf937d12cc4dc5942c857568d087fe139d437ca4412710d6d99",
       "backgroundThreshold": 246
     }
@@ -12342,12 +12342,12 @@
       "referencePriceDate": "2026-05-12"
     },
     "image": {
-      "path": "/api/catalog-images/d4cae52f51a2d393624e379f51bbaf3384158d5cffe665f124b31376cb79b2b2.webp",
+      "path": "/api/catalog-images/9b73884711f0e263acbfb9bd975c97f9084a6747a9b6dc47e9d636c149c36f1d.webp",
       "sourceUrl": "https://cdna.pcpartpicker.com/static/forever/images/product/b3f5ce174d631594ae9f8f2dc3b291d1.jpg",
       "widthPx": 896,
       "heightPx": 896,
-      "bytes": 72514,
-      "sha256": "d4cae52f51a2d393624e379f51bbaf3384158d5cffe665f124b31376cb79b2b2",
+      "bytes": 71196,
+      "sha256": "9b73884711f0e263acbfb9bd975c97f9084a6747a9b6dc47e9d636c149c36f1d",
       "originalSha256": "ca47c61c06bbd4a649ce3b70e93e399d79112225d50ca6bafe83da3368eef9ff",
       "backgroundThreshold": 246
     }
@@ -12374,12 +12374,12 @@
       "referencePriceDate": "2026-05-12"
     },
     "image": {
-      "path": "/api/catalog-images/1e794c54ec271f0748588e37d0d5d867e6dc069d7ada15e752562e6a5b047e6d.webp",
+      "path": "/api/catalog-images/e73f531e4482c842e3b0bc9342e90727b5bbaf5b924cd1b0a4336b6445f45e57.webp",
       "sourceUrl": "https://cdna.pcpartpicker.com/static/forever/images/product/6914f8a3ed878aae940965c45a0799d4.jpg",
       "widthPx": 896,
       "heightPx": 896,
-      "bytes": 57138,
-      "sha256": "1e794c54ec271f0748588e37d0d5d867e6dc069d7ada15e752562e6a5b047e6d",
+      "bytes": 57420,
+      "sha256": "e73f531e4482c842e3b0bc9342e90727b5bbaf5b924cd1b0a4336b6445f45e57",
       "originalSha256": "30a73ecd23e88380a9d23fec442cfa3a80afb9c3ec346512366046b9fe844596",
       "backgroundThreshold": 246
     }
@@ -12438,12 +12438,12 @@
       "referencePriceDate": "2026-05-12"
     },
     "image": {
-      "path": "/api/catalog-images/2ff7ff2b87529f11e887aa69d75856ca57d1fdd2a88b05d20e8707678f4a416c.webp",
+      "path": "/api/catalog-images/17d73ecf47746e7f35fc3ef8f53ebd49c418df7acca8c1cec750519338f413a9.webp",
       "sourceUrl": "https://cdna.pcpartpicker.com/static/forever/images/product/174e867f0b5ac205af84584ad5bf9b96.jpg",
       "widthPx": 896,
       "heightPx": 896,
-      "bytes": 39556,
-      "sha256": "2ff7ff2b87529f11e887aa69d75856ca57d1fdd2a88b05d20e8707678f4a416c",
+      "bytes": 41288,
+      "sha256": "17d73ecf47746e7f35fc3ef8f53ebd49c418df7acca8c1cec750519338f413a9",
       "originalSha256": "d1cf3f6ea08c67e58391e002427bda86db90a0f7fd0e64ac22bb10adb9731cc2",
       "backgroundThreshold": 246
     }
@@ -12470,12 +12470,12 @@
       "referencePriceDate": "2026-05-12"
     },
     "image": {
-      "path": "/api/catalog-images/871a5296f6b6c6f62260fdb1ba0bb5109cb89f0db6964f2a9d7498be8773d2eb.webp",
+      "path": "/api/catalog-images/808484dd2901098e2498dcaceb99b3c07a36cc08e43077ae7ef72f1a3b64be5c.webp",
       "sourceUrl": "https://cdna.pcpartpicker.com/static/forever/images/product/2a8c5efeb85017829c46d8fe18d71ca6.jpg",
       "widthPx": 896,
       "heightPx": 896,
-      "bytes": 44746,
-      "sha256": "871a5296f6b6c6f62260fdb1ba0bb5109cb89f0db6964f2a9d7498be8773d2eb",
+      "bytes": 44030,
+      "sha256": "808484dd2901098e2498dcaceb99b3c07a36cc08e43077ae7ef72f1a3b64be5c",
       "originalSha256": "792cf307679466b3e44d1cd6639a379c1fdac86f6a6b198f6a93018953873a24",
       "backgroundThreshold": 246
     }
@@ -12502,12 +12502,12 @@
       "referencePriceDate": "2026-05-12"
     },
     "image": {
-      "path": "/api/catalog-images/eb157b3ef6e4906d8e02b4eb734de36dfecdc2a32e80e6cc00d453cd97be67a3.webp",
+      "path": "/api/catalog-images/a9ae170505c76530a0282c786dd5bb4e0be4a1962f324bb8ae458398564f0d01.webp",
       "sourceUrl": "https://cdna.pcpartpicker.com/static/forever/images/product/6719e9fc9ce80bbf6c163bef40cb6e0b.jpg",
       "widthPx": 896,
       "heightPx": 896,
-      "bytes": 70322,
-      "sha256": "eb157b3ef6e4906d8e02b4eb734de36dfecdc2a32e80e6cc00d453cd97be67a3",
+      "bytes": 71328,
+      "sha256": "a9ae170505c76530a0282c786dd5bb4e0be4a1962f324bb8ae458398564f0d01",
       "originalSha256": "8f908ff3bc57d21b2d3b76adf98be6203c76612506726d6e1e7019ca3dc868ee",
       "backgroundThreshold": 246
     }
@@ -12534,12 +12534,12 @@
       "referencePriceDate": "2026-05-12"
     },
     "image": {
-      "path": "/api/catalog-images/67da6f697571e8d8e78b46ee55e1a5ce2ba6fee72ce6ba674c1549cacdef9f81.webp",
+      "path": "/api/catalog-images/bd8d1577e2881218f9fba61952d5a7918f1307a997c9a062b98f3a61a74a3d48.webp",
       "sourceUrl": "https://cdna.pcpartpicker.com/static/forever/images/product/ea76ce713a5f8cc568a895e86a481197.jpg",
       "widthPx": 896,
       "heightPx": 896,
-      "bytes": 107466,
-      "sha256": "67da6f697571e8d8e78b46ee55e1a5ce2ba6fee72ce6ba674c1549cacdef9f81",
+      "bytes": 102624,
+      "sha256": "bd8d1577e2881218f9fba61952d5a7918f1307a997c9a062b98f3a61a74a3d48",
       "originalSha256": "46ea832425e71bdd848db0da2c0e8fa3df65b51ce17d1ce2c8208e92aa8c7965",
       "backgroundThreshold": 246
     }
@@ -12643,12 +12643,12 @@
       "referencePriceDate": "2026-05-12"
     },
     "image": {
-      "path": "/api/catalog-images/4dd732f2bdd6e8eb68534dfe8cd3337858f910985ae770b1e09e28dcbfcc9750.webp",
+      "path": "/api/catalog-images/96cd678abdfb6ec679def305ebbfb19f00a600d61926ba6b6443eec90b4b384a.webp",
       "sourceUrl": "https://cdna.pcpartpicker.com/static/forever/images/product/4beb27272519c97f098ceab48df1e12c.jpg",
       "widthPx": 896,
       "heightPx": 896,
-      "bytes": 45566,
-      "sha256": "4dd732f2bdd6e8eb68534dfe8cd3337858f910985ae770b1e09e28dcbfcc9750",
+      "bytes": 48394,
+      "sha256": "96cd678abdfb6ec679def305ebbfb19f00a600d61926ba6b6443eec90b4b384a",
       "originalSha256": "a4a15480543a339fa2ebd44df332a23f8aa27176c94f2dd683661cb5b77504a6",
       "backgroundThreshold": 246
     }
@@ -12720,12 +12720,12 @@
       "referencePriceDate": "2026-05-12"
     },
     "image": {
-      "path": "/api/catalog-images/90b783446059506a14611933a2402ca4cff010fa84d2fcc898e282a27d223d10.webp",
+      "path": "/api/catalog-images/7fd0e821b18936d2be65dfefede2d58eb1fe927b183f043ce7b05e78e1a8aede.webp",
       "sourceUrl": "https://cdna.pcpartpicker.com/static/forever/images/product/bbff08990bf49c7db84fbbd100460516.jpg",
       "widthPx": 896,
       "heightPx": 896,
-      "bytes": 61074,
-      "sha256": "90b783446059506a14611933a2402ca4cff010fa84d2fcc898e282a27d223d10",
+      "bytes": 63432,
+      "sha256": "7fd0e821b18936d2be65dfefede2d58eb1fe927b183f043ce7b05e78e1a8aede",
       "originalSha256": "ab15909400ede260510654dd89f0dea19eeb07f3cfff3bd0206132c12c81fe29",
       "backgroundThreshold": 165
     }
@@ -12757,14 +12757,14 @@
       "referencePriceDate": "2026-05-12"
     },
     "image": {
-      "path": "/api/catalog-images/4d939dc2cdb533bae0ece8add8f147ff346fc578df621f7757eb22aa2269945b.webp",
+      "path": "/api/catalog-images/eb5f4b864545dc7ecc5606db56711f45e33eaab42b0404e3e512ebac03b57c43.webp",
       "sourceUrl": "https://cdna.pcpartpicker.com/static/forever/images/product/e2090d6841bfea8c2ec3aee350b4a3ab.jpg",
       "widthPx": 896,
       "heightPx": 896,
-      "bytes": 88464,
-      "sha256": "4d939dc2cdb533bae0ece8add8f147ff346fc578df621f7757eb22aa2269945b",
+      "bytes": 92432,
+      "sha256": "eb5f4b864545dc7ecc5606db56711f45e33eaab42b0404e3e512ebac03b57c43",
       "originalSha256": "77a0c5602f8374d9c430a99ca1d83cca40c6bbc1f49e995e29a9e9fce88844af",
-      "backgroundThreshold": 246
+      "backgroundThreshold": 170
     }
   },
   {
@@ -12835,12 +12835,12 @@
       "referencePriceDate": "2026-05-12"
     },
     "image": {
-      "path": "/api/catalog-images/53b9869dc38a2e7f93ad60f91354eccb4a59776f3ba6285c3a48bd9f41f9c0d6.webp",
+      "path": "/api/catalog-images/affcd06831529c52827f99aa154d71e4145e14094a9d5e5fc7c3496b8cd47f1b.webp",
       "sourceUrl": "https://cdna.pcpartpicker.com/static/forever/images/product/97f123a53cbb3ce24652396462da17d1.jpg",
       "widthPx": 896,
       "heightPx": 896,
-      "bytes": 95762,
-      "sha256": "53b9869dc38a2e7f93ad60f91354eccb4a59776f3ba6285c3a48bd9f41f9c0d6",
+      "bytes": 96820,
+      "sha256": "affcd06831529c52827f99aa154d71e4145e14094a9d5e5fc7c3496b8cd47f1b",
       "originalSha256": "d374cc3309df2597aeeb9e3890d477cb9ece1a9ae48dfd7c8161032355a0e65f",
       "backgroundThreshold": 246
     }
@@ -12874,12 +12874,12 @@
       "referencePriceDate": "2026-05-12"
     },
     "image": {
-      "path": "/api/catalog-images/ba38ecfae8661ed6528b375cc6af958014c3fe700394dbc317f7dd2b918745ea.webp",
+      "path": "/api/catalog-images/d2bf0d5330c7a5bbb169abebb8a568ba322984b0388cb28f72f49dc6acb23a4c.webp",
       "sourceUrl": "https://cdna.pcpartpicker.com/static/forever/images/product/b799e3113602fc415370943709415190.jpg",
       "widthPx": 896,
       "heightPx": 896,
-      "bytes": 75866,
-      "sha256": "ba38ecfae8661ed6528b375cc6af958014c3fe700394dbc317f7dd2b918745ea",
+      "bytes": 79402,
+      "sha256": "d2bf0d5330c7a5bbb169abebb8a568ba322984b0388cb28f72f49dc6acb23a4c",
       "originalSha256": "7c78a2e6d252d89b413ca3c6e3142f601371f7ff1f0b583a3a1baf9927b9f302",
       "backgroundThreshold": 246
     }
@@ -12910,12 +12910,12 @@
       "referencePriceDate": "2026-05-12"
     },
     "image": {
-      "path": "/api/catalog-images/3af24d650687b1130cda4d9b6718cdfc40caaca4954b1604eed86f9ed508ef1f.webp",
+      "path": "/api/catalog-images/fd21b5e12bade758a6a86f8c71bd1c8a2d8208035bee44d1cb95304f24cd7341.webp",
       "sourceUrl": "https://cdna.pcpartpicker.com/static/forever/images/product/93603f04dde2fe42335d278e66b80c4d.jpg",
       "widthPx": 896,
       "heightPx": 896,
-      "bytes": 23488,
-      "sha256": "3af24d650687b1130cda4d9b6718cdfc40caaca4954b1604eed86f9ed508ef1f",
+      "bytes": 22292,
+      "sha256": "fd21b5e12bade758a6a86f8c71bd1c8a2d8208035bee44d1cb95304f24cd7341",
       "originalSha256": "29069145f24c5ebbf08c2e98dcde04015896f6987f980696fa657f7b3578c030",
       "backgroundThreshold": 246
     }
@@ -12987,12 +12987,12 @@
       "referencePriceDate": "2026-05-12"
     },
     "image": {
-      "path": "/api/catalog-images/72e3eb4a14fe44667d5773741845e6d1a55c1ffe041a15d96dcab2cb1fc39143.webp",
+      "path": "/api/catalog-images/49bf0d7a102def53109bde8ff9da3d769e5a049fa9f75c661b8a08b5543a8d05.webp",
       "sourceUrl": "https://cdna.pcpartpicker.com/static/forever/images/product/0ff9e0317d9c4b1e99938a2f02ccb165.jpg",
       "widthPx": 896,
       "heightPx": 896,
-      "bytes": 80404,
-      "sha256": "72e3eb4a14fe44667d5773741845e6d1a55c1ffe041a15d96dcab2cb1fc39143",
+      "bytes": 82178,
+      "sha256": "49bf0d7a102def53109bde8ff9da3d769e5a049fa9f75c661b8a08b5543a8d05",
       "originalSha256": "b82c8ab2b2c82d8e02c1dd93a6b7d0d833776216ccdfeb55e76b9638f88d0887",
       "backgroundThreshold": 165
     }
@@ -13062,12 +13062,12 @@
       "referencePriceDate": "2026-05-12"
     },
     "image": {
-      "path": "/api/catalog-images/077c3cf168bd82b734c3ae623cd93a00984e7c7ba9a9ae22a7ecd42fab24eed4.webp",
+      "path": "/api/catalog-images/f9f21e81ddde7fad95a5882b23e9e4bae1c7dd5ac419faf628eae8563e64424a.webp",
       "sourceUrl": "https://cdna.pcpartpicker.com/static/forever/images/product/048e9d2f829061df55885fb8eabd5952.jpg",
       "widthPx": 896,
       "heightPx": 896,
-      "bytes": 90548,
-      "sha256": "077c3cf168bd82b734c3ae623cd93a00984e7c7ba9a9ae22a7ecd42fab24eed4",
+      "bytes": 92338,
+      "sha256": "f9f21e81ddde7fad95a5882b23e9e4bae1c7dd5ac419faf628eae8563e64424a",
       "originalSha256": "174ce06b35980a63e8e9ca3fb47e3355a00ace5830536aec7994f710880e43d1",
       "backgroundThreshold": 246
     }
@@ -13140,12 +13140,12 @@
       "referencePriceDate": "2026-05-12"
     },
     "image": {
-      "path": "/api/catalog-images/6b83abc5e2635b25389262a4e57673861a35236d04e06370e78d37d1c84a0166.webp",
+      "path": "/api/catalog-images/40c7ecc173b91545158e83f0b3042d17d2a9947afa2b6363bd0d2e9905d1f75a.webp",
       "sourceUrl": "https://cdna.pcpartpicker.com/static/forever/images/product/1adad593d049169c8f3bb35a682a0fab.jpg",
       "widthPx": 896,
       "heightPx": 896,
-      "bytes": 39090,
-      "sha256": "6b83abc5e2635b25389262a4e57673861a35236d04e06370e78d37d1c84a0166",
+      "bytes": 39700,
+      "sha256": "40c7ecc173b91545158e83f0b3042d17d2a9947afa2b6363bd0d2e9905d1f75a",
       "originalSha256": "75437eb1acbb24e2ec6d105798d189601a41e15f1b0c8b874113ab4d22c0d5de",
       "backgroundThreshold": 165
     }
@@ -13218,12 +13218,12 @@
       "referencePriceDate": "2026-05-12"
     },
     "image": {
-      "path": "/api/catalog-images/4ebd5df33454bb56ee293dfe816b5abd81b6f33d4ab21fd9a4eb50009fb7106a.webp",
+      "path": "/api/catalog-images/0ecfce8622057e0707b9069ad17a9750afeb30c56d0c1088b6ca660dd578f7b0.webp",
       "sourceUrl": "https://cdna.pcpartpicker.com/static/forever/images/product/881b5d3048a3e6c614c565698022feb6.jpg",
       "widthPx": 896,
       "heightPx": 896,
-      "bytes": 73612,
-      "sha256": "4ebd5df33454bb56ee293dfe816b5abd81b6f33d4ab21fd9a4eb50009fb7106a",
+      "bytes": 77854,
+      "sha256": "0ecfce8622057e0707b9069ad17a9750afeb30c56d0c1088b6ca660dd578f7b0",
       "originalSha256": "392f3a9822628eabe31b4ba374aa4ae9197336378003288e2e25f77f8db26376",
       "backgroundThreshold": 246
     }
@@ -13257,12 +13257,12 @@
       "referencePriceDate": "2026-05-12"
     },
     "image": {
-      "path": "/api/catalog-images/4b666c8c4270922bcaf8a5cef20cf756f170c6e80be074ad2c7f82e0eed5d2c1.webp",
+      "path": "/api/catalog-images/67141cb7105bd6dac6907b4ba99ebc1e017c448936e267db51c55dfccd8c5f0e.webp",
       "sourceUrl": "https://cdna.pcpartpicker.com/static/forever/images/product/b76da1b61903db1a3a2ae31295d52f6f.jpg",
       "widthPx": 896,
       "heightPx": 896,
-      "bytes": 81302,
-      "sha256": "4b666c8c4270922bcaf8a5cef20cf756f170c6e80be074ad2c7f82e0eed5d2c1",
+      "bytes": 82722,
+      "sha256": "67141cb7105bd6dac6907b4ba99ebc1e017c448936e267db51c55dfccd8c5f0e",
       "originalSha256": "1310679ac14fd89b8f9a725f50d2d01a9fad0c153cbf66c6a43e507f0294ab83",
       "backgroundThreshold": 246
     }
@@ -13368,12 +13368,12 @@
       "referencePriceDate": "2026-05-12"
     },
     "image": {
-      "path": "/api/catalog-images/898aa9a0dc2e0eeaf4ea2b0027ca332a21d1467936dfe534ccdc62c0a22258a5.webp",
+      "path": "/api/catalog-images/4536cd22393ded1e096f90ec6326bf3b3786e2f0ba9f48c3b736eac32da46e72.webp",
       "sourceUrl": "https://cdna.pcpartpicker.com/static/forever/images/product/6e645766ef331a1911f2c74016db9efa.jpg",
       "widthPx": 896,
       "heightPx": 896,
-      "bytes": 65986,
-      "sha256": "898aa9a0dc2e0eeaf4ea2b0027ca332a21d1467936dfe534ccdc62c0a22258a5",
+      "bytes": 66988,
+      "sha256": "4536cd22393ded1e096f90ec6326bf3b3786e2f0ba9f48c3b736eac32da46e72",
       "originalSha256": "a255ca2ecf28ae26c8108d8ba30047855a08b07e90c9ab23e3836013ccbcc5df",
       "backgroundThreshold": 246
     }
@@ -13521,12 +13521,12 @@
       "referencePriceDate": "2026-05-12"
     },
     "image": {
-      "path": "/api/catalog-images/9b8e31778a0188d0c981548cb36a19db069de0a4678c336f456cef757a234235.webp",
+      "path": "/api/catalog-images/5112238e286aa16ee8f0cc44a360a13b7d7d2ab4d63f55922cacb4202bc315cb.webp",
       "sourceUrl": "https://cdna.pcpartpicker.com/static/forever/images/product/6bd2cbaf780aea720a3b8a53d80ce635.jpg",
       "widthPx": 896,
       "heightPx": 896,
-      "bytes": 106402,
-      "sha256": "9b8e31778a0188d0c981548cb36a19db069de0a4678c336f456cef757a234235",
+      "bytes": 106754,
+      "sha256": "5112238e286aa16ee8f0cc44a360a13b7d7d2ab4d63f55922cacb4202bc315cb",
       "originalSha256": "161797354ff0a859d5eff1340ade7553bb476512f0e965e7274b14a06383bb5c",
       "backgroundThreshold": 246
     }
@@ -13560,12 +13560,12 @@
       "referencePriceDate": "2026-05-12"
     },
     "image": {
-      "path": "/api/catalog-images/7d4e46da80f226949e8b0882ae676e54e424e8daa99a60374bb89b122f35b2b1.webp",
+      "path": "/api/catalog-images/341707da0e66beec103d4433ed994eaec176eeb7c52f70780faf7c12c7c7bd32.webp",
       "sourceUrl": "https://cdna.pcpartpicker.com/static/forever/images/product/06efb58d593b0a752b4b4968048212ce.jpg",
       "widthPx": 896,
       "heightPx": 896,
-      "bytes": 43572,
-      "sha256": "7d4e46da80f226949e8b0882ae676e54e424e8daa99a60374bb89b122f35b2b1",
+      "bytes": 44622,
+      "sha256": "341707da0e66beec103d4433ed994eaec176eeb7c52f70780faf7c12c7c7bd32",
       "originalSha256": "0194d0b90c445d14e4fd5c7d9ef3e50fe0bed77b951cf60fbd4f4e09eb83f778",
       "backgroundThreshold": 246
     }
@@ -13675,12 +13675,12 @@
       "referencePriceDate": "2026-05-12"
     },
     "image": {
-      "path": "/api/catalog-images/ada2dc2a312a5c6539c269c5fd13333d9034b7a37033d34205f10992aba7cbb0.webp",
+      "path": "/api/catalog-images/da55f9ec267693a4690545a0b89be5ca3a83c880bcdefdcfd5998d5570c5b223.webp",
       "sourceUrl": "https://cdna.pcpartpicker.com/static/forever/images/product/2e8fb6030ba10ff70485270c09c209e4.jpg",
       "widthPx": 896,
       "heightPx": 896,
-      "bytes": 57784,
-      "sha256": "ada2dc2a312a5c6539c269c5fd13333d9034b7a37033d34205f10992aba7cbb0",
+      "bytes": 60076,
+      "sha256": "da55f9ec267693a4690545a0b89be5ca3a83c880bcdefdcfd5998d5570c5b223",
       "originalSha256": "72598204d47e41a4ec440619d69f08fbf83c271c1fbad72febff8e8d364d6eb6",
       "backgroundThreshold": 246
     }
@@ -13750,12 +13750,12 @@
       "referencePriceDate": "2026-05-12"
     },
     "image": {
-      "path": "/api/catalog-images/23b032d3497281c8abc91df1e564417cfbb80cf496e6c4dbcab19d76f6718cde.webp",
+      "path": "/api/catalog-images/54626107771f2e964d8df81f4c3d4ed63e235363864838441da7df7d9dc0f538.webp",
       "sourceUrl": "https://cdna.pcpartpicker.com/static/forever/images/product/bb057fd182d7e583b21a15de58be50cc.jpg",
       "widthPx": 896,
       "heightPx": 896,
-      "bytes": 69506,
-      "sha256": "23b032d3497281c8abc91df1e564417cfbb80cf496e6c4dbcab19d76f6718cde",
+      "bytes": 71814,
+      "sha256": "54626107771f2e964d8df81f4c3d4ed63e235363864838441da7df7d9dc0f538",
       "originalSha256": "9150a06edf2aa1464ed94c8a1177b00c108656680cfabbc256d323a236eb3ae2",
       "backgroundThreshold": 165
     }
@@ -13789,12 +13789,12 @@
       "referencePriceDate": "2026-05-12"
     },
     "image": {
-      "path": "/api/catalog-images/510cef6b945055a617737a67e272681413addbc627b5beb9e6a8341ac27ac5c0.webp",
+      "path": "/api/catalog-images/70b70baa1b947a2d753ac2385d9844bcb11a8072f84e25e2701e1e7ba4f91477.webp",
       "sourceUrl": "https://cdna.pcpartpicker.com/static/forever/images/product/380e4e901c90ee37c37f95daf095481b.jpg",
       "widthPx": 896,
       "heightPx": 896,
-      "bytes": 72750,
-      "sha256": "510cef6b945055a617737a67e272681413addbc627b5beb9e6a8341ac27ac5c0",
+      "bytes": 74926,
+      "sha256": "70b70baa1b947a2d753ac2385d9844bcb11a8072f84e25e2701e1e7ba4f91477",
       "originalSha256": "44bc104c3877bb62f292235b7813c3539614d3297289b76d8fde5c9f5250edfe",
       "backgroundThreshold": 246
     }
@@ -13866,12 +13866,12 @@
       "referencePriceDate": "2026-05-12"
     },
     "image": {
-      "path": "/api/catalog-images/72e183b447eb7c234cdb9f7f3ac1173cb17ae0e07bff52bad4a2c3eb9064557e.webp",
+      "path": "/api/catalog-images/a2a25ed852dda0cdc29311b78ef3b43df95ca376655c2028580df43dbd0b9960.webp",
       "sourceUrl": "https://cdna.pcpartpicker.com/static/forever/images/product/586841ed9160739668a55d1321c9494e.jpg",
       "widthPx": 896,
       "heightPx": 896,
-      "bytes": 77242,
-      "sha256": "72e183b447eb7c234cdb9f7f3ac1173cb17ae0e07bff52bad4a2c3eb9064557e",
+      "bytes": 77228,
+      "sha256": "a2a25ed852dda0cdc29311b78ef3b43df95ca376655c2028580df43dbd0b9960",
       "originalSha256": "10b496071b829844f90a657efaca9427b125be645171e88ce72406fd348ed5a6",
       "backgroundThreshold": 246
     }
@@ -13903,12 +13903,12 @@
       "referencePriceDate": "2026-05-12"
     },
     "image": {
-      "path": "/api/catalog-images/233605b75085a0f55f1ca07a6e98db5888ae35a8a7d754d4a8d80628f61fccac.webp",
+      "path": "/api/catalog-images/3d49235a467583041551459612af96eb7f889d62be67cb04bc8ecb0d36c4e30e.webp",
       "sourceUrl": "https://cdna.pcpartpicker.com/static/forever/images/product/e2cf4624a2d1a1d5f15336e2ad3c14b0.jpg",
       "widthPx": 896,
       "heightPx": 896,
-      "bytes": 142756,
-      "sha256": "233605b75085a0f55f1ca07a6e98db5888ae35a8a7d754d4a8d80628f61fccac",
+      "bytes": 140752,
+      "sha256": "3d49235a467583041551459612af96eb7f889d62be67cb04bc8ecb0d36c4e30e",
       "originalSha256": "527792206bc5457e5206044c6af7c057f5b918ec1a726bb5250f08cca906484e",
       "backgroundThreshold": 165
     }
@@ -13942,12 +13942,12 @@
       "referencePriceDate": "2026-05-12"
     },
     "image": {
-      "path": "/api/catalog-images/14b55468c9e3a378cecf43fa7ab967b131f4e4690b0ae4aba254ffc601505282.webp",
+      "path": "/api/catalog-images/6f84d570855503cafe13d6a47c21bdab33aa57ef383ece81a6465ba42f669597.webp",
       "sourceUrl": "https://cdna.pcpartpicker.com/static/forever/images/product/ef83ac7b40f303152fbb47b6db45c9ca.jpg",
       "widthPx": 896,
       "heightPx": 896,
-      "bytes": 62396,
-      "sha256": "14b55468c9e3a378cecf43fa7ab967b131f4e4690b0ae4aba254ffc601505282",
+      "bytes": 62836,
+      "sha256": "6f84d570855503cafe13d6a47c21bdab33aa57ef383ece81a6465ba42f669597",
       "originalSha256": "f44569f119a942c91387a3c1bc9510778e7ba0038a9e2ab33361c872570ebb01",
       "backgroundThreshold": 246
     }
@@ -13981,12 +13981,12 @@
       "referencePriceDate": "2026-05-12"
     },
     "image": {
-      "path": "/api/catalog-images/1ff693238c0fc3bcf80c90ecd5ab5a0a32d0cb358da5a469e8248e8a32f97a34.webp",
+      "path": "/api/catalog-images/24dc6c1c7ef4a70a116196efbf5e5de7749ae7da0b7f59b16fea517fb003f835.webp",
       "sourceUrl": "https://cdna.pcpartpicker.com/static/forever/images/product/1937f6fcb0b4f6bc658299c0667f4562.jpg",
       "widthPx": 896,
       "heightPx": 896,
-      "bytes": 47194,
-      "sha256": "1ff693238c0fc3bcf80c90ecd5ab5a0a32d0cb358da5a469e8248e8a32f97a34",
+      "bytes": 46872,
+      "sha256": "24dc6c1c7ef4a70a116196efbf5e5de7749ae7da0b7f59b16fea517fb003f835",
       "originalSha256": "15aa24a2d9d4f283c6d70144a26ce84c3a4fb93b0b0544e6e025834d16ff43b5",
       "backgroundThreshold": 246
     }
@@ -14133,12 +14133,12 @@
       "referencePriceDate": "2026-05-12"
     },
     "image": {
-      "path": "/api/catalog-images/182624208b23c8df21870ab87c0c7e3cdac081c0a45e384ab79422db4909e6a6.webp",
+      "path": "/api/catalog-images/97616487175fe330fd2bc80e0b8ec99cbc4142fddaa36fe6e0e695d96e7ac71b.webp",
       "sourceUrl": "https://cdna.pcpartpicker.com/static/forever/images/product/aba78f3e5e8c4fbe22c28f66c5d9c60b.jpg",
       "widthPx": 896,
       "heightPx": 896,
-      "bytes": 60558,
-      "sha256": "182624208b23c8df21870ab87c0c7e3cdac081c0a45e384ab79422db4909e6a6",
+      "bytes": 62924,
+      "sha256": "97616487175fe330fd2bc80e0b8ec99cbc4142fddaa36fe6e0e695d96e7ac71b",
       "originalSha256": "ee6f3033350a7070761aea8c30840fcbc3ba65e84b3a77a4b2905bb10f663467",
       "backgroundThreshold": 246
     }
@@ -14247,12 +14247,12 @@
       "referencePriceDate": "2026-05-12"
     },
     "image": {
-      "path": "/api/catalog-images/02d083dbdf99c762208b00a3f02ac9dac647e9de7ff52ff2e81232d468ebb7e4.webp",
+      "path": "/api/catalog-images/a2caf4d60a1279a61c936bdf50aeec16aaa2936efbf6eab6c0d1de491c162cc3.webp",
       "sourceUrl": "https://cdna.pcpartpicker.com/static/forever/images/product/189e62900f9bc7e485321e6b8a2f0a6e.jpg",
       "widthPx": 896,
       "heightPx": 896,
-      "bytes": 32356,
-      "sha256": "02d083dbdf99c762208b00a3f02ac9dac647e9de7ff52ff2e81232d468ebb7e4",
+      "bytes": 28100,
+      "sha256": "a2caf4d60a1279a61c936bdf50aeec16aaa2936efbf6eab6c0d1de491c162cc3",
       "originalSha256": "a55b2a9611f022d921ace49eea5734ffda0ac8515bafdb4c0fd8e5ae8af9fdb4",
       "backgroundThreshold": 246
     }
@@ -14285,12 +14285,12 @@
       "referencePriceDate": "2026-05-12"
     },
     "image": {
-      "path": "/api/catalog-images/937dbd8bcd7ae32fe373f1143f9b44c0297b1d42aecd58c84174cfaa4a821048.webp",
+      "path": "/api/catalog-images/dc0baa52325b4092970ec24e6cb4da0bc05218831ba9cd33137519ccfb96b22e.webp",
       "sourceUrl": "https://cdna.pcpartpicker.com/static/forever/images/product/5deeaf924f2581fd0676d61583a3246a.jpg",
       "widthPx": 896,
       "heightPx": 896,
-      "bytes": 57770,
-      "sha256": "937dbd8bcd7ae32fe373f1143f9b44c0297b1d42aecd58c84174cfaa4a821048",
+      "bytes": 60276,
+      "sha256": "dc0baa52325b4092970ec24e6cb4da0bc05218831ba9cd33137519ccfb96b22e",
       "originalSha256": "a737c7a907b90582dcb540c2878ae7208085bd8cd268c586de3203e11c1524d3",
       "backgroundThreshold": 246
     }
@@ -14472,12 +14472,12 @@
       "referencePriceDate": "2026-05-12"
     },
     "image": {
-      "path": "/api/catalog-images/8596e81816a86f48cea01e97243059c19eaa541090ca15c6657d8b53ae5471f3.webp",
+      "path": "/api/catalog-images/e881b970a3dc7879d5f866eb473846fb7e3d92fa9da2d31fb135aaf83390cd92.webp",
       "sourceUrl": "https://cdna.pcpartpicker.com/static/forever/images/product/6da0c8f15d8814831485635c9676d23a.jpg",
       "widthPx": 896,
       "heightPx": 896,
-      "bytes": 90004,
-      "sha256": "8596e81816a86f48cea01e97243059c19eaa541090ca15c6657d8b53ae5471f3",
+      "bytes": 90318,
+      "sha256": "e881b970a3dc7879d5f866eb473846fb7e3d92fa9da2d31fb135aaf83390cd92",
       "originalSha256": "a415ce18e784c8363e2d82d56b45d46468349be7e87cd05b7983748489277aac",
       "backgroundThreshold": 246
     }
@@ -14509,12 +14509,12 @@
       "referencePriceDate": "2026-05-12"
     },
     "image": {
-      "path": "/api/catalog-images/dbb2cee2be09c15328d160d9ee8c1cdee5d8b71a41932382a020f6bc40948775.webp",
+      "path": "/api/catalog-images/aeb8b7e22a48bdd18d4e531e37f4950f01043a00c5917af25e05e52d210f3bc9.webp",
       "sourceUrl": "https://cdna.pcpartpicker.com/static/forever/images/product/882cbc6a90eb5a67014417560e8a44b8.jpg",
       "widthPx": 896,
       "heightPx": 896,
-      "bytes": 42724,
-      "sha256": "dbb2cee2be09c15328d160d9ee8c1cdee5d8b71a41932382a020f6bc40948775",
+      "bytes": 46062,
+      "sha256": "aeb8b7e22a48bdd18d4e531e37f4950f01043a00c5917af25e05e52d210f3bc9",
       "originalSha256": "36ed43132cbe63b05db1478a26436828aa4f72906d6d8cf97e11f8922a7f1f01",
       "backgroundThreshold": 246
     }
@@ -14548,12 +14548,12 @@
       "referencePriceDate": "2026-05-12"
     },
     "image": {
-      "path": "/api/catalog-images/18bc8ee29ab5b343dd166b0721233b52835d5335864bc41d447eb82bee870740.webp",
+      "path": "/api/catalog-images/16ab9175830fe3521fadbb864d777a450b14002d0b66ac5079938e045af85dd8.webp",
       "sourceUrl": "https://cdna.pcpartpicker.com/static/forever/images/product/90a92d9ee9876f438875683ebaaf1381.jpg",
       "widthPx": 896,
       "heightPx": 896,
-      "bytes": 95008,
-      "sha256": "18bc8ee29ab5b343dd166b0721233b52835d5335864bc41d447eb82bee870740",
+      "bytes": 102892,
+      "sha256": "16ab9175830fe3521fadbb864d777a450b14002d0b66ac5079938e045af85dd8",
       "originalSha256": "443353ad191d3f6c7fb447688bb684cfc6469baeb09443cbbf3694815f117a24",
       "backgroundThreshold": 246
     }
@@ -14623,12 +14623,12 @@
       "referencePriceDate": "2026-05-12"
     },
     "image": {
-      "path": "/api/catalog-images/91995c65b49ac9a137984d12ddc968ee651eef45ac4484037303a4b3da330e58.webp",
+      "path": "/api/catalog-images/827afb6861213421018b2a40d5312212deb68ccc37b35d61eafc0c87598d5dc9.webp",
       "sourceUrl": "https://cdna.pcpartpicker.com/static/forever/images/product/a504fae7c99570b6f3e6c9601d2e1a80.jpg",
       "widthPx": 896,
       "heightPx": 896,
-      "bytes": 70684,
-      "sha256": "91995c65b49ac9a137984d12ddc968ee651eef45ac4484037303a4b3da330e58",
+      "bytes": 71452,
+      "sha256": "827afb6861213421018b2a40d5312212deb68ccc37b35d61eafc0c87598d5dc9",
       "originalSha256": "365812af0c6e5f20dbeb6aec5e8c55b9e8d9bf4000e2f4dc89ec377cdc720ac9",
       "backgroundThreshold": 246
     }
@@ -14662,12 +14662,12 @@
       "referencePriceDate": "2026-05-12"
     },
     "image": {
-      "path": "/api/catalog-images/42eb7ea7e5f29f85ddb4b94742c607310b37b641daa69730aa480c985562c201.webp",
+      "path": "/api/catalog-images/b39c3795485d726913f1bef83dd8755e60168bc4736ac83f1ad3f407fc886f3f.webp",
       "sourceUrl": "https://cdna.pcpartpicker.com/static/forever/images/product/0610d363ccccf52837f07d811e4eb2a3.jpg",
       "widthPx": 896,
       "heightPx": 896,
-      "bytes": 45670,
-      "sha256": "42eb7ea7e5f29f85ddb4b94742c607310b37b641daa69730aa480c985562c201",
+      "bytes": 45410,
+      "sha256": "b39c3795485d726913f1bef83dd8755e60168bc4736ac83f1ad3f407fc886f3f",
       "originalSha256": "0621e1e1109a872e9f722bc6cfbd7fc24e742a0d534c1bfd193f39ec5cfeca80",
       "backgroundThreshold": 246
     }
@@ -14701,12 +14701,12 @@
       "referencePriceDate": "2026-05-12"
     },
     "image": {
-      "path": "/api/catalog-images/5f30c679e9740f33dd5424a1d74fd19aca748ab562cc4ccfbaa605fe19034598.webp",
+      "path": "/api/catalog-images/b2ecbe04c0b5b943ce0db8f2e2bf522a0c4ea43bb141a90328a9b9b076c3886c.webp",
       "sourceUrl": "https://cdna.pcpartpicker.com/static/forever/images/product/8565cae93ed1297a0b905f02db4b9b99.jpg",
       "widthPx": 896,
       "heightPx": 896,
-      "bytes": 70304,
-      "sha256": "5f30c679e9740f33dd5424a1d74fd19aca748ab562cc4ccfbaa605fe19034598",
+      "bytes": 72324,
+      "sha256": "b2ecbe04c0b5b943ce0db8f2e2bf522a0c4ea43bb141a90328a9b9b076c3886c",
       "originalSha256": "f48e7c7d26f6bd6ac30aeb3b18c0d901205f2068384e7714f6bfbfaf4a888035",
       "backgroundThreshold": 246
     }
@@ -14739,12 +14739,12 @@
       "referencePriceDate": "2026-05-12"
     },
     "image": {
-      "path": "/api/catalog-images/f0d31c49284d901a0eb125dcdc3882d9f6762924fe4b8f5c7686a589f2392593.webp",
+      "path": "/api/catalog-images/8740d14c44fc4148c2ec2c9e2eee1ca4bd3a23f91417a3085120d76c14fb9c53.webp",
       "sourceUrl": "https://cdna.pcpartpicker.com/static/forever/images/product/dcba5154b41f5dcef594caf7d6649759.jpg",
       "widthPx": 896,
       "heightPx": 896,
-      "bytes": 60678,
-      "sha256": "f0d31c49284d901a0eb125dcdc3882d9f6762924fe4b8f5c7686a589f2392593",
+      "bytes": 64910,
+      "sha256": "8740d14c44fc4148c2ec2c9e2eee1ca4bd3a23f91417a3085120d76c14fb9c53",
       "originalSha256": "b2894879ca53dd08ea1123fff2a87be021bdbe6f2ca957d6340d27f4482a1e5f",
       "backgroundThreshold": 246
     }
@@ -14888,12 +14888,12 @@
       "referencePriceDate": "2025-07-23"
     },
     "image": {
-      "path": "/api/catalog-images/3381688c7d8da810a9e2d59583231c6a33e6bc8c9ed309d7d9f325b7d3c5415e.webp",
+      "path": "/api/catalog-images/bef17949edd1b2d49a7068bf4d9da0d1d3a3755d1df5587bc0cd7f663bb297c1.webp",
       "sourceUrl": "https://www.arctic.de/media/51/49/e8/1583760048/P12_PWM_PST_Black_01.jpg",
       "widthPx": 896,
       "heightPx": 896,
-      "bytes": 89470,
-      "sha256": "3381688c7d8da810a9e2d59583231c6a33e6bc8c9ed309d7d9f325b7d3c5415e",
+      "bytes": 120040,
+      "sha256": "bef17949edd1b2d49a7068bf4d9da0d1d3a3755d1df5587bc0cd7f663bb297c1",
       "originalSha256": "4349d68e69267ca9e446d826e8923be8b7ae5ea42e493a7d77afa4c6e5d08ee8",
       "backgroundThreshold": 246
     }
@@ -14963,12 +14963,12 @@
       "referencePriceDate": "2025-07-23"
     },
     "image": {
-      "path": "/api/catalog-images/af49c4bf6195f76a42f2f93afe42d4bdc66a27901b8d024929c4b90d20d45c2d.webp",
+      "path": "/api/catalog-images/d6a4494aade074d053da361235105082f11184d264782ae4f39f25d74f41f8da.webp",
       "sourceUrl": "https://www.arctic.de/media/c4/92/18/1589366395/P12_PWM_PST_Value_Pack_G01.jpg",
       "widthPx": 896,
       "heightPx": 896,
-      "bytes": 57286,
-      "sha256": "af49c4bf6195f76a42f2f93afe42d4bdc66a27901b8d024929c4b90d20d45c2d",
+      "bytes": 72118,
+      "sha256": "d6a4494aade074d053da361235105082f11184d264782ae4f39f25d74f41f8da",
       "originalSha256": "8222829599d36dbff2b739d4f135e20259ed02809a27405d8b34a22599f169fb",
       "backgroundThreshold": 246
     }
@@ -15000,14 +15000,14 @@
       "referencePriceDate": "2025-07-23"
     },
     "image": {
-      "path": "/api/catalog-images/5258a85b57046f5b9b91597db3f5056ce0abd8b5ea0d32049b8cb4c64d9029a3.webp",
+      "path": "/api/catalog-images/99b8c6acf33fa2151be85e8f533cd949179b4cc2ed3ea7ae06eb560f25127eb1.webp",
       "sourceUrl": "https://cdn.noctua.at/media/nf_a12x25_1.jpg",
       "widthPx": 896,
       "heightPx": 896,
-      "bytes": 66292,
-      "sha256": "5258a85b57046f5b9b91597db3f5056ce0abd8b5ea0d32049b8cb4c64d9029a3",
+      "bytes": 100694,
+      "sha256": "99b8c6acf33fa2151be85e8f533cd949179b4cc2ed3ea7ae06eb560f25127eb1",
       "originalSha256": "b964da461fd6716ea55966506edb4c01454b17928ee39853ad6b449f28dcc2a9",
-      "backgroundThreshold": 246
+      "backgroundThreshold": 193
     }
   },
   {
@@ -15037,14 +15037,14 @@
       "referencePriceDate": "2025-07-23"
     },
     "image": {
-      "path": "/api/catalog-images/6fb36042e912abad40d833ff452c68a96a611218a34767d02c3e22f45a82679d.webp",
+      "path": "/api/catalog-images/04ff190d627f3cb69a03830d1e9012ad7a977e3e96db751aeb61b4551054eb6d.webp",
       "sourceUrl": "https://cdn.noctua.at/media/nf_p12_redux_1.jpg",
       "widthPx": 896,
       "heightPx": 896,
-      "bytes": 52822,
-      "sha256": "6fb36042e912abad40d833ff452c68a96a611218a34767d02c3e22f45a82679d",
+      "bytes": 73374,
+      "sha256": "04ff190d627f3cb69a03830d1e9012ad7a977e3e96db751aeb61b4551054eb6d",
       "originalSha256": "3f9fdec81782a50f5936f1ef9d9da84737141efc7674a1fe6d343aa76e9d0e8d",
-      "backgroundThreshold": 246
+      "backgroundThreshold": 193
     }
   },
   {
@@ -15447,14 +15447,14 @@
       "referencePriceDate": "2025-07-23"
     },
     "image": {
-      "path": "/api/catalog-images/8236c73a2891adb52f54fc272c0d04222f23bd83c956a02a950283e0f1cf8a42.webp",
+      "path": "/api/catalog-images/faf6ad65279386257aed4e0cf8abf67f9a8194bfa68199254af03e5ea536f41d.webp",
       "sourceUrl": "https://cdn.noctua.at/media/nf_a14_1.jpg",
       "widthPx": 896,
       "heightPx": 896,
-      "bytes": 41920,
-      "sha256": "8236c73a2891adb52f54fc272c0d04222f23bd83c956a02a950283e0f1cf8a42",
+      "bytes": 70328,
+      "sha256": "faf6ad65279386257aed4e0cf8abf67f9a8194bfa68199254af03e5ea536f41d",
       "originalSha256": "07a82ff81fe5111de7c0ba6645e445c07e90f254dca33adff05ae94649274a84",
-      "backgroundThreshold": 246
+      "backgroundThreshold": 193
     }
   },
   {
@@ -15521,14 +15521,14 @@
       "referencePriceDate": "2025-07-23"
     },
     "image": {
-      "path": "/api/catalog-images/5c8d0c8dc2d73e498d83432ed1c663d994a58b5fc4b3420f8775a42ab192739a.webp",
+      "path": "/api/catalog-images/51c18f00f3f9d164f3f4fa526702d361ad61bf2410ba2b79b0a767bd4cd8de46.webp",
       "sourceUrl": "https://cdn.noctua.at/media/noctua_nf_a12_15_2.jpg",
       "widthPx": 896,
       "heightPx": 896,
-      "bytes": 51150,
-      "sha256": "5c8d0c8dc2d73e498d83432ed1c663d994a58b5fc4b3420f8775a42ab192739a",
+      "bytes": 84392,
+      "sha256": "51c18f00f3f9d164f3f4fa526702d361ad61bf2410ba2b79b0a767bd4cd8de46",
       "originalSha256": "5f6c97c18add6f8e8be23df354fa473117c96f2fe54f965332e99ee36c99f72d",
-      "backgroundThreshold": 246
+      "backgroundThreshold": 193
     }
   },
   {
@@ -15558,14 +15558,14 @@
       "referencePriceDate": "2025-07-23"
     },
     "image": {
-      "path": "/api/catalog-images/1902bf477a2f793415dcf4da2890072b770bdcce9576b79fbda0f63f9c8a207e.webp",
+      "path": "/api/catalog-images/11f3505aa4d9f78ac0f9e0aa4fbed6ff95f7832f508537f570929ab76815aa2c.webp",
       "sourceUrl": "https://cdn.noctua.at/media/nf_f12_1.jpg",
       "widthPx": 896,
       "heightPx": 896,
-      "bytes": 49280,
-      "sha256": "1902bf477a2f793415dcf4da2890072b770bdcce9576b79fbda0f63f9c8a207e",
+      "bytes": 77292,
+      "sha256": "11f3505aa4d9f78ac0f9e0aa4fbed6ff95f7832f508537f570929ab76815aa2c",
       "originalSha256": "62093e1c7d21dfa37a422fa9b2371c9d2001b7a7237228a0e1c3eefa91848813",
-      "backgroundThreshold": 246
+      "backgroundThreshold": 193
     }
   },
   {
@@ -15632,12 +15632,12 @@
       "referencePriceDate": "2025-07-23"
     },
     "image": {
-      "path": "/api/catalog-images/dd9ddc9e8eebbc65d83d4e1c205babc72dcb414282bc730d33c13913b37a9540.webp",
+      "path": "/api/catalog-images/029967f5baab0bd715a49f025472e0b97a24939df0b643c6346a9c8932b6ac98.webp",
       "sourceUrl": "https://www.arctic.de/media/b7/20/1c/1610529200/p12-slim-pwm-pst-g01.jpg",
       "widthPx": 896,
       "heightPx": 896,
-      "bytes": 67360,
-      "sha256": "dd9ddc9e8eebbc65d83d4e1c205babc72dcb414282bc730d33c13913b37a9540",
+      "bytes": 116954,
+      "sha256": "029967f5baab0bd715a49f025472e0b97a24939df0b643c6346a9c8932b6ac98",
       "originalSha256": "607ac867eb79170e017c01f49f9d7a7d12fefed3328813031c101137c863c445",
       "backgroundThreshold": 246
     }
@@ -15744,14 +15744,14 @@
       "referencePriceDate": "2025-07-23"
     },
     "image": {
-      "path": "/api/catalog-images/7513378cab019368f879a3711f71d90262970acc17cb122ffd444e5e1a4003b8.webp",
+      "path": "/api/catalog-images/850615288c52f71cb1ad41e6818f3b688e52dd725371876047a8559472fc6be2.webp",
       "sourceUrl": "https://cdn.noctua.at/media/nf_a8_1.jpg",
       "widthPx": 896,
       "heightPx": 896,
-      "bytes": 42062,
-      "sha256": "7513378cab019368f879a3711f71d90262970acc17cb122ffd444e5e1a4003b8",
+      "bytes": 63770,
+      "sha256": "850615288c52f71cb1ad41e6818f3b688e52dd725371876047a8559472fc6be2",
       "originalSha256": "0af44dab2418d8c1d2a6092f915877fc9028a34fa527b745c6dea66ca31f1c0e",
-      "backgroundThreshold": 246
+      "backgroundThreshold": 193
     }
   },
   {
@@ -15781,14 +15781,14 @@
       "referencePriceDate": "2025-07-23"
     },
     "image": {
-      "path": "/api/catalog-images/5210026e4617724809ecf504d8f809da6e584b39223eeb0101c66e10b24e13df.webp",
+      "path": "/api/catalog-images/a2c614d8aa13e3b1451afbeadd960ef37bfaa00c22871bfaad7ddedbf8415133.webp",
       "sourceUrl": "https://cdn.noctua.at/media/nf_a9_1.jpg",
       "widthPx": 896,
       "heightPx": 896,
-      "bytes": 40922,
-      "sha256": "5210026e4617724809ecf504d8f809da6e584b39223eeb0101c66e10b24e13df",
+      "bytes": 67970,
+      "sha256": "a2c614d8aa13e3b1451afbeadd960ef37bfaa00c22871bfaad7ddedbf8415133",
       "originalSha256": "714d82e6c3150034f4d0124d60643cc0dbb6b2a6f5c2420ec5dd61cdafbad39f",
-      "backgroundThreshold": 246
+      "backgroundThreshold": 193
     }
   },
   {
@@ -15818,14 +15818,14 @@
       "referencePriceDate": "2025-07-23"
     },
     "image": {
-      "path": "/api/catalog-images/23a2716fe16397ed6e9854e7a8674d4a2eac9a6c9a6dd73ce09f8afc1b1d8308.webp",
+      "path": "/api/catalog-images/649162eea40c7d050fb7a9434b0c93f88c9104dff0f38e824cd3ceeee28edd93.webp",
       "sourceUrl": "https://cdn.noctua.at/media/noctua_nf_a20_1.jpg",
       "widthPx": 896,
       "heightPx": 896,
-      "bytes": 46792,
-      "sha256": "23a2716fe16397ed6e9854e7a8674d4a2eac9a6c9a6dd73ce09f8afc1b1d8308",
+      "bytes": 63734,
+      "sha256": "649162eea40c7d050fb7a9434b0c93f88c9104dff0f38e824cd3ceeee28edd93",
       "originalSha256": "5d922de5a2ae55579af1e1d2528a1d797e5314914c2037a8099d23aea8cf9148",
-      "backgroundThreshold": 246
+      "backgroundThreshold": 193
     }
   },
   {
@@ -15892,14 +15892,14 @@
       "referencePriceDate": "2025-07-23"
     },
     "image": {
-      "path": "/api/catalog-images/66cde96f043be393f7cceee0714cfbbd7d7ef519fb7fe64b46d61840cabfbd58.webp",
+      "path": "/api/catalog-images/8323c2134b1bb01a803b4e8da190b8d6ff290beefbc6a66a4bdedcb3b2758488.webp",
       "sourceUrl": "https://cdn.noctua.at/media/noctua_nf_a4x20_3.jpg",
       "widthPx": 896,
       "heightPx": 896,
-      "bytes": 42950,
-      "sha256": "66cde96f043be393f7cceee0714cfbbd7d7ef519fb7fe64b46d61840cabfbd58",
+      "bytes": 52680,
+      "sha256": "8323c2134b1bb01a803b4e8da190b8d6ff290beefbc6a66a4bdedcb3b2758488",
       "originalSha256": "883aa9fb52cb02a7b60a3ae1cd73796f890d893ca0ec5bc5863da2cbf6973604",
-      "backgroundThreshold": 246
+      "backgroundThreshold": 193
     }
   },
   {
@@ -15929,14 +15929,14 @@
       "referencePriceDate": "2025-07-23"
     },
     "image": {
-      "path": "/api/catalog-images/1b546524b3174f70509b706d7fd50854864023d080f9231f677db87368311aa2.webp",
+      "path": "/api/catalog-images/909ed11d879c903fc6cbe118ee975671b2c2882425fd2d7cbe50bdea7d70e214.webp",
       "sourceUrl": "https://cdn.noctua.at/media/noctua_nf_a6x25_1.jpg",
       "widthPx": 896,
       "heightPx": 896,
-      "bytes": 50242,
-      "sha256": "1b546524b3174f70509b706d7fd50854864023d080f9231f677db87368311aa2",
+      "bytes": 70666,
+      "sha256": "909ed11d879c903fc6cbe118ee975671b2c2882425fd2d7cbe50bdea7d70e214",
       "originalSha256": "d2a0851761514efa730966f3a7cdea4e6a666a2a46a976c1745defdccd026c54",
-      "backgroundThreshold": 246
+      "backgroundThreshold": 193
     }
   }
 ]
