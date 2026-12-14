@@ -41,3 +41,6 @@ export const calloutNumber = (category: ComponentCategory) =>
 
 export const isCategory = (value: string | null): value is ComponentCategory =>
   value !== null && value in CATEGORIES
+
+/** A category name for the middle of a sentence: lower case, except a leading acronym ("CPU cooler"). */
+export const inSentence = (name: string) => (/^[A-Z]{2}/.test(name) ? name : name.charAt(0).toLowerCase() + name.slice(1))

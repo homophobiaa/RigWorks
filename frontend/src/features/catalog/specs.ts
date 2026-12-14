@@ -1,4 +1,4 @@
-import { formatNumber, formatQuantity } from '../../lib/format'
+import { formatCapacity, formatNumber, formatQuantity } from '../../lib/format'
 import type { CatalogItem } from './categories'
 import type { components } from '../../services/api/schema'
 
@@ -20,8 +20,7 @@ const quantity = (value: number | null | undefined, unit: string) => (value == n
 const list = (values: string[] | null | undefined) => (values && values.length > 0 ? values.join(', ') : null)
 const generation = (value: MemoryGeneration | null | undefined) => (value ? value.toUpperCase() : null)
 /** Drive capacity in decimal units: 1 TB is 1,000 GB. */
-const capacity = (gigabytes: number | null) =>
-  gigabytes === null ? null : gigabytes >= 1000 ? formatQuantity(gigabytes / 1000, 'TB') : formatQuantity(gigabytes, 'GB')
+const capacity = (gigabytes: number | null) => (gigabytes === null ? null : formatCapacity(gigabytes))
 const kit = (modules: number | null, perModule: number | null) =>
   modules === null || perModule === null ? null : `${formatNumber(modules)} ${TIMES} ${formatQuantity(perModule, 'GiB')}`
 

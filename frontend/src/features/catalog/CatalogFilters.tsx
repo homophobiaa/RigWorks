@@ -1,42 +1,16 @@
-import { useEffect, useEffectEvent, useId, useState } from 'react'
+import { useId } from 'react'
 import { CircleAlert, Search, X } from 'lucide-react'
 import { Button } from '../../components/Button/Button'
 import { TextField } from '../../components/Field/TextField'
 import { SelectField } from '../../components/Field/SelectField'
 import fieldStyles from '../../components/Field/Field.module.css'
+import { useDebouncedText } from '../../hooks/useDebouncedText'
 import type { Resource } from '../../hooks/useResource'
 import type { BrandSummary } from './categories'
 import { activeFilterCount, priceRangeProblem, type CatalogParams } from './useCatalogParams'
 import styles from './CatalogFilters.module.css'
 
 const ALL_BRANDS = 'all'
-
-interface DebouncedFieldProps {
-  /** The committed value from the URL. */
-  value: string
-  onCommit: (value: string) => void
-  delay: number
-}
-
-/**
- * Local text that follows typing immediately and commits after a pause. When
- * the committed value changes elsewhere (clear, back button) the text follows.
- */
-function useDebouncedText({ value, onCommit, delay }: DebouncedFieldProps) {
-  const [draft, setDraft] = useState(value)
-  const [committed, setCommitted] = useState(value)
-  if (value !== committed) {
-    setCommitted(value)
-    setDraft(value)
-  }
-  const commit = useEffectEvent(onCommit)
-  useEffect(() => {
-    if (draft === value) return
-    const timer = window.setTimeout(() => commit(draft), delay)
-    return () => window.clearTimeout(timer)
-  }, [draft, value, delay])
-  return [draft, setDraft] as const
-}
 
 interface CatalogFiltersProps {
   params: CatalogParams

@@ -29,3 +29,11 @@ const isoDay = (iso: string) => new Date(`${iso.slice(0, 10)}T00:00:00Z`)
 export const formatDate = (iso: string) => dateFormatter.format(isoDay(iso))
 /** "May 2026" from an ISO date, for compact labels. */
 export const formatMonth = (iso: string) => monthFormatter.format(isoDay(iso))
+
+const percentFormatter = new Intl.NumberFormat(FORMAT_LOCALE, { style: 'percent', maximumFractionDigits: 0 })
+/** "31%" from 0.31. */
+export const formatPercent = (ratio: number) => percentFormatter.format(ratio)
+
+/** Drive capacity in decimal units, as drives are sold: 1 TB is 1,000 GB. */
+export const formatCapacity = (gigabytes: number) =>
+  gigabytes >= 1000 ? formatQuantity(gigabytes / 1000, 'TB') : formatQuantity(gigabytes, 'GB')

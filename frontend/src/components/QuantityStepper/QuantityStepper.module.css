@@ -1,0 +1,49 @@
+/* DESIGN.md quantity-stepper: one bordered control, tabular digits, 44px targets on touch. */
+.stepper {
+  display: inline-flex;
+  align-items: center;
+  height: var(--components-quantity-stepper-height);
+  border: 1px solid var(--colors-control-border);
+  border-radius: var(--rounded-md);
+  background: var(--colors-surface-2);
+  transition: border-color var(--motion-duration-quick) var(--motion-easing-productive-standard);
+}
+.stepper:focus-within { border-color: var(--colors-primary); }
+.step {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 100%;
+  border-radius: var(--rounded-sm);
+  color: var(--colors-ink-muted);
+  transition:
+    background-color var(--motion-duration-quick) var(--motion-easing-productive-standard),
+    color var(--motion-duration-quick) var(--motion-easing-productive-standard);
+}
+.step svg { width: 14px; height: 14px; }
+.step:disabled { cursor: not-allowed; color: var(--colors-ink-tertiary); }
+.step:focus-visible { outline-offset: -2px; }
+.input {
+  composes: bodySm from '../../styles/type.module.css';
+  width: 3.2ch;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--colors-ink);
+  font-variant-numeric: tabular-nums;
+  font-weight: var(--typography-button-font-weight);
+  text-align: center;
+  box-sizing: content-box;
+}
+.input:focus-visible { outline: none; }
+.unit { composes: bodySm from '../../styles/type.module.css'; padding-right: var(--spacing-xxs); color: var(--colors-ink-subtle); white-space: nowrap; }
+@media (hover: hover) and (pointer: fine) {
+  .step:hover:not(:disabled) { background: var(--colors-surface-3); color: var(--colors-ink); }
+}
+@media (pointer: coarse) {
+  .stepper { height: var(--components-text-input-min-height); }
+  .step { width: 44px; }
+}

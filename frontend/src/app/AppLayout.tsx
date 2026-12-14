@@ -30,7 +30,12 @@ export function AppLayout() {
         </div>
       </main>
       <Footer />
-      <ScrollRestoration />
+      {/*
+        Every freshly loaded document starts with the history key "default". Keyed by that
+        alone, typing a new address into the same tab would restore the scroll offset of the
+        page it replaced; the path keeps a reload's position without leaking it across pages.
+      */}
+      <ScrollRestoration getKey={(location) => (location.key === 'default' ? `${location.pathname}${location.search}` : location.key)} />
     </>
   )
 }

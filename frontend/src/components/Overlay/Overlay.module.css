@@ -1,0 +1,103 @@
+/* DESIGN.md modal and drawer: surface lift, a clear edge, and an exit one step shorter than the entrance. */
+.overlay {
+  position: fixed;
+  z-index: 54;
+  inset: 0;
+  background: var(--colors-overlay);
+  animation: fade var(--motion-duration-standard) var(--motion-easing-productive-standard);
+}
+.overlay[data-state='closed'] { animation: fadeOut var(--motion-duration-short) var(--motion-easing-productive-exit) forwards; }
+
+.modal {
+  position: fixed;
+  z-index: 55;
+  top: 50%;
+  left: 50%;
+  display: grid;
+  gap: var(--spacing-md);
+  width: min(440px, calc(100vw - var(--spacing-xl)));
+  max-height: calc(100dvh - var(--spacing-xl));
+  padding: var(--components-modal-padding);
+  border: 1px solid var(--colors-hairline-strong);
+  border-radius: var(--rounded-lg);
+  background: var(--colors-surface-1);
+  box-shadow: var(--elevation-shadow-modal), var(--elevation-edge-highlight);
+  overflow-y: auto;
+  transform: translate(-50%, -50%);
+  animation: modalIn var(--motion-duration-standard) var(--motion-easing-productive-enter);
+}
+.modal[data-state='closed'] { animation: modalOut var(--motion-duration-short) var(--motion-easing-productive-exit) forwards; }
+.modalHeader { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--spacing-md); }
+.modalTitle { composes: cardTitle from '../../styles/type.module.css'; }
+.description { color: var(--colors-ink-muted); }
+.modalFooter { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--spacing-xs); margin-top: var(--spacing-xs); }
+
+.close {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  margin: calc(var(--spacing-xs) * -1) calc(var(--spacing-xs) * -1) 0 0;
+  border-radius: var(--rounded-md);
+  color: var(--colors-ink-muted);
+  transition:
+    background-color var(--motion-duration-quick) var(--motion-easing-productive-standard),
+    color var(--motion-duration-quick) var(--motion-easing-productive-standard);
+}
+.close svg { width: 18px; height: 18px; }
+@media (hover: hover) and (pointer: fine) {
+  .close:hover { background: var(--colors-surface-2); color: var(--colors-ink); }
+}
+@media (pointer: coarse) {
+  .close { width: 44px; height: 44px; }
+}
+
+.sheet {
+  position: fixed;
+  z-index: 55;
+  display: flex;
+  flex-direction: column;
+  background: var(--colors-surface-1);
+  box-shadow: var(--elevation-shadow-modal);
+  overflow: hidden;
+}
+.right, .adaptive {
+  inset: 0 0 0 auto;
+  width: min(420px, 100vw);
+  border-left: 1px solid var(--colors-hairline-strong);
+  animation: slideLeft var(--motion-duration-standard) var(--motion-easing-productive-standard);
+}
+.right[data-state='closed'], .adaptive[data-state='closed'] {
+  animation: slideRight var(--motion-duration-short) var(--motion-easing-productive-exit) forwards;
+}
+.wide.right, .wide.adaptive { width: min(1180px, calc(100vw - var(--spacing-xxl))); }
+.bottom {
+  inset: auto 0 0 0;
+  max-height: 88dvh;
+  border-top: 1px solid var(--colors-hairline-strong);
+  border-radius: var(--rounded-xl) var(--rounded-xl) 0 0;
+  animation: slideUp var(--motion-duration-standard) var(--motion-easing-productive-standard);
+}
+.bottom[data-state='closed'] { animation: slideDown var(--motion-duration-short) var(--motion-easing-productive-exit) forwards; }
+
+/* On narrow screens an adaptive sheet is the whole screen: a workspace, not a sliver. */
+@media (max-width: 767px) {
+  .adaptive, .wide.adaptive {
+    inset: 0;
+    width: 100vw;
+    border-left: 0;
+    animation-name: slideUp;
+  }
+  .adaptive[data-state='closed'] { animation-name: slideDown; }
+}
+
+@keyframes fade { from { opacity: 0; } }
+@keyframes fadeOut { to { opacity: 0; } }
+@keyframes modalIn { from { opacity: 0; transform: translate(-50%, calc(-50% + 8px)); } }
+@keyframes modalOut { to { opacity: 0; } }
+@keyframes slideLeft { from { transform: translateX(100%); } }
+@keyframes slideRight { to { transform: translateX(100%); } }
+@keyframes slideUp { from { transform: translateY(100%); } }
+@keyframes slideDown { to { transform: translateY(100%); } }
