@@ -1,5 +1,22 @@
 # Development log
 
+## 2026-12-14 — Backend milestone 2 · PC configurator
+
+- Added stateless evaluation and owner-scoped build CRUD. Drafts may be
+  incomplete or incompatible. Regenerated the OpenAPI TypeScript schema.
+- Applied the additive BuildSelections migration. Multiple kits, drives and
+  case fans support distinct models and quantities. A CPU cooler fills its
+  own position. Classified the 57 existing CPU coolers and added two sourced
+  case fans. Repeat setup reported all 462 listings unchanged.
+- Added deterministic checks for sockets, RAM, clearances, storage and power.
+  The [frontend handoff](api.md#pc-configurator) documents status semantics,
+  aggregate totals, partial prices, the PSU heuristic and unsupported checks.
+- Verified Release build, 17 tests including six SQL tests, EF model parity,
+  TypeScript typecheck, setup and seed. Covered anonymous evaluation, CSRF,
+  cross-owner denial, incompatible drafts, mixed kits, repeated units,
+  multiple fan models, catalog restrictions and real-catalog examples.
+  The existing NU1902 Identity package warning persists.
+
 ## 2026-12-14 — Photographic image plate (design spec v2.2)
 
 - `DESIGN.md` v2.2 makes the photographic image plate an official pattern:

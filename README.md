@@ -80,7 +80,7 @@ No separate global EF, Vite, SQL command-line client or image processor is requi
    .NET user secrets. The scripts accept a local database named `RigWorks` with
    Windows authentication. An existing `ConnectionStrings__RigWorks` environment
    setting takes precedence over user secrets. Existing settings are preserved.
-4. **Check the summary.** A new catalog has 460 products, 43 brands, eight
+4. **Check the summary.** A new catalog has 462 products, 43 brands, eight
    categories and 460 images. Additional local entries can change the totals.
    Setup initializes roles and creates no user accounts.
 5. **Open Start.bat.** Browse anonymously or register and then sign in.
@@ -91,17 +91,17 @@ No separate global EF, Vite, SQL command-line client or image processor is requi
 
 ![RigWorks home screen with the interactive PC schematic](docs/screenshots/milestone-1.6/home-hero-desktop.png)
 
-- Browse 460 real parts from 43 brands in eight categories, each with its product
-  photograph. Search by model or brand, filter by price, sort and page through
+- Browse 462 real parts from 43 brands in eight categories, with 460 product
+  photographs. Search by model or brand, filter by price, sort and page through
   results. Filters persist in the URL.
 - Open a part to see its recorded specifications, a dated EUR reference price and
   links to its sources. Values the catalog does not hold are shown as not recorded.
 - Register, sign in and sign out with cookie sessions and antiforgery protection.
   Catalog editors and administrators can manage components through the API.
 - Explore the interactive home schematic, the featured hardware for each category
-  and the builder preview. Manual builds,
-  compatibility evaluation, budget calculations, saving, comparison and sharing
-  are planned.
+  and the builder preview. The [build API](docs/api.md#pc-configurator) supports
+  anonymous evaluation, quantities, budget and PSU estimates and private saved
+  drafts. The configurator interface, comparison and sharing are planned.
 
 | Catalog | Part page |
 | --- | --- |

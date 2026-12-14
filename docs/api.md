@@ -1,4 +1,4 @@
-# Backend milestone 1.5 · frontend handoff
+# Backend milestone 2 · frontend handoff
 
 Use `api` and `refreshCsrfToken` from `frontend/src/services/api/client.ts`.
 The generated paths and schemas are in `schema.d.ts`. Keep requests same-origin
@@ -31,6 +31,88 @@ credentials and lockout (five failed passwords, five minutes). Registration
 returns 409 for a duplicate account. Registration and login both return 409
 if already signed in. Authenticated users lacking permission receive 403.
 
+## PC configurator
+
+Use the generated `ConfigurationInput`, `BuildInput`, `Evaluation` and
+`SavedBuild` schemas. Bootstrap CSRF before **every session's first POST**,
+including anonymous evaluation. All writes use the same cookie/header flow.
+
+| Route | Request and result |
+| --- | --- |
+| POST `/api/builds/evaluate` | Public, stateless. `ConfigurationInput` → 200 `Evaluation` |
+| GET `/api/builds` | Owner only. 200 array of `{ id, name, budget, selectedCount }`, newest ID first. Count includes quantities |
+| POST `/api/builds` | Owner only. `BuildInput` → 201 `{ id, name, evaluation }` and Location |
+| GET `/api/builds/{id}` | Owner only. 200 `SavedBuild` with current catalog facts |
+| PUT `/api/builds/{id}` | Owner only. Full `BuildInput` replacement → 200 `SavedBuild` |
+| DELETE `/api/builds/{id}` | Owner only. 204 |
+
+Example with illustrative IDs. Resolve IDs from this installation's catalog.
+
+```ts
+const { data, error } = await api.POST('/api/builds/evaluate', {
+  body: {
+    budget: 1200,
+    selections: [
+      { category: 'Memory', componentId: 101, quantity: 2 },
+      { category: 'Storage', componentId: 202 },
+      { category: 'Storage', componentId: 203, quantity: 2 },
+      { category: 'Cooling', componentId: 304, quantity: 3 },
+    ],
+  },
+})
+```
+
+Add a required nonblank `name` (maximum 100 characters) to save. Omit
+`budget` or send null for no target. Amounts use the catalog EUR validation.
+Send `selections: []` for an empty draft. Use one line per distinct ID,
+up to 256 lines, with an integer quantity of 1–1,000 (default 1). Combine
+repeated units on one line. The server verifies each ID and category.
+
+- CPU, motherboard, GPU, PSU and case each accept one unit. Memory and storage
+  accept multiple products and units. One memory unit is a whole kit.
+- Cooling uses `component.cooling.kind`. A single `CpuCooler` can coexist with
+  multiple `CaseFan` products and quantities. A legacy null kind occupies the
+  single cooler position but leaves cooler completeness unverified.
+- Structural errors produce 400 validation details. Incomplete or incompatible
+  drafts can be saved. Private routes return 401 for anonymous callers and
+  404 for absent or foreign IDs. Handle 409 conflicts by refreshing the catalog
+  and build. Owner identity always comes from the authenticated session.
+
+### Reading an evaluation
+
+- Render all eight `slots` by category. Each has `isFilled` and a `parts`
+  array of `{ component, quantity, isCaseFan, allowsMultiple }`. Empty arrays
+  represent empty slots. `isComplete` requires all eight including a CPU
+  cooler. Fans are optional. Completeness is independent of check results.
+- `totals` contains memory GiB, module count, drive count, decimal storage GB
+  and case fan count. Unknown module or capacity values propagate as null.
+- `checks[]` includes stable `ruleId`, affected `categories`, `componentIds`,
+  `status` and `message`. Use the rule ID plus component IDs as the UI key.
+  RAM generation and drive checks can each appear multiple times. Display
+  `Compatible` for a passed individual check, `Incompatible` for a conflict,
+  `Warning` for conditional support or risk, `InsufficientData` for missing
+  facts and `NotApplicable` for absent parts or an irrelevant check.
+- `price.knownTotal` sums each known reference amount times quantity in EUR.
+  `price.isComplete` covers selected products only. `remaining` is signed
+  budget minus total when all prices and a budget are present. A negative
+  value is an overrun. `isOverBudget` can already be true for a partial
+  subtotal. Otherwise it is null while pricing or the target is unknown.
+- `power.estimatedWatts` rounds up CPU TDP + GPU reference board power +
+  60 W for the board and CPU cooling + 4 W per RAM module + 8 W per drive +
+  each fan's recorded input power (3 W fallback). A kit with unknown module
+  count contributes one module to this heuristic. `recommendedPsuWatts`
+  rounds the estimate times 1.25 up to whole watts. Both values are null
+  without CPU TDP and GPU reference power. Compare `selectedPsuWatts`
+  separately. These planning allowances are estimates. Boost loads, transient
+  spikes, cable ratings and exact system draw require independent checks.
+
+Storage interface, form factor and total drive limits are independent.
+A listed match does not prove a free compatible lane or slot. Fan placement,
+BIOS support, detailed radiator placement and RAM tuning remain unevaluated.
+Unlisted formats and sockets receive warnings because support lists can be
+partial. Conditional case layouts need manual review. Catalog data is sparse
+for PSU dimensions, GPU plug requirements and board storage support.
+
 ## Component catalog
 
 | Method and route | Response |
@@ -43,7 +125,8 @@ if already signed in. Authenticated users lacking permission receive 403.
 | PUT `/api/components/{id}` | Full replacement, 200 with `CatalogItem` or 404 |
 | DELETE `/api/components/{id}` | 204 or 404 |
 
-All reads are public. Writes require CatalogEditor or Admin and the CSRF header.
+Removing a selected product or changing its category or cooling kind returns 409.
+All catalog reads are public. Writes require CatalogEditor or Admin and the CSRF header.
 There is no public account or role elevation operation.
 
 `search` matches part or brand name (200 characters maximum). Combine `category`,
@@ -70,17 +153,17 @@ typed client. PUT clears omitted optional fields. Changes are last-write-wins.
 | Category | Optional block and fields |
 | --- | --- |
 | `Cpu` | `cpu` with `socket`, `coreCount`, `thermalDesignPowerWatts` |
-| `Motherboard` | `motherboard` with `socket`, `memoryGeneration`, `memorySlots`, `maxMemoryGiB`, `formFactor` |
+| `Motherboard` | `motherboard` with `socket`, `memoryGeneration`, `memorySlots`, `maxMemoryGiB`, `formFactor`, `storageInterfaces`, `storageFormFactors`, `maxStorageDrives` |
 | `Memory` | `memory` with `generation`, `moduleCount`, `capacityPerModuleGiB`, `speedMTs` (megatransfers per second), `casLatency` |
-| `Gpu` | `gpu` with `chipset`, `memoryGB`, `lengthMm`, `referenceBoardPowerWatts` |
+| `Gpu` | `gpu` with `chipset`, `memoryGB`, `lengthMm`, `referenceBoardPowerWatts`, `requiredEightPinCount`, `requiredSixteenPinCount` |
 | `Storage` | `storage` with `capacityGB`, `interface`, `formFactor`, `driveType`, `spindleRpm` |
-| `PowerSupply` | `powerSupply` with `wattageWatts`, `formFactor`, `efficiency`, `modularity`, `pcieSixPlusTwoPinCount`, `pcieSixteenPinCount` |
-| `Case` | `case` with `caseType`, `motherboardFormFactors` (array), `maxGpuLengthMm`, `maxCpuCoolerHeightMm`, `maxPsuLengthMm`, `maxFrontRadiatorMm`, `maxTopRadiatorMm`, `clearanceNote` |
-| `Cooling` | `cooling` with `supportedSockets` (array), `heightMm`, `radiatorSizeMm`, `maxFanRpm` |
+| `PowerSupply` | `powerSupply` with `wattageWatts`, `formFactor`, `efficiency`, `modularity`, `pcieSixPlusTwoPinCount`, `pcieSixteenPinCount`, `lengthMm` |
+| `Case` | `case` with `caseType`, `motherboardFormFactors` (array), `maxGpuLengthMm`, `maxCpuCoolerHeightMm`, `maxPsuLengthMm`, `maxFrontRadiatorMm`, `maxTopRadiatorMm`, `clearanceNote`, `powerSupplyFormFactors` |
+| `Cooling` | `cooling` with `supportedSockets` (array), `heightMm`, `radiatorSizeMm`, `maxFanRpm`, `kind`, `fanPowerWatts` |
 
 CPU and motherboard sockets are trimmed and uppercased, maximum 32 characters.
 Memory generations are `Ddr3`, `Ddr4` and `Ddr5`. Measurements are positive
-integers except for GPU clearance (up to two decimals). Connector counts may
+integers except for GPU clearance and fan input power (up to two decimals). Connector counts and drive limits may
 be zero. Null means unknown or inapplicable. Lists contain reported options
 and may be incomplete. Keep clearance notes with the measurements. Reference
 GPU power and CPU thermal design power cannot establish system draw.

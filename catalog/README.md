@@ -12,7 +12,7 @@ dotnet run --project backend/RigWorks.Api --launch-profile https -- --import-cat
 
 Append `--remove-samples` once if upgrading a fictional catalog. The command
 checks for new foreign keys and matches the original brands, names, categories,
-prices and facts. It preserves modified fixtures and only deletes a sample
+prices and facts. It preserves referenced and modified fixtures and only deletes a sample
 brand when all of its products are removed. Tests still use the separate
 `DevelopmentCatalog` generator. Normal API startup does no importing.
 
@@ -31,6 +31,14 @@ its row. Deleting a row through the API and retaining its manifest entry causes
 a new insertion at the next import. Review any retirements separately.
 
 ## Sources and interpretation
+
+The 57 original Cooling listings link to CPU cooler listings and carry
+`kind: CpuCooler`. Two single-fan products use `kind: CaseFan`. Their
+maximum RPM and maximum input power come from the manufacturer. Both
+prices and images remain unknown. See the [NF-A12x25 PWM](https://www.noctua.at/en/products/nf-a12x25-pwm/specifications)
+and [NF-A14 PWM](https://www.noctua.at/en/products/nf-a14-pwm/specifications)
+specifications. Leave the kind null for unclassified products. The importer
+protects cooling kinds already used by saved selections.
 
 - [TechFuelHQ PC Builder Parts Dataset](https://techfuelhq.com/tools/pc-builder/)
   © 2026 TechFuel HQ, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).

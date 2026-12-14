@@ -101,6 +101,16 @@ validates it against the shared application fields and persists owned records.
 The API serves content-addressed WebPs below `/api/catalog-images/` so Vite
 can proxy both images and JSON. Runtime browsing requires no third-party calls.
 See [database details](database.md).
-Build selections, evaluation and owner-scoped persistence remain future work.
-The server must keep unknown specifications and prices distinct from valid
-matches and zero amounts. Anonymous configuration should remain possible.
+## Build evaluation and persistence
+
+BuildsController resolves public catalog IDs through IBuildStore, verifies the
+requested categories and quantity policy, and derives ownership from Identity.
+BuildStore scopes each private query by owner. EF saves the parent and its
+selection changes together. Saved drafts hold references to the current
+catalog. Reading a draft recalculates its evaluation with current prices.
+
+BuildEvaluator in Application is deterministic and independent of EF and HTTP.
+Anonymous evaluation uses the same logic without persisting selections.
+Rules return individual findings so a successful check cannot mask unknown
+facts. See the [API handoff](api.md#pc-configurator) for status meanings,
+quantity handling and the assumptions behind power recommendations.

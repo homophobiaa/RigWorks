@@ -1,5 +1,25 @@
 # RigWorks database
 
+## Stage 4.2 · backend milestone 2
+
+`20261214180954_BuildSelections` adds a selection table keyed by build and
+component ID. Existing drafts have zero selections until edited. Deleting a
+build cascades to its selections. Component deletion is restricted. An
+additional migration-level FK uses the unique Components (Id, Category) index
+to enforce category consistency without making category an immutable EF key.
+
+Each row holds a positive quantity, category and server-derived case fan flag.
+A filtered unique index limits single-product slots per build. SQL checks
+limit quantities above one to RAM, storage and case fans. The API validates
+the fan flag from the catalog and protects cooling kind on referenced items.
+Future slot policy changes must update both the application and SQL constraints.
+The importer skips referenced fixtures during cleanup.
+
+New nullable fields cover cooling kind and fan watts, board storage limits
+and formats, case PSU formats, PSU length and GPU plug requirements.
+Support lists use the existing JSON collection mapping. Run Seed.bat or the
+manual migration and import commands to update a checkout.
+
 ## Stage 4.2 · backend milestone 1.5
 
 `20261213210318_RealHardwareCatalog` adds nullable motherboard form factor
@@ -18,8 +38,7 @@ Each FK cascades from its component. The earlier migrations remain intact.
 
 The migration leaves existing products alone. The [offline import](../catalog/README.md)
 and one-time sample cleanup run separately. Cleanup checks foreign keys before
-marking fixtures for removal. A future link to build selections requires a new
-reference check. The import does not modify user accounts or builds.
+marking fixtures for removal. Build references are checked during cleanup. The import does not modify user accounts or builds.
 
 ## Stage 4.2 · backend milestone 1
 
@@ -37,7 +56,7 @@ primary key and cascading FK to `Components.Id`. No backfill is required.
 Socket is nvarchar(32), generation varchar(16) constrained to Ddr3/Ddr4/Ddr5,
 and measurements positive integers when known. API validation enforces category
 matching. A direct database writer would also need to enforce that cross-table
-invariant. There is still no build-to-component relationship.
+invariant. Build references were added in milestone 2.
 
 EF sync and async seeding callbacks ensure User, CatalogEditor and Admin exist
 during database update, including repeated runs. No accounts are provisioned.
@@ -134,5 +153,4 @@ model check does not claim to run these SQL Server behavior checks.
 ## Deferred at the end of 4.1
 
 The November baseline deferred hardware specifications, catalog CRUD, account
-actions, role policies and build selections. The first four areas are covered
-above. Builds still contain ownership and an optional budget without selections.
+actions, role policies and build selections. All five now have backend implementations.

@@ -137,7 +137,7 @@ npm run build
 ```
 
 The default suite checks the database-independent HTTP foundation, OpenAPI
-and validation. Five SQL tests are explicitly opt-in. From the repository root
+and validation. Six SQL tests are explicitly opt-in. From the repository root
 on the local SQL Express setup, run the following after a Release build.
 
 ```powershell
@@ -148,7 +148,7 @@ finally { Remove-Item Env:RIGWORKS_SQL_TESTS }
 
 The test principal needs permission to create and drop a disposable database.
 The fixture uses a unique local test name, verifies its target, migrates, seeds,
-exercises Identity and catalog writes, and deletes only that database on teardown.
+exercises Identity, catalog writes, build persistence and ownership, and deletes only that database on teardown.
 The development database is never a fixture. CI runs the database-free suite.
 
 After changing API contracts, build the backend, regenerate API types, and commit
