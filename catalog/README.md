@@ -112,15 +112,34 @@ Changed originals, inaccessible URLs or encoder differences require review.
 For new imagery, use the following with a verified listing's full image URL.
 
 ```powershell
-node scripts/catalog-images.cjs --prepare "<full CDN image URL>" 246
+node scripts/catalog-images.cjs --prepare "<full image URL>" 246 CaseFan
 ```
 
-The command creates a WebP and prints the manifest image object. Review the
-product match, cutout and shadow on a dark plate before accepting it. The
-threshold controls removal of edge-connected near-white pixels. Lower it
-only for reviewed shadows on dark products. The script preserves proportions,
-centers the subject within 800 px on a transparent 896 px square, and encodes
-at quality 87. Store the returned metadata and matching WebP together.
+Pass the exact API category last. The command creates a WebP, prints manifest
+metadata and reports mask counts on stderr. It respects substantial existing
+transparency. For studio shots it removes border-connected background and
+estimates edge opacity using adjacent foreground colour to reduce white spill.
+Start at 246. Lower the threshold only for reviewed neutral shadows and
+reflections. Pale surfaces can merge with the background.
+
+For `CpuCooler`, `Case` and `CaseFan`, the script checks enclosed regions for
+a broad white core, sufficient area relative to perimeter and a distinct
+surrounding edge. The fan profile protects the central hub. Other categories
+and omitted categories skip interior masking to protect labels and packaging.
+No model download is needed. Compare results on graphite (#23272c) and
+inspect fine edges, logos and lighting before accepting. Keep the existing
+file when unsure.
+
+The final pass keeps the crop fixed. It removes small, detached pale clusters
+using eight-way connectivity and checks compact openings in fan corners.
+For residual white spill it samples up to two pixels inward and adjusts colour
+and opacity only where the edge resembles that surface mixed with white.
+Inspect reflective corners and fine leads at higher zoom on a dark plate.
+
+Output uses an 800 px fit on a transparent 896 px square and WebP quality 87.
+Store the returned metadata and matching WebP together. Restoration also
+tries the previous masks for retained images. Only a pinned hash match is
+accepted. Run the normal seed after replacement.
 Remove rejected outputs only after checking no manifest or database row uses
 them. Review new hosts before extending the processor origin allowlist.
 
