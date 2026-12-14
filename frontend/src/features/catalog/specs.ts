@@ -105,6 +105,18 @@ export function specsFor(item: CatalogItem): Spec[] | null {
   }
   if (item.cooling) {
     const spec = item.cooling
+    if (item.category === 'CaseFan') return [
+      { label: 'Size', value: quantity(spec.sizeMm, 'mm'), card: true },
+      { label: 'Fans per pack', value: count(spec.fansPerPack ?? 1), card: true },
+      { label: 'Maximum speed', value: quantity(spec.maxFanRpm, 'RPM'), card: true },
+      { label: 'Thickness', value: quantity(spec.thicknessMm, 'mm') },
+      { label: 'Airflow', value: quantity(spec.airflowCfm, 'CFM') },
+      { label: 'Static pressure', value: quantity(spec.staticPressureMmH2O, 'mm H₂O') },
+      { label: 'Noise', value: quantity(spec.noiseDbA, 'dB(A)') ?? quantity(spec.noiseSone, 'sone') },
+      { label: 'Connector', value: text(spec.connector) },
+      { label: 'Power per fan', value: quantity(spec.fanPowerWatts, 'W') },
+      { label: 'Lighting', value: text(spec.lighting) },
+    ]
     return [
       { label: 'Radiator size', value: quantity(spec.radiatorSizeMm, 'mm'), card: true },
       { label: 'Height', value: quantity(spec.heightMm, 'mm'), card: true },
@@ -133,6 +145,6 @@ export function specNotesFor(item: CatalogItem): string[] {
     if (item.case.clearanceNote) notes.push(item.case.clearanceNote)
     notes.push('Clearances can change with layout, fan positions and drive cages.')
   }
-  if (item.cooling) notes.push('Socket support can depend on mounting kits, and the list may be incomplete.')
+  if (item.category === 'CpuCooler') notes.push('Socket support can depend on mounting kits, and the list may be incomplete.')
   return notes
 }

@@ -11,7 +11,7 @@ import layout from '../app/AppLayout.module.css'
 import styles from './BuilderPage.module.css'
 
 const PLANNED = [
-  { title: 'One part per slot', text: 'Choose a part for each of the eight slots and see the whole build on one screen.' },
+  { title: 'Choose your parts', text: 'Choose parts across nine categories and see the whole build on one screen.' },
   { title: 'Compatibility with reasons', text: 'Each check will say compatible, conditional, incompatible or not evaluated, and why. Missing data will never pass as compatible.' },
   { title: 'Budget and power', text: 'A running total that marks partial totals when a price is unknown, and an estimated draw against the power supply.' },
   { title: 'Saved builds', text: 'Keep builds on your account, then copy, compare and share them.' },
@@ -37,14 +37,14 @@ export function BuilderPage() {
         <BlueprintGrid />
         <Corners />
         <RigSchematic active={active} onActiveChange={setActive} />
-        <Annotation className={styles.figureNote}>The eight slots · Schematic, not to scale</Annotation>
+        <Annotation className={styles.figureNote}>The nine slots · Schematic, not to scale</Annotation>
       </div>
       </div>
 
       <div className={styles.columns}>
         <section className={styles.panel} aria-labelledby="slots-title">
-          <h2 id="slots-title">The eight slots of a build</h2>
-          <p className={styles.panelText}>Each slot will take one part. Until then, every slot links to its parts in the catalog.</p>
+          <h2 id="slots-title">The nine slots of a build</h2>
+          <p className={styles.panelText}>Browse each slot in the catalog. Memory, storage and optional case fans can take multiple products.</p>
           <ol className={styles.slots}>
             {CATEGORY_ORDER.map((key) => {
               const category = CATEGORIES[key]

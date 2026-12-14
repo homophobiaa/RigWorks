@@ -29,7 +29,8 @@ export const CATEGORIES: Record<ComponentCategory, CategoryInfo> = {
   Storage: { label: 'Storage', singular: 'Storage drive', description: 'Keeps the system, programs and files.', icon: HardDrive, code: 'SSD' },
   PowerSupply: { label: 'Power supplies', singular: 'Power supply', description: 'Feeds every part with stable power.', icon: Plug, code: 'PSU' },
   Case: { label: 'Cases', singular: 'Case', description: 'Houses the build and shapes its airflow.', icon: PcCase, code: 'CASE' },
-  Cooling: { label: 'Cooling', singular: 'Cooler', description: 'Keeps temperatures in check under load.', icon: Fan, code: 'COOL' },
+  CpuCooler: { label: 'CPU coolers', singular: 'CPU cooler', description: 'Moves heat away from the processor.', icon: Fan, code: 'COOL' },
+  CaseFan: { label: 'Case fans', singular: 'Case fan', description: 'Moves air through the case. Available individually and in packs.', icon: Fan, code: 'FAN' },
 }
 
 export const CATEGORY_ORDER = Object.keys(CATEGORIES) as ComponentCategory[]

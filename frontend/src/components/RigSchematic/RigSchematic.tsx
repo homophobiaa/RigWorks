@@ -33,12 +33,13 @@ const BALLOONS: Record<ComponentCategory, Balloon> = {
   Storage: { x: 15, y: 387, toX: 110, toY: 387 },
   PowerSupply: { x: 585, y: 435, toX: 550, toY: 435 },
   Case: { x: 585, y: 120, toX: 570, toY: 120 },
-  Cooling: { x: 190, y: 15, toX: 190, toY: 87 },
+  CaseFan: { x: 585, y: 180, toX: 530, toY: 180 },
+  CpuCooler: { x: 190, y: 15, toX: 190, toY: 87 },
 }
 
 // Drawing order: structure first, then parts, then traces (see Schematic draw).
 const DRAW_ORDER: Record<ComponentCategory, number> = {
-  Case: 0, Motherboard: 1, Cpu: 2, Cooling: 3, Memory: 3, Gpu: 4, Storage: 4, PowerSupply: 5,
+  Case: 0, Motherboard: 1, Cpu: 2, CpuCooler: 3, CaseFan: 3, Memory: 3, Gpu: 4, Storage: 4, PowerSupply: 5,
 }
 const step = (order: number) => ({ '--step': order }) as CSSProperties
 
@@ -151,7 +152,7 @@ export function RigSchematic({ active, onActiveChange, className }: RigSchematic
         <rect className={styles.core} x="178" y="153" width="24" height="24" rx="2" />
       </>)}
 
-      {part('Cooling', <>
+      {part('CpuCooler', <>
         <circle className={styles.hit} cx={CX} cy={CY} r="68" />
         <circle {...stroke} cx={CX} cy={CY} r="58" />
         <circle {...stroke} cx={CX} cy={CY} r="78" />
@@ -171,6 +172,14 @@ export function RigSchematic({ active, onActiveChange, className }: RigSchematic
         <rect {...stroke} x="396" y="286" width="22" height="6" rx="1" />
       </>)}
 
+      {part('CaseFan', <>
+        <rect {...body} x="430" y="130" width="100" height="100" rx="6" />
+        <circle {...stroke} cx="480" cy="180" r="44" />
+        <circle {...stroke} cx="480" cy="180" r="10" />
+        {[0, 60, 120, 180, 240, 300].map((angle) => (
+          <path key={angle} {...stroke} transform={`rotate(${angle} 480 180)`} d="M480 170Q462 155 480 140Q496 156 486 172" />
+        ))}
+      </>)}
       {part('PowerSupply', <>
         <rect {...body} x="420" y="396" width="130" height="78" rx="5" />
         <circle {...stroke} cx="485" cy="435" r="27" />

@@ -37,7 +37,7 @@ export function CatalogShowcase({ featured }: CatalogShowcaseProps) {
       <SectionIndex index="02" label="Catalog" />
       <div className={home.split}>
         <div className={home.lead}>
-          <h2 className={home.sectionTitle}><MaskedLines lines={['Eight categories.', 'One catalog.']} /></h2>
+          <h2 className={home.sectionTitle}><MaskedLines lines={['Nine categories.', 'One catalog.']} /></h2>
           <RevealItem as="p" className={home.sectionText}>
             Everything a desktop PC is made of, with the specifications and reference prices the catalog records.
             This is the live catalog, not a mock-up: pick a category.

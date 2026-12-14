@@ -1,5 +1,18 @@
 # RigWorks database
 
+## Separate fan categories
+
+`20261214182538_SeparateFanCategories` updates products and saved selections
+in one transaction. It temporarily drops and restores the composite slot FK.
+A recorded fan kind or saved fan flag identifies a case fan. Other legacy
+Cooling rows keep the single CPU cooler slot, including any unclassified
+custom rows. Review those manually if their original kind was missing.
+Product IDs, selection keys, quantities and import keys stay in place.
+
+Both categories use CoolingSpecifications. New fields are nullable. The SQL
+fan flag must match the CaseFan category. The filtered index still limits
+each build to one CPU cooler. See [field units and package rules](api.md).
+
 ## Stage 4.2 · backend milestone 2
 
 `20261214180954_BuildSelections` adds a selection table keyed by build and
@@ -11,7 +24,7 @@ to enforce category consistency without making category an immutable EF key.
 Each row holds a positive quantity, category and server-derived case fan flag.
 A filtered unique index limits single-product slots per build. SQL checks
 limit quantities above one to RAM, storage and case fans. The API validates
-the fan flag from the catalog and protects cooling kind on referenced items.
+the fan flag from the catalog and protects category on referenced items.
 Future slot policy changes must update both the application and SQL constraints.
 The importer skips referenced fixtures during cleanup.
 
@@ -27,7 +40,7 @@ and memory CAS latency plus seven optional tables keyed by `ComponentId`.
 Each FK cascades from its component. The earlier migrations remain intact.
 
 - `GpuSpecifications`, `StorageSpecifications`, `PowerSupplySpecifications`,
-  `CaseSpecifications` and `CoolingSpecifications` complete the eight categories.
+  `CaseSpecifications` and `CoolingSpecifications` cover the original eight categories.
   Case GPU length is decimal(7,2) in mm. EF maps form factor and socket arrays
   as JSON primitive collections. See the [API fields and units](api.md).
 - `CatalogOrigins` has a unique, case-sensitive external key, dataset and
@@ -91,7 +104,7 @@ unknown; zero is an explicitly entered zero price. NULL budget means no spending
 limit was specified. There are no monetary defaults.
 
 Component categories are `Cpu`, `Gpu`, `Motherboard`, `Memory`, `Storage`,
-`PowerSupply`, `Case` and `Cooling`. They are a Domain enum stored as readable
+`PowerSupply`, `Case`, `CpuCooler` and `CaseFan`. They are a Domain enum stored as readable
 strings. Adding/renaming a category requires a migration updating its check.
 
 Brand has many components; each component has one brand. Deleting a brand with

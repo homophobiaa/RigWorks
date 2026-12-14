@@ -71,7 +71,7 @@ export function CatalogPage() {
         <p className={styles.eyebrow}>Component catalog</p>
         <h1>{category ? category.label : 'All parts'}</h1>
         <p className={styles.intro}>
-          {category ? category.description : 'Every part RigWorks knows about, across all eight hardware categories.'}
+          {category ? category.description : 'Every part RigWorks knows about, across all nine hardware categories.'}
           {' '}Prices are dated EUR references, not live offers.
         </p>
       </header>

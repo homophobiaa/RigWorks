@@ -80,8 +80,8 @@ No separate global EF, Vite, SQL command-line client or image processor is requi
    .NET user secrets. The scripts accept a local database named `RigWorks` with
    Windows authentication. An existing `ConnectionStrings__RigWorks` environment
    setting takes precedence over user secrets. Existing settings are preserved.
-4. **Check the summary.** A new catalog has 462 products, 43 brands, eight
-   categories and 460 images. Additional local entries can change the totals.
+4. **Check the summary.** A new catalog has 492 products, 43 brands, nine
+   categories and 492 images. Additional local entries can change the totals.
    Setup initializes roles and creates no user accounts.
 5. **Open Start.bat.** Browse anonymously or register and then sign in.
    Vite proxies `/api` to ASP.NET, keeping browser requests and secure cookies
@@ -91,7 +91,7 @@ No separate global EF, Vite, SQL command-line client or image processor is requi
 
 ![RigWorks home screen with the interactive PC schematic](docs/screenshots/milestone-1.6/home-hero-desktop.png)
 
-- Browse 462 real parts from 43 brands in eight categories, with 460 product
+- Browse 492 real parts from 43 brands in nine categories, with 492 product
   photographs. Search by model or brand, filter by price, sort and page through
   results. Filters persist in the URL.
 - Open a part to see its recorded specifications, a dated EUR reference price and
@@ -116,8 +116,10 @@ More captures are in the [milestone 1.6 screenshots](docs/screenshots/milestone-
 ## The hardware catalog
 
 [The checked-in snapshot](catalog/README.md) includes CPUs, graphics cards, motherboards,
-memory, storage, power supplies, cases and cooling. The EUR references come from the
-dataset published **12 May 2026**. Actual offer dates and current availability are unknown.
+memory, storage, power supplies, cases, 57 CPU coolers and 32 case fan listings.
+The fans include 25 singles and seven multipacks. Fan prices are EUR estimates
+converted from the **23 July 2025** snapshot. Other prices use the **12 May 2026**
+EUR dataset. Actual offer dates and current availability are unknown.
 Missing specifications remain unknown.
 
 The app shows each price as a dated reference, never as a live offer, and every part
@@ -126,7 +128,7 @@ Catalog data includes the TechFuel HQ PC Builder Parts Dataset (CC BY 4.0); see 
 [catalog notes](catalog/README.md) for attribution and for the limits on product
 photographs, which belong to their owners.
 
-The [manifest](catalog/products.json) and [460 transparent WebPs](backend/RigWorks.Api/wwwroot/api/catalog-images)
+The [manifest](catalog/products.json) and [492 transparent WebPs](backend/RigWorks.Api/wwwroot/api/catalog-images)
 ship together. A normal import verifies the local files and needs no image downloads.
 The importer updates by stable external ID, preserves API edits and accounts, and
 removes unchanged fictional fixtures using reference checks. Repeating the import

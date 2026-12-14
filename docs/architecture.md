@@ -110,6 +110,9 @@ selection changes together. Saved drafts hold references to the current
 catalog. Reading a draft recalculates its evaluation with current prices.
 
 BuildEvaluator in Application is deterministic and independent of EF and HTTP.
+The category controls selection limits and slot completeness. Only CaseFan
+is optional. Quantities count purchased packages. Evaluation expands packs
+for physical fan totals and power while preserving package pricing.
 Anonymous evaluation uses the same logic without persisting selections.
 Rules return individual findings so a successful check cannot mask unknown
 facts. See the [API handoff](api.md#pc-configurator) for status meanings,

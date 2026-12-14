@@ -1,5 +1,20 @@
 # Development log
 
+## 2026-12-14 — CPU coolers and case fans
+
+- Split Cooling into CpuCooler and CaseFan. Migrated the local catalog in
+  place, preserving both original fan IDs and 57 CPU coolers. Verified
+  selection IDs and quantities through a SQL migration round trip.
+- Added 30 fan listings and enriched the original two. All 32 have typed
+  specifications, dated EUR estimates and local WebPs. Repeat import left
+  all 492 products unchanged across 43 brands and nine categories.
+- Kept one required cooler and optional fan selections. Prices count packs,
+  while power and fan totals count individual units. Regenerated the API
+  schema and updated catalog links, specifications and schematic navigation.
+- Release build and all 19 tests passed with SQL enabled. Frontend type
+  checks, production build and lint passed. Existing Identity NU1902,
+  PostCSS and bundle size warnings remain.
+
 ## 2026-12-14 — Backend milestone 2 · PC configurator
 
 - Added stateless evaluation and owner-scoped build CRUD. Drafts may be

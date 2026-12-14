@@ -15,7 +15,7 @@ interface Stage {
 }
 
 const AVAILABLE: Stage[] = [
-  { title: 'Component catalog', text: 'Real parts in eight categories, with recorded specifications, dated reference prices and sources.' },
+  { title: 'Component catalog', text: 'Real parts in nine categories, with recorded specifications, dated reference prices and sources.' },
   { title: 'Search, filters and sorting', text: 'Narrow by name, brand and price, then sort by name or price.' },
   { title: 'Accounts', text: 'Register and sign in. Your account will hold your saved builds.' },
 ]

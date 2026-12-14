@@ -56,7 +56,7 @@ const { data, error } = await api.POST('/api/builds/evaluate', {
       { category: 'Memory', componentId: 101, quantity: 2 },
       { category: 'Storage', componentId: 202 },
       { category: 'Storage', componentId: 203, quantity: 2 },
-      { category: 'Cooling', componentId: 304, quantity: 3 },
+      { category: 'CaseFan', componentId: 304, quantity: 3 },
     ],
   },
 })
@@ -70,9 +70,12 @@ repeated units on one line. The server verifies each ID and category.
 
 - CPU, motherboard, GPU, PSU and case each accept one unit. Memory and storage
   accept multiple products and units. One memory unit is a whole kit.
-- Cooling uses `component.cooling.kind`. A single `CpuCooler` can coexist with
-  multiple `CaseFan` products and quantities. A legacy null kind occupies the
-  single cooler position but leaves cooler completeness unverified.
+- Use `CpuCooler` for one cooler and `CaseFan` for any combination of fan
+  products. Replace old `Cooling` values by fetching the product category.
+  The shared `cooling.kind` is optional on input and must agree with category.
+  Fan quantity and price are per retail package. Two five-packs cost twice
+  the listing price and contribute ten fans to totals and power. Omitted or
+  null `fansPerPack` means one. Use the returned `totals.caseFans` for display.
 - Structural errors produce 400 validation details. Incomplete or incompatible
   drafts can be saved. Private routes return 401 for anonymous callers and
   404 for absent or foreign IDs. Handle 409 conflicts by refreshing the catalog
@@ -80,9 +83,9 @@ repeated units on one line. The server verifies each ID and category.
 
 ### Reading an evaluation
 
-- Render all eight `slots` by category. Each has `isFilled` and a `parts`
+- Render all nine `slots` by category. Each has `isFilled` and a `parts`
   array of `{ component, quantity, isCaseFan, allowsMultiple }`. Empty arrays
-  represent empty slots. `isComplete` requires all eight including a CPU
+  represent empty slots. `isComplete` requires eight filled slots including a CPU
   cooler. Fans are optional. Completeness is independent of check results.
 - `totals` contains memory GiB, module count, drive count, decimal storage GB
   and case fan count. Unknown module or capacity values propagate as null.
@@ -125,7 +128,7 @@ for PSU dimensions, GPU plug requirements and board storage support.
 | PUT `/api/components/{id}` | Full replacement, 200 with `CatalogItem` or 404 |
 | DELETE `/api/components/{id}` | 204 or 404 |
 
-Removing a selected product or changing its category or cooling kind returns 409.
+Removing a selected product or changing its category returns 409.
 All catalog reads are public. Writes require CatalogEditor or Admin and the CSRF header.
 There is no public account or role elevation operation.
 
@@ -159,11 +162,14 @@ typed client. PUT clears omitted optional fields. Changes are last-write-wins.
 | `Storage` | `storage` with `capacityGB`, `interface`, `formFactor`, `driveType`, `spindleRpm` |
 | `PowerSupply` | `powerSupply` with `wattageWatts`, `formFactor`, `efficiency`, `modularity`, `pcieSixPlusTwoPinCount`, `pcieSixteenPinCount`, `lengthMm` |
 | `Case` | `case` with `caseType`, `motherboardFormFactors` (array), `maxGpuLengthMm`, `maxCpuCoolerHeightMm`, `maxPsuLengthMm`, `maxFrontRadiatorMm`, `maxTopRadiatorMm`, `clearanceNote`, `powerSupplyFormFactors` |
-| `Cooling` | `cooling` with `supportedSockets` (array), `heightMm`, `radiatorSizeMm`, `maxFanRpm`, `kind`, `fanPowerWatts` |
+| `CpuCooler` | `cooling` with `supportedSockets` (array), `heightMm`, `radiatorSizeMm`, `maxFanRpm`, `kind`, `fanPowerWatts` |
+| `CaseFan` | `cooling` with `kind`, `fansPerPack` (1–1000), `sizeMm`, `thicknessMm`, `maxFanRpm`, `airflowCfm`, `staticPressureMmH2O`, `noiseDbA`, `noiseSone`, `connector`, `lighting`, `fanPowerWatts` per fan |
 
 CPU and motherboard sockets are trimmed and uppercased, maximum 32 characters.
 Memory generations are `Ddr3`, `Ddr4` and `Ddr5`. Measurements are positive
-integers except for GPU clearance and fan input power (up to two decimals). Connector counts and drive limits may
+integers except for GPU clearance and fan input power (up to two decimals),
+and fan thickness, airflow, pressure and noise (up to three decimals).
+Keep sone and dB(A) separate. Connector counts and drive limits may
 be zero. Null means unknown or inapplicable. Lists contain reported options
 and may be incomplete. Keep clearance notes with the measurements. Reference
 GPU power and CPU thermal design power cannot establish system draw.
@@ -185,7 +191,7 @@ to brand, category or name also clears its image.
   `PartDetailPage.tsx`. When dated, label the price as an EUR reference
   from the dataset published on `origin.referencePriceDate` (ISO date only).
   Use `origin.datasetUrl` for the snapshot and `referencePriceSourceUrl`
-  for its underlying listing. Exact offer times are unavailable.
+  for the underlying listing or the same snapshot for converted fan prices. Exact offer times are unavailable.
 - Use `origin.productUrl` and `specificationSourceUrl` for provenance.
   Check `isLocallyEdited` before attributing current data. An item without
   origin metadata may be manually entered.
