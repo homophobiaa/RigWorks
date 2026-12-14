@@ -1,5 +1,5 @@
 ---
-version: "2.2"
+version: "2.3"
 name: RigWorks
 status: "Project-specific design system, synthesized from public design analyses"
 description: >-
@@ -367,6 +367,37 @@ components:
     photoLight: "radial-gradient from {colors.plate-light} to transparent, centred slightly above the middle, over the grid; neutral, static, no colour tint"
     photoRim: "1px drop-shadow in {colors.plate-rim} following the photograph's alpha edge, so black hardware keeps its outline"
     photoFit: "contain with 6–8% padding; the photograph keeps its proportions and transparency and is never cropped"
+  build-slot:
+    backgroundColor: "{colors.surface-1}"
+    borderColor: "{colors.hairline}"
+    rounded: "{rounded.lg}"
+    padding: 16px
+    index: "{typography.annotation} slot number and category, {colors.ink-subtle}"
+    empty: "1px dashed {colors.hairline-strong} on {colors.canvas}: a glyph plate, the slot's name and one action; the whole slot is the target"
+    attention: "2px leading bar in the semantic colour of the slot's most urgent finding, with the finding in words beside the part"
+  quantity-stepper:
+    backgroundColor: "{colors.surface-2}"
+    borderColor: "{colors.control-border}"
+    rounded: "{rounded.md}"
+    height: 36px
+    numeric: "tabular-nums; the unit (kit, drive, pack) is written beside the number"
+  part-picker:
+    backgroundColor: "{colors.surface-1}"
+    borderColor: "{colors.hairline-strong}"
+    shadow: "{elevation.shadow-modal}"
+    padding: 24px
+    layout: "sheet from the right, up to 1180px wide: filters, results and an inspector side by side; the whole screen below 768px, with the inspector as a second level"
+  summary-bar:
+    backgroundColor: "{colors.surface-2}"
+    borderColor: "{colors.hairline-strong}"
+    height: 64px
+    content: "verdict, known total and progress in words; opens the build summary as a bottom sheet"
+  build-sheet:
+    backgroundColor: "{colors.surface-1}"
+    borderColor: "{colors.hairline}"
+    rounded: "{rounded.lg}"
+    padding: 24px
+    sections: "hairline-separated, each opened by an {typography.annotation} label; one panel, not a grid of cards"
   power-estimate:
     backgroundColor: "{colors.surface-1}"
     textColor: "{colors.ink}"
@@ -747,6 +778,22 @@ Use `{fonts.mono}` sparingly for part numbers, code-like identifiers, keyboard h
 
 **`status-badge`** — Neutral pill for state and metadata, compact and quiet. Semantic color is opt-in only when the meaning warrants it.
 
+### Configurator workspace
+
+The builder is an application surface: productive motion only, no spotlights, no blueprint grid. Its schematic character comes from the slot index, the annotation labels and the rig schematic in the build sheet.
+
+**`build-slot`** — One numbered slot per component category, in assembly order, opened by an `annotation` index ("03 / MEMORY KIT"). An empty slot is a dashed outline holding a glyph plate, the slot's name, one line on what the part does and a single action; the whole slot is the target, and "Required" or "Optional" is written, not implied. A filled slot shows each selected product as a line: photograph, brand, name, three labelled specifications, price and its actions. Multi-product slots (memory, storage, case fans) stack lines under one index, state the server's total beside it ("32 GiB in 4 modules", "10 fans installed") and end with an "Add another" action. A slot's worst compatibility result appears as a `compatibility-status` pill in its header and as a 2px leading bar in the semantic colour; conflicts and warnings that name a part are listed under that part in its tint, each opening the full check. Brand lime never marks a slot.
+
+**`quantity-stepper`** — Minus, number, unit, plus. The number is a typed field with tabular numerals and the unit is always written ("2 kits", "1 drive", "2 packs"), because a quantity of memory counts kits and a quantity of fans counts retail packs. The control is 36px tall, 44px on touch layouts; arrow keys step the field.
+
+**`part-picker`** — A sheet from the right for choosing parts without leaving the build: catalog filters, a result list and an inspector side by side. The inspector shows the photograph, price, recorded specifications and a *fit preview*: the server's checks for the build as it would be with that part, labelled as a preview. Rows state "Select", "Replace" or a quantity control; the selected row uses `part-card-selected`. Single slots close the sheet on selection, multi-product slots stay open with a running count and a "Done" action. Below 768px the picker fills the screen, filters collapse behind one button and the inspector becomes a second level with a way back.
+
+**`build-sheet`** — The `build-summary` of the builder: one bordered panel with hairline-separated sections (assembly schematic, compatibility verdict, reference total and budget, power, totals), each opened by an annotation label. It is one instrument panel, not a grid of metric cards. The schematic's parts fill with `ink` strokes as slots are filled and take the semantic colour of a slot's worst result; each part is a button that scrolls to its slot. Budget and power use a 6px track: the fill scales from the left, a tick marks the recommended PSU rating, and every bar is repeated in words. The panel is sticky beside the slots from 1024px.
+
+**`summary-bar`** — Below 1024px the build sheet collapses into a fixed bar above the bottom edge: verdict icon and words, known total and required-part progress. It opens the build sheet as a bottom sheet. The page reserves space so the bar never covers the last slot.
+
+**`build-review`** — The finished-build presentation, and the one showcase surface inside the product. The selected hardware's own photographs form a composition on image plates, the case (or the largest part chosen) as the hero, followed by a title block in the manner of an engineering drawing (build name, date, verdict, totals) and the parts list. Expressive motion is allowed here: plates enter in a stagger, once. An incomplete build shows its empty plates as links back to the slot instead of hiding them, and open findings are listed, never omitted for the sake of the picture.
+
 ### Navigation & search
 
 **`top-nav`** — Approximately 56px tall, dark continuous surface, restrained bottom rule, the RigWorks brand lockup (no tagline), relevant top-level destinations and a clear current-page state. The current destination sits on a `surface-3` pill that slides to the new destination on navigation. At the top of a showcase page the bar is transparent so the hero runs underneath; once the page scrolls it becomes the translucent, blurred surface described in the YAML. No excessive marketing links in the builder.
@@ -978,6 +1025,7 @@ These are layout **guides**, not a mandate to implement brittle device categorie
 - Source documents predominantly analyze **marketing pages**. RigWorks-specific configurator controls and their choreography are explicitly derived adaptations, not source-company components.
 - **RigWorks decisions from v1.1 that remain in force:** `control-border`, the 14% semantic tints, the overlay opacity, both `elevation` shadows, the interaction-state model, the easing-assignment table (it applies Carbon's standard/enter/exit rule, but the event mapping is RigWorks'), the productive signature motions and the 30ms stagger, and em-based tracking. Their v1.1 colour values were superseded in v2.0.
 - **RigWorks decisions in v2.0:** the lime brand palette and its states, the graphite neutral ladder, the semantic hues (chosen for contrast and colour-vision separation from lime; the hex values coincide with steps of Tailwind CSS's default palette, but no Tailwind system is implied), the spotlight colours and caps, `brand-edge`, the lime budget, the brand-lime-versus-success rules, the Brand Identity section, the provisional Archivo display tokens, and the brand-assembly and build-validated moments. Contrast figures in this file were computed for these values.
+- **RigWorks decisions in v2.3:** the configurator workspace: `build-slot`, `quantity-stepper`, `part-picker` with its fit preview, `build-sheet`, `summary-bar` and `build-review`. They are RigWorks compositions of existing tokens; no colour, type or motion token was added.
 - **RigWorks decisions in v2.2:** the photographic image plate (lit stage, rim light, containment rules) and its `plate-light` and `plate-rim` colours. v2.1 defined the image plate only as a placeholder for a missing photograph; the real catalog made the photographic state the normal one.
 - **RigWorks decisions in v2.1:** the two surface classes; the schematic visual identity (rig schematic, callouts, registration marks, blueprint grid, image plate); the `display-hero` and `annotation` type roles; the edge highlights; the scrolled `top-nav`; Showcase choreography with its draw, signal, ambient and stagger tokens and the parallax limits; and the productive additions (results reflow, navigation indicator, count change, exits, inline messages). v2.0 limited expressive motion to a single restrained hero reveal and banned parallax, pointer light and scroll-linked animation outright. That kept the application calm but left showcase pages indistinct, so v2.1 lifts those limits for showcase surfaces only and keeps them for application surfaces.
 - Some component fields are descriptions rather than values (for example `selectionMark`, `indicator`, `track`, `fill`). They tell implementers what to build; they are not machine-readable tokens.
