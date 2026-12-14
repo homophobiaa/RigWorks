@@ -119,6 +119,11 @@ self-signed certificate from `@vitejs/plugin-basic-ssl`, which the browser asks
 you to accept. Vite's proxy accepts the local API certificate; this setting is
 development-only.
 
+To run a second copy beside a session that is already using those ports, set
+`RIGWORKS_WEB_PORT` (Vite's port) and `RIGWORKS_API_URL` (the proxy target)
+before `npm run dev`. Both are development-only and default to the approved
+addresses.
+
 The site needs the API for the catalog and accounts. With the API stopped, the
 pages still render and each data area shows an explicit error with a retry.
 Run the catalog import above to have parts to browse.

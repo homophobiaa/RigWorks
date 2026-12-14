@@ -11,16 +11,20 @@ const certPath = fileURLToPath(new URL('./.cert/localhost.pem', import.meta.url)
 const keyPath = fileURLToPath(new URL('./.cert/localhost.key', import.meta.url))
 const hasTrustedCert = existsSync(certPath) && existsSync(keyPath)
 
+// A second copy of the stack can run beside the usual one (see docs/development.md).
+const port = Number(process.env.RIGWORKS_WEB_PORT) || 5173
+const apiUrl = process.env.RIGWORKS_API_URL || 'https://localhost:7443'
+
 export default defineConfig({
   plugins: [react(), ...(hasTrustedCert ? [] : [basicSsl()])],
   server: {
     host: 'localhost',
-    port: 5173,
+    port,
     strictPort: true,
     https: hasTrustedCert ? { cert: readFileSync(certPath), key: readFileSync(keyPath) } : {},
     proxy: {
       '/api': {
-        target: 'https://localhost:7443',
+        target: apiUrl,
         changeOrigin: true,
         // Local ASP.NET development certificate only; production uses trusted TLS.
         secure: false,
