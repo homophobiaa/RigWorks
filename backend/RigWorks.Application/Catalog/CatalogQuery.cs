@@ -31,4 +31,13 @@ public sealed class CatalogQuery : IValidatableObject
         if (!Enum.IsDefined(Sort))
             yield return new("Unknown sort order.", [nameof(Sort)]);
     }
+
+    /// <summary>The same request for the browser, which the list endpoint shares with <c>browse</c>.</summary>
+    public BrowseQuery ToBrowseQuery() => new()
+    {
+        Search = Search, Category = Category, BrandIds = BrandId is { } brand ? [brand] : null,
+        MinPrice = MinPrice, MaxPrice = MaxPrice, Page = Page, PageSize = PageSize, Fit = FitFilter.All,
+        Sort = Sort is ComponentSort.PriceAsc or ComponentSort.PriceDesc ? "price" : "name",
+        Descending = Sort is ComponentSort.PriceDesc or ComponentSort.NameDesc
+    };
 }

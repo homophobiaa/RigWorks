@@ -1,5 +1,6 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using RigWorks.Application.Builds;
 using RigWorks.Application.Catalog;
 using RigWorks.Domain.Enums;
 
@@ -16,14 +17,35 @@ public sealed class ComponentsController(IComponentCatalog catalog) : Controller
 
     [HttpGet("brands")]
     [AllowAnonymous]
-    public Task<List<BrandSummary>> Brands(CancellationToken ct) => catalog.GetBrandsAsync(ct);
+    public Task<List<BrandSummary>> Brands([FromQuery] ComponentCategory? category, CancellationToken ct) =>
+        catalog.GetBrandsAsync(category, ct);
 
     [HttpGet]
     [AllowAnonymous]
     [ProducesResponseType<CatalogPage>(200)]
     [ProducesResponseType<ValidationProblemDetails>(400, "application/problem+json")]
-    public Task<CatalogPage> List([FromQuery] CatalogQuery query, CancellationToken ct) =>
-        catalog.SearchAsync(query, ct);
+    public async Task<CatalogPage> List([FromQuery] CatalogQuery query, CancellationToken ct)
+    {
+        var result = CatalogBrowser.Browse(await catalog.LoadAsync(query.Category, [], ct), [], query.ToBrowseQuery());
+        return new(result.Items.Select(item => item.Component).ToArray(), result.Page, result.PageSize, result.TotalCount);
+    }
+
+    /// <summary>
+    /// Search, category filters with counts, sorting and paging in one request. With a
+    /// configuration in <c>build</c>, each product also reports how it would fit, and
+    /// products with a confirmed conflict are left out unless <c>fit</c> asks for all.
+    /// </summary>
+    [HttpPost("browse")]
+    [AllowAnonymous]
+    [ProducesResponseType<BrowseResult>(200)]
+    [ProducesResponseType<ValidationProblemDetails>(400, "application/problem+json")]
+    public async Task<BrowseResult> Browse(BrowseQuery query, CancellationToken ct)
+    {
+        var selections = query.Build ?? [];
+        var wanted = selections.Select(s => s.ComponentId).Concat(query.Ids ?? []).ToArray();
+        var items = await catalog.LoadAsync(query.Category, wanted, ct);
+        return CatalogBrowser.Browse(items, SelectedPart.Resolve(selections, items), query);
+    }
 
     [HttpGet("{id:int:min(1)}")]
     [AllowAnonymous]

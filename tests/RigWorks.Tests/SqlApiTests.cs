@@ -251,6 +251,55 @@ public sealed class SqlApiTests(SqlApiFactory factory) : IClassFixture<SqlApiFac
     }
 
     [SqlFact]
+    public async Task Anonymous_browsing_searches_filters_and_judges_products_against_a_build()
+    {
+        using var client = Client();
+        const string url = "/api/components/browse";
+        Assert.Equal(HttpStatusCode.BadRequest, (await client.PostAsJsonAsync(url, new { })).StatusCode);
+        UseToken(client, await client.GetAsync("/api/auth/csrf"));
+        async Task<JsonElement> Browse(object query)
+        {
+            var response = await client.PostAsJsonAsync(url, query);
+            Assert.Equal(HttpStatusCode.OK, response.StatusCode);
+            return await response.Content.ReadFromJsonAsync<JsonElement>();
+        }
+        string[] Names(JsonElement result) => result.GetProperty("items").EnumerateArray()
+            .Select(x => x.GetProperty("component").GetProperty("name").GetString()!).ToArray();
+
+        var typed = await Browse(new { search = "sampel cpu b" });
+        Assert.Equal(["Sample Cpu B"], Names(typed));
+        Assert.Equal("Cpu", Assert.Single(typed.GetProperty("categories").EnumerateArray()).GetProperty("category").GetString());
+
+        var cpu = typed.GetProperty("items")[0].GetProperty("component").GetProperty("id").GetInt32();
+        var build = new[] { new { category = "Cpu", componentId = cpu, quantity = 1 } };
+        var boards = await Browse(new { category = "Motherboard", build, sort = "name" });
+        // Socket SAMPLE-B fits one board; the board with no recorded socket stays, marked unverified.
+        Assert.Equal(["Sample Motherboard B", "Sample Motherboard E"], Names(boards));
+        Assert.Equal(3, boards.GetProperty("fit").GetProperty("hidden").GetInt32());
+        Assert.Equal("Unverified", boards.GetProperty("items")[1].GetProperty("fit").GetProperty("status").GetString());
+        var socket = Assert.Single(boards.GetProperty("facets").EnumerateArray(), f => f.GetProperty("key").GetString() == "socket");
+        Assert.Equal(3, socket.GetProperty("options").GetArrayLength());
+        Assert.Equal(3, boards.GetProperty("brands").GetArrayLength());
+
+        var all = await Browse(new { category = "Motherboard", build, fit = "All", options = new { socket = new[] { "SAMPLE-A" } } });
+        Assert.Equal(2, all.GetProperty("totalCount").GetInt32());
+        Assert.All(all.GetProperty("items").EnumerateArray(),
+            x => Assert.Equal("Incompatible", x.GetProperty("fit").GetProperty("status").GetString()));
+        // A product that no longer exists is ignored rather than failing the page.
+        var stale = await Browse(new { category = "Motherboard", build = new[] { new { category = "Cpu", componentId = int.MaxValue, quantity = 1 } } });
+        Assert.Equal(5, stale.GetProperty("totalCount").GetInt32());
+        Assert.Equal(JsonValueKind.Null, stale.GetProperty("fit").ValueKind);
+
+        Assert.Equal(1, (await client.GetFromJsonAsync<JsonElement>("/api/components?search=cpu%20sampel%20b")).GetProperty("totalCount").GetInt32());
+        foreach (var bad in new object[]
+        {
+            new { pageSize = 101 }, new { minPrice = 5, maxPrice = 1 }, new { fit = "Maybe" },
+            new { ranges = new { tdp = new { min = 9, max = 1 } } }, new { build = new[] { build[0], build[0] } }
+        })
+            Assert.Equal(HttpStatusCode.BadRequest, (await client.PostAsJsonAsync(url, bad)).StatusCode);
+    }
+
+    [SqlFact]
     public async Task Both_catalog_roles_can_manage_components_but_only_with_valid_requests()
     {
         foreach (var role in new[] { RigWorksRoles.CatalogEditor, RigWorksRoles.Admin })

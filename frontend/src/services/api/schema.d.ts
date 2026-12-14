@@ -623,7 +623,9 @@ export interface paths {
         };
         get: {
             parameters: {
-                query?: never;
+                query?: {
+                    category?: components["schemas"]["ComponentCategory"];
+                };
                 header?: never;
                 path?: never;
                 cookie?: never;
@@ -750,6 +752,58 @@ export interface paths {
                     };
                     content: {
                         "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/components/browse": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["BrowseQuery"];
+                    "text/json": components["schemas"]["BrowseQuery"];
+                    "application/*+json": components["schemas"]["BrowseQuery"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "text/plain": components["schemas"]["BrowseResult"];
+                        "application/json": components["schemas"]["BrowseResult"];
+                        "text/json": components["schemas"]["BrowseResult"];
+                    };
+                };
+                /** @description Bad Request */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ValidationProblemDetails"];
                     };
                 };
             };
@@ -987,10 +1041,66 @@ export interface paths {
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
+        BrandCount: {
+            /** Format: int32 */
+            id: number;
+            name: string;
+            /** Format: int32 */
+            count: number;
+        };
         BrandSummary: {
             /** Format: int32 */
             id: number;
             name: string;
+        };
+        BrowseItem: {
+            component: components["schemas"]["CatalogItem"];
+            fit: null | components["schemas"]["CandidateFit"];
+            /** Format: int32 */
+            inBuild: number;
+        };
+        BrowseQuery: {
+            search?: null | string;
+            category?: null | components["schemas"]["ComponentCategory"];
+            brandIds?: null | number[];
+            /** Format: double */
+            minPrice?: null | number;
+            /** Format: double */
+            maxPrice?: null | number;
+            options?: null | {
+                [key: string]: string[];
+            };
+            ranges?: null | {
+                [key: string]: components["schemas"]["NumberRange"];
+            };
+            sort?: string;
+            descending?: boolean;
+            /** Format: int32 */
+            page?: number;
+            /** Format: int32 */
+            pageSize?: number;
+            build?: null | components["schemas"]["SelectionInput"][];
+            fit?: components["schemas"]["FitFilter"];
+            ids?: null | number[];
+        };
+        BrowseResult: {
+            items: components["schemas"]["BrowseItem"][];
+            /** Format: int32 */
+            page: number;
+            /** Format: int32 */
+            pageSize: number;
+            /** Format: int32 */
+            totalCount: number;
+            isApproximate: boolean;
+            facets: components["schemas"]["Facet"][];
+            brands: components["schemas"]["BrandCount"][];
+            categories: components["schemas"]["CategoryCount"][];
+            sorts: components["schemas"]["SortOption"][];
+            /** Format: double */
+            minPrice: null | number;
+            /** Format: double */
+            maxPrice: null | number;
+            fit: null | components["schemas"]["FitOverview"];
         };
         BuildInput: {
             name: string;
@@ -1023,6 +1133,15 @@ export interface components {
             storageGB: null | number;
             /** Format: int32 */
             caseFans: number;
+        };
+        CandidateFit: {
+            status: components["schemas"]["FitStatus"];
+            summary: string;
+            /** Format: int32 */
+            passed: number;
+            /** Format: int32 */
+            unverified: number;
+            checks: components["schemas"]["CompatibilityCheck"][];
         };
         CaseSpecifications: {
             caseType: null | string;
@@ -1079,14 +1198,37 @@ export interface components {
             /** Format: int32 */
             totalCount: number;
         };
+        CategoryCount: {
+            category: components["schemas"]["ComponentCategory"];
+            /** Format: int32 */
+            count: number;
+        };
+        CheckFact: {
+            label: string;
+            value: string;
+        };
+        CheckMeasure: {
+            valueLabel: string;
+            /** Format: double */
+            value: number;
+            limitLabel: string;
+            /** Format: double */
+            limit: number;
+            unit: string;
+        };
         /** @enum {unknown} */
         CheckStatus: "Compatible" | "Incompatible" | "Warning" | "InsufficientData" | "NotApplicable";
         CompatibilityCheck: {
             ruleId: string;
+            title: string;
             categories: components["schemas"]["ComponentCategory"][];
             componentIds: number[];
             status: components["schemas"]["CheckStatus"];
             message: string;
+            note: null | string;
+            measure: null | components["schemas"]["CheckMeasure"];
+            facts: components["schemas"]["CheckFact"][];
+            missing: components["schemas"]["ComponentCategory"][];
         };
         /** @enum {unknown} */
         ComponentCategory: "Cpu" | "Gpu" | "Motherboard" | "Memory" | "Storage" | "PowerSupply" | "Case" | "CpuCooler" | "CaseFan";
@@ -1167,6 +1309,46 @@ export interface components {
             power: components["schemas"]["PowerSummary"];
             checks: components["schemas"]["CompatibilityCheck"][];
         };
+        Facet: {
+            key: string;
+            label: string;
+            kind: components["schemas"]["FacetKind"];
+            unit: null | string;
+            options: components["schemas"]["FacetOption"][];
+            /** Format: double */
+            min: null | number;
+            /** Format: double */
+            max: null | number;
+            /** Format: int32 */
+            unknown: number;
+        };
+        /** @enum {unknown} */
+        FacetKind: "Options" | "Range";
+        FacetOption: {
+            value: string;
+            label: string;
+            /** Format: int32 */
+            count: number;
+        };
+        /** @enum {unknown} */
+        FitFilter: "HideIncompatible" | "All" | "VerifiedOnly";
+        FitOverview: {
+            /** Format: int32 */
+            passes: number;
+            /** Format: int32 */
+            warning: number;
+            /** Format: int32 */
+            incompatible: number;
+            /** Format: int32 */
+            unverified: number;
+            /** Format: int32 */
+            notChecked: number;
+            /** Format: int32 */
+            hidden: number;
+            comparedWith: components["schemas"]["ComponentCategory"][];
+        };
+        /** @enum {unknown} */
+        FitStatus: "Passes" | "Warning" | "Incompatible" | "Unverified" | "NotChecked";
         GpuSpecifications: {
             chipset: null | string;
             /** Format: int32 */
@@ -1208,6 +1390,12 @@ export interface components {
             storageFormFactors?: null | string[];
             /** Format: int32 */
             maxStorageDrives?: null | number;
+        };
+        NumberRange: {
+            /** Format: double */
+            min: null | number;
+            /** Format: double */
+            max: null | number;
         };
         PowerSummary: {
             /** Format: int64 */
@@ -1281,6 +1469,11 @@ export interface components {
             componentId: number;
             /** Format: int32 */
             quantity?: number;
+        };
+        SortOption: {
+            key: string;
+            label: string;
+            descendingFirst: boolean;
         };
         StorageSpecifications: {
             /** Format: int32 */

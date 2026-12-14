@@ -1,14 +1,21 @@
 using Microsoft.EntityFrameworkCore;
 using RigWorks.Application.Catalog;
 using RigWorks.Domain.Entities;
+using RigWorks.Domain.Enums;
 
 namespace RigWorks.Infrastructure.Data;
 
 public sealed class ComponentCatalog(RigWorksDbContext db) : IComponentCatalog
 {
-    public Task<List<BrandSummary>> GetBrandsAsync(CancellationToken ct) =>
-        db.Brands.AsNoTracking().OrderBy(b => b.Name)
+    public Task<List<BrandSummary>> GetBrandsAsync(ComponentCategory? category, CancellationToken ct) =>
+        db.Brands.AsNoTracking()
+            .Where(b => category == null || b.Components.Any(c => c.Category == category))
+            .OrderBy(b => b.Name)
             .Select(b => new BrandSummary(b.Id, b.Name)).ToListAsync(ct);
+
+    // One query. Search, filters and fit are decided in memory by CatalogBrowser.
+    public Task<List<CatalogItem>> LoadAsync(ComponentCategory? category, IReadOnlyCollection<int> alsoIds, CancellationToken ct) =>
+        Project(db.Components.Where(c => category == null || c.Category == category || alsoIds.Contains(c.Id))).ToListAsync(ct);
 
     public Task<bool> BrandExistsAsync(int id, CancellationToken ct) =>
         db.Brands.AnyAsync(b => b.Id == id, ct);
@@ -20,31 +27,6 @@ public sealed class ComponentCatalog(RigWorksDbContext db) : IComponentCatalog
 
     public Task<CatalogItem?> FindAsync(int id, CancellationToken ct) =>
         Project(db.Components.Where(c => c.Id == id)).SingleOrDefaultAsync(ct);
-
-    public async Task<CatalogPage> SearchAsync(CatalogQuery query, CancellationToken ct)
-    {
-        var items = db.Components.AsQueryable();
-        if (!string.IsNullOrWhiteSpace(query.Search))
-        {
-            var term = query.Search.Trim();
-            items = items.Where(c => c.Name.Contains(term) || c.Brand.Name.Contains(term));
-        }
-        if (query.Category is { } category) items = items.Where(c => c.Category == category);
-        if (query.BrandId is { } brandId) items = items.Where(c => c.BrandId == brandId);
-        if (query.MinPrice is { } min) items = items.Where(c => c.Price >= min);
-        if (query.MaxPrice is { } max) items = items.Where(c => c.Price <= max);
-
-        var count = await items.CountAsync(ct);
-        var ordered = query.Sort switch
-        {
-            ComponentSort.PriceAsc => items.OrderBy(c => c.Price == null).ThenBy(c => c.Price),
-            ComponentSort.PriceDesc => items.OrderBy(c => c.Price == null).ThenByDescending(c => c.Price),
-            ComponentSort.NameDesc => items.OrderByDescending(c => c.Name),
-            _ => items.OrderBy(c => c.Name)
-        };
-        var page = ordered.ThenBy(c => c.Id).Skip((query.Page - 1) * query.PageSize).Take(query.PageSize);
-        return new CatalogPage(await Project(page).ToListAsync(ct), query.Page, query.PageSize, count);
-    }
 
     public async Task<CatalogItem> CreateAsync(ComponentInput input, CancellationToken ct)
     {

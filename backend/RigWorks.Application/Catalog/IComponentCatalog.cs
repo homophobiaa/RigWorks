@@ -16,8 +16,10 @@ public sealed class SelectedComponentException : Exception;
 
 public interface IComponentCatalog
 {
-    Task<List<BrandSummary>> GetBrandsAsync(CancellationToken ct);
-    Task<CatalogPage> SearchAsync(CatalogQuery query, CancellationToken ct);
+    /// <summary>Brands with at least one product, optionally only those present in a category.</summary>
+    Task<List<BrandSummary>> GetBrandsAsync(ComponentCategory? category, CancellationToken ct);
+    /// <summary>Every product of a category (all categories when null), plus the listed products.</summary>
+    Task<List<CatalogItem>> LoadAsync(ComponentCategory? category, IReadOnlyCollection<int> alsoIds, CancellationToken ct);
     Task<CatalogItem?> FindAsync(int id, CancellationToken ct);
     Task<bool> BrandExistsAsync(int id, CancellationToken ct);
     Task<CatalogItem> CreateAsync(ComponentInput input, CancellationToken ct);
