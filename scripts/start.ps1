@@ -64,7 +64,7 @@ try {
       $page = $client.GetStringAsync("$web/").GetAwaiter().GetResult()
       $direct = $client.GetStringAsync("$api/api/components/categories").GetAwaiter().GetResult() | ConvertFrom-Json
       $proxied = $client.GetStringAsync("$web/api/components/categories").GetAwaiter().GetResult() | ConvertFrom-Json
-      $expected = 'Cpu,Gpu,Motherboard,Memory,Storage,PowerSupply,Case,Cooling'
+      $expected = 'Cpu,Gpu,Motherboard,Memory,Storage,PowerSupply,Case,CpuCooler,CaseFan'
       if ($page -match '<title>RigWorks</title>' -and $page -match '/src/main.tsx' -and
           ($direct -join ',') -ceq $expected -and ($proxied -join ',') -ceq $expected) {
         Complete-RigTask 'RigWorks is already running.'

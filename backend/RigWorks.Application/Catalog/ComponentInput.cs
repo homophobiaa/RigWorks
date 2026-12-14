@@ -61,7 +61,7 @@ public abstract class CatalogFields : IValidatableObject
         if (Gpu != null && Category != ComponentCategory.Gpu ||
             Case != null && Category != ComponentCategory.Case ||
             Storage != null && Category != ComponentCategory.Storage ||
-            Cooling != null && Category != ComponentCategory.Cooling ||
+            Cooling != null && Category is not (ComponentCategory.CpuCooler or ComponentCategory.CaseFan) ||
             PowerSupply != null && Category != ComponentCategory.PowerSupply)
             yield return new("Specifications must match the component category.", [nameof(Category)]);
 
@@ -89,9 +89,18 @@ public abstract class CatalogFields : IValidatableObject
             yield return new("Invalid case specifications.", [nameof(Case)]);
         if (Motherboard?.MaxStorageDrives is < 0 || Cooling?.FanPowerWatts is <= 0 or > 999999.99m ||
             Cooling?.FanPowerWatts is decimal watts && decimal.Round(watts, 2) != watts ||
-            Cooling?.Kind == CoolingKind.CaseFan && (Cooling.HeightMm != null ||
-                Cooling.SupportedSockets != null || Cooling.RadiatorSizeMm != null))
+            Cooling?.Kind != null && Cooling.Kind != ExpectedKind ||
+            Category == ComponentCategory.CaseFan && (Cooling?.HeightMm != null ||
+                Cooling?.SupportedSockets != null || Cooling?.RadiatorSizeMm != null))
             yield return new("Invalid drive limit, fan power or case fan specifications.", [nameof(Category)]);
+        if (Cooling is { } spec && (spec.FansPerPack is <= 0 or > 1000 || spec.SizeMm is <= 0 ||
+            InvalidMeasurement(spec.ThicknessMm) || InvalidMeasurement(spec.AirflowCfm) ||
+            InvalidMeasurement(spec.StaticPressureMmH2O) || InvalidMeasurement(spec.NoiseDbA) ||
+            InvalidMeasurement(spec.NoiseSone) || InvalidText(spec.Connector) || InvalidText(spec.Lighting) ||
+            Category != ComponentCategory.CaseFan && (spec.FansPerPack != null || spec.SizeMm != null ||
+                spec.ThicknessMm != null || spec.AirflowCfm != null || spec.StaticPressureMmH2O != null ||
+                spec.NoiseDbA != null || spec.NoiseSone != null || spec.Connector != null || spec.Lighting != null)))
+            yield return new("Invalid case fan specifications.", [nameof(Cooling)]);
         if (Cooling?.HeightMm is <= 0 || Cooling?.RadiatorSizeMm is <= 0 ||
             Cooling?.MaxFanRpm is <= 0 || InvalidList(Cooling?.SupportedSockets))
             yield return new("Invalid cooling specifications.", [nameof(Cooling)]);
@@ -104,6 +113,13 @@ public abstract class CatalogFields : IValidatableObject
         if (socket != null && (string.IsNullOrWhiteSpace(socket) || socket.Length > 32))
             yield return new("Use a socket code of 1–32 characters or null.", [Cpu != null ? nameof(Cpu) : nameof(Motherboard)]);
     }
+
+    protected CoolingSpecifications? NormalizedCooling => Cooling is null ? null : Cooling with { Kind = ExpectedKind };
+
+    private CoolingKind ExpectedKind => Category == ComponentCategory.CaseFan ? CoolingKind.CaseFan : CoolingKind.CpuCooler;
+
+    private static bool InvalidMeasurement(decimal? value) =>
+        value is decimal number && (number <= 0 || number > 9999999.999m || decimal.Round(number, 3) != number);
 
     private static bool InvalidText(string? value, int max = 40) =>
         value != null && (string.IsNullOrWhiteSpace(value) || value.Length > max);
@@ -118,7 +134,7 @@ public abstract class CatalogFields : IValidatableObject
         component.PowerSupply = PowerSupply;
         component.Storage = Storage;
         component.Case = Case;
-        component.Cooling = Cooling;
+        component.Cooling = NormalizedCooling;
         component.Category = Category;
         component.Price = Price;
         component.Cpu = Cpu is null ? null : Cpu with { Socket = Cpu.Socket?.Trim().ToUpperInvariant() };

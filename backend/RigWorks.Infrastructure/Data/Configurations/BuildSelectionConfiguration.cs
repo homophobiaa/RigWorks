@@ -12,7 +12,7 @@ public sealed class BuildSelectionConfiguration : IEntityTypeConfiguration<Build
         {
             table.HasCheckConstraint("CK_BuildSelections_Quantity",
                 "[Quantity] > 0 AND ([Quantity] = 1 OR [Category] IN ('Memory','Storage') OR [IsCaseFan] = 1)");
-            table.HasCheckConstraint("CK_BuildSelections_Fan", "[IsCaseFan] = 0 OR [Category] = 'Cooling'");
+            table.HasCheckConstraint("CK_BuildSelections_Fan", "([IsCaseFan] = 0 AND [Category] <> 'CaseFan') OR ([IsCaseFan] = 1 AND [Category] = 'CaseFan')");
         });
         builder.HasKey(s => new { s.PcBuildId, s.ComponentId });
         builder.HasIndex(s => new { s.PcBuildId, s.Category }).IsUnique()

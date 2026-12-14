@@ -9,5 +9,6 @@ public enum ComponentCategory
     Storage = 5,
     PowerSupply = 6,
     Case = 7,
-    Cooling = 8
+    CpuCooler = 8,
+    CaseFan = 9
 }

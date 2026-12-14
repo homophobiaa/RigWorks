@@ -8,15 +8,15 @@ namespace RigWorks.Application.Builds;
 
 public static class BuildEvaluator
 {
+    private static int FanCount(SelectedPart part) => part.Quantity * (part.Component.Cooling?.FansPerPack ?? 1);
+
     public static Evaluation Evaluate(SelectedPart[] parts, decimal? budget)
     {
         var groups = parts.OrderBy(p => p.Component.Id).ToLookup(p => p.Component.Category);
         var slots = Enum.GetValues<ComponentCategory>().Select(category =>
         {
             var lines = groups[category].ToArray();
-            var filled = category == Cooling
-                ? lines.Any(p => p.Component.Cooling?.Kind == CoolingKind.CpuCooler)
-                : lines.Length > 0;
+            var filled = lines.Length > 0;
             return new BuildSlot(category, lines, filled);
         }).ToArray();
         var total = parts.Sum(p => (p.Component.Price ?? 0m) * p.Quantity);
@@ -30,8 +30,8 @@ public static class BuildEvaluator
         var gpu = Single(Gpu)?.Gpu;
         var psu = Single(PowerSupply)?.PowerSupply;
         var chassis = Single(Case)?.Case;
-        var cooler = groups[Cooling].SingleOrDefault(p => p.Component.Cooling?.Kind == CoolingKind.CpuCooler);
-        var fans = groups[Cooling].Where(p => p.IsCaseFan).ToArray();
+        var cooler = groups[CpuCooler].SingleOrDefault();
+        var fans = groups[CaseFan].ToArray();
         var kits = groups[Memory].ToArray();
         var drives = groups[Storage].ToArray();
         long? modules = kits.All(k => k.Component.Memory?.ModuleCount != null)
@@ -41,14 +41,13 @@ public static class BuildEvaluator
             : null;
         long? storage = drives.All(d => d.Component.Storage?.CapacityGB != null)
             ? drives.Sum(d => (long)d.Component.Storage!.CapacityGB!.Value * d.Quantity) : null;
-        var totals = new BuildTotals(capacity, modules, drives.Sum(d => d.Quantity), storage, fans.Sum(f => f.Quantity));
+        var totals = new BuildTotals(capacity, modules, drives.Sum(d => d.Quantity), storage, fans.Sum(FanCount));
         var power = Estimate(cpu, gpu, psu, kits, fans, totals);
         var checks = new List<CompatibilityCheck>();
 
         void Check(string id, Result result, params ComponentCategory[] categories)
         {
-            var involved = categories.SelectMany(category => groups[category])
-                .Where(p => p.Component.Category != Cooling || p == cooler).ToArray();
+            var involved = categories.SelectMany(category => groups[category]).ToArray();
             if (categories.Any(c => !involved.Any(p => p.Component.Category == c)))
                 result = new(NotApplicable, "Select all affected parts to run this check.");
             checks.Add(new(id, categories, involved.Select(p => p.Component.Id).ToArray(), result.Status, result.Message));
@@ -87,20 +86,17 @@ public static class BuildEvaluator
         Check("psu.formFactor", Support(psu?.FormFactor, chassis?.PowerSupplyFormFactors,
             "PSU format"), PowerSupply, Case);
         Check("psu.length", Clearance(psu?.LengthMm, chassis?.MaxPsuLengthMm, "PSU length", chassis), PowerSupply, Case);
-        Check("cooler.socket", Support(cpu?.Socket, cooler?.Component.Cooling?.SupportedSockets, "Cooler socket"), Cooling, Cpu);
+        Check("cooler.socket", Support(cpu?.Socket, cooler?.Component.Cooling?.SupportedSockets, "Cooler socket"), CpuCooler, Cpu);
         Check("cooler.height", cooler?.Component.Cooling?.RadiatorSizeMm != null
             ? new(NotApplicable, "This cooler uses a radiator.")
-            : Clearance(cooler?.Component.Cooling?.HeightMm, chassis?.MaxCpuCoolerHeightMm, "Cooler height", chassis), Cooling, Case);
-        Check("cooler.radiator", Radiator(cooler?.Component.Cooling, chassis), Cooling, Case);
-        foreach (var unknown in groups[Cooling].Where(p => p.Component.Cooling?.Kind == null))
-            checks.Add(new("cooling.kind", [Cooling], [unknown.Component.Id], InsufficientData,
-                "Cooling type unknown. CPU cooler requirements remain unverified."));
+            : Clearance(cooler?.Component.Cooling?.HeightMm, chassis?.MaxCpuCoolerHeightMm, "Cooler height", chassis), CpuCooler, Case);
+        Check("cooler.radiator", Radiator(cooler?.Component.Cooling, chassis), CpuCooler, Case);
         BoardCheck("storage.interface", Storage, p => Support(p.Storage?.Interface, board?.StorageInterfaces, "Storage interface"));
         BoardCheck("storage.formFactor", Storage, p => Support(p.Storage?.FormFactor, board?.StorageFormFactors, "Drive format"));
         Check("storage.count", Limit(totals.DriveCount, board?.MaxStorageDrives, "Drive count", "drives"), Storage, Motherboard);
         Check("psu.connectors", Connectors(gpu, psu), PowerSupply, Gpu);
         Check("psu.capacity", Capacity(power), PowerSupply, Cpu, Gpu);
-        return new(slots, slots.All(s => s.IsFilled), totals, price, power, checks);
+        return new(slots, slots.All(s => s.Category == CaseFan || s.IsFilled), totals, price, power, checks);
     }
 
     private sealed record Result(CheckStatus Status, string Message);
@@ -169,7 +165,7 @@ public static class BuildEvaluator
             return new(null, null, psu?.WattageWatts);
         const int boardAndCoolingWatts = 60;
         var modules = totals.MemoryModules ?? kits.Sum(k => (long)(k.Component.Memory?.ModuleCount ?? 1) * k.Quantity);
-        var fanWatts = fans.Sum(f => (f.Component.Cooling?.FanPowerWatts ?? 3m) * f.Quantity);
+        var fanWatts = fans.Sum(f => (f.Component.Cooling?.FanPowerWatts ?? 3m) * FanCount(f));
         var estimate = (long)decimal.Ceiling((decimal)cpu.ThermalDesignPowerWatts.Value +
             gpu.ReferenceBoardPowerWatts.Value + boardAndCoolingWatts + 4 * modules + 8 * totals.DriveCount + fanWatts);
         var recommended = (long)decimal.Ceiling(estimate * 1.25m);

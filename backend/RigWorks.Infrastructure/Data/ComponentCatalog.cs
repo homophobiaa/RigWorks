@@ -59,7 +59,7 @@ public sealed class ComponentCatalog(RigWorksDbContext db) : IComponentCatalog
     {
         var component = await db.Components.SingleOrDefaultAsync(c => c.Id == id, ct);
         if (component is null) return null;
-        if (component.Cooling?.Kind != input.Cooling?.Kind &&
+        if (component.Category != input.Category &&
             await db.Set<BuildSelection>().AnyAsync(s => s.ComponentId == id, ct))
             throw new SelectedComponentException();
         if (component.Origin is { } source)

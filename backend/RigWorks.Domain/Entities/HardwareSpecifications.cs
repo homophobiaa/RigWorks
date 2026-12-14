@@ -34,7 +34,10 @@ public enum CoolingKind { CpuCooler, CaseFan }
 
 public sealed record CoolingSpecifications(
     string[]? SupportedSockets, int? HeightMm, int? RadiatorSizeMm, int? MaxFanRpm,
-    CoolingKind? Kind = null, decimal? FanPowerWatts = null);
+    CoolingKind? Kind = null, decimal? FanPowerWatts = null,
+    int? FansPerPack = null, int? SizeMm = null, decimal? ThicknessMm = null,
+    decimal? AirflowCfm = null, decimal? StaticPressureMmH2O = null, decimal? NoiseDbA = null,
+    string? Connector = null, string? Lighting = null, decimal? NoiseSone = null);
 
 public sealed record CatalogOrigin(
     string ExternalId, string ProductUrl, string DatasetUrl, string? SpecificationSourceUrl,

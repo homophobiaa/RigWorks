@@ -73,7 +73,7 @@ public sealed class ApiFoundationTests(ApiFactory factory) : IClassFixture<ApiFa
         Assert.True(paths.GetProperty("/api/auth/me").GetProperty("get").GetProperty("responses")
             .GetProperty("401").GetProperty("content").TryGetProperty("application/problem+json", out _));
         var schemas = document.GetProperty("components").GetProperty("schemas");
-        Assert.Equal(8, schemas.GetProperty("ComponentCategory").GetProperty("enum").GetArrayLength());
+        Assert.Equal(9, schemas.GetProperty("ComponentCategory").GetProperty("enum").GetArrayLength());
         Assert.Equal("Cpu", schemas.GetProperty("ComponentCategory").GetProperty("enum")[0].GetString());
         var parameters = paths.GetProperty("/api/components").GetProperty("get").GetProperty("parameters");
         Assert.Contains(parameters.EnumerateArray(), p => p.GetProperty("name").GetString() == "pageSize");

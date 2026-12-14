@@ -1089,7 +1089,7 @@ export interface components {
             message: string;
         };
         /** @enum {unknown} */
-        ComponentCategory: "Cpu" | "Gpu" | "Motherboard" | "Memory" | "Storage" | "PowerSupply" | "Case" | "Cooling";
+        ComponentCategory: "Cpu" | "Gpu" | "Motherboard" | "Memory" | "Storage" | "PowerSupply" | "Case" | "CpuCooler" | "CaseFan";
         ComponentInput: {
             /** Format: int32 */
             brandId: number;
@@ -1126,6 +1126,22 @@ export interface components {
             kind?: null | components["schemas"]["CoolingKind"];
             /** Format: double */
             fanPowerWatts?: null | number;
+            /** Format: int32 */
+            fansPerPack?: null | number;
+            /** Format: int32 */
+            sizeMm?: null | number;
+            /** Format: double */
+            thicknessMm?: null | number;
+            /** Format: double */
+            airflowCfm?: null | number;
+            /** Format: double */
+            staticPressureMmH2O?: null | number;
+            /** Format: double */
+            noiseDbA?: null | number;
+            connector?: null | string;
+            lighting?: null | string;
+            /** Format: double */
+            noiseSone?: null | number;
         };
         CpuSpecifications: {
             socket: null | string;

@@ -12,7 +12,7 @@ public sealed class ComponentConfiguration : IEntityTypeConfiguration<Component>
         {
             table.HasCheckConstraint("CK_Components_Name_NotBlank", "LEN(LTRIM(RTRIM([Name]))) > 0");
             table.HasCheckConstraint("CK_Components_Price_NonNegative", "[Price] IS NULL OR [Price] >= 0");
-            table.HasCheckConstraint("CK_Components_Category", "[Category] IN ('Cpu', 'Gpu', 'Motherboard', 'Memory', 'Storage', 'PowerSupply', 'Case', 'Cooling')");
+            table.HasCheckConstraint("CK_Components_Category", "[Category] IN ('Cpu', 'Gpu', 'Motherboard', 'Memory', 'Storage', 'PowerSupply', 'Case', 'CpuCooler', 'CaseFan')");
         });
         builder.HasKey(component => component.Id);
         builder.Property(component => component.Id).UseIdentityColumn();
@@ -92,6 +92,13 @@ public sealed class ComponentConfiguration : IEntityTypeConfiguration<Component>
         {
             spec.ToTable("CoolingSpecifications");
             spec.Property(x => x.Kind).HasConversion<string>().HasMaxLength(16);
+            spec.Property(x => x.ThicknessMm).HasPrecision(10, 3);
+            spec.Property(x => x.AirflowCfm).HasPrecision(10, 3);
+            spec.Property(x => x.StaticPressureMmH2O).HasPrecision(10, 3);
+            spec.Property(x => x.NoiseDbA).HasPrecision(10, 3);
+            spec.Property(x => x.NoiseSone).HasPrecision(10, 3);
+            spec.Property(x => x.Connector).HasMaxLength(40);
+            spec.Property(x => x.Lighting).HasMaxLength(40);
             spec.Property(x => x.FanPowerWatts).HasPrecision(8, 2);
         });
         builder.OwnsOne(c => c.Image, image =>

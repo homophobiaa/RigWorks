@@ -43,7 +43,7 @@ public sealed record PriceSummary(decimal KnownTotal, bool IsComplete, decimal? 
 public sealed record PowerSummary(long? EstimatedWatts, long? RecommendedPsuWatts, int? SelectedPsuWatts);
 public sealed record SelectedPart(CatalogItem Component, int Quantity)
 {
-    public bool IsCaseFan => Component.Cooling?.Kind == CoolingKind.CaseFan;
+    public bool IsCaseFan => Component.Category == ComponentCategory.CaseFan;
     public bool AllowsMultiple => Component.Category is ComponentCategory.Memory or ComponentCategory.Storage || IsCaseFan;
 }
 

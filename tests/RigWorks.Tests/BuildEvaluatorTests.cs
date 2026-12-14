@@ -29,13 +29,13 @@ public sealed class BuildEvaluatorTests
             new(Part(Storage, 6) with { Storage = new(500, "SATA", "M.2", "SSD", null) }, 3),
             new(Part(Case, 7) with { Case = new(null, ["ATX"], 320, 155, 140, 240, null, null, ["SFX"]) }, 1),
             new(Part(PowerSupply, 8) with { PowerSupply = new(400, "SFX", null, null, 1, null, 150) }, 1),
-            new(Part(Cooling, 9) with { Cooling = new(null, null, null, 1200, CoolingKind.CaseFan, 2) }, 3)
+            new(Part(CaseFan, 9) with { Cooling = new(null, null, null, 1200, CoolingKind.CaseFan, 2, FansPerPack: 3) }, 3)
         ];
         var result = BuildEvaluator.Evaluate(parts, 34.99m);
         Assert.False(result.IsComplete);
-        Assert.Equal(new BuildTotals(72, 5, 3, 1500, 3), result.Totals);
+        Assert.Equal(new BuildTotals(72, 5, 3, 1500, 9), result.Totals);
         Assert.Equal(new PriceSummary(35, true, 34.99m, -0.01m, true), result.Price);
-        Assert.Equal(new PowerSummary(375, 469, 400), result.Power);
+        Assert.Equal(new PowerSummary(387, 484, 400), result.Power);
         foreach (var id in new[] { "memory.slots", "memory.capacity", "storage.count", "psu.length", "psu.connectors" })
             Assert.Equal(Incompatible, Status(result, id));
         Assert.Equal(Warning, Status(result, "memory.kits"));
@@ -43,7 +43,7 @@ public sealed class BuildEvaluatorTests
         Assert.Equal(NotApplicable, Status(result, "cooler.socket"));
         Assert.Equal(Compatible, Status(result, "gpu.length"));
         Assert.Equal(Compatible, Status(result, "storage.interface"));
-        var cooler = new SelectedPart(Part(Cooling, 10) with { Cooling = new(["A"], 156, null, null, CoolingKind.CpuCooler) }, 1);
+        var cooler = new SelectedPart(Part(CpuCooler, 10) with { Cooling = new(["A"], 156, null, null, CoolingKind.CpuCooler) }, 1);
         var full = BuildEvaluator.Evaluate([.. parts, cooler], 37.5m);
         Assert.True(full.IsComplete);
         Assert.False(full.Price.IsOverBudget);

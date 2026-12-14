@@ -31,7 +31,7 @@ public static class CatalogImport
                     c.Case with { MotherboardFormFactors = null, PowerSupplyFormFactors = null }) &&
             (Cooling == null ? c.Cooling == null : c.Cooling != null &&
                 Same(Cooling.SupportedSockets, c.Cooling.SupportedSockets) &&
-                Cooling with { SupportedSockets = c.Cooling.SupportedSockets } == c.Cooling);
+                NormalizedCooling! with { SupportedSockets = c.Cooling.SupportedSockets } == c.Cooling);
 
         private bool SameBoard(MotherboardSpecifications? board) =>
             Motherboard == null ? board == null : board != null &&
@@ -90,7 +90,7 @@ public static class CatalogImport
                 added++;
             }
             else if (component.Origin!.IsLocallyEdited ||
-                (component.Cooling?.Kind != product.Cooling?.Kind &&
+                (component.Category != product.Category &&
                  await db.Set<BuildSelection>().AnyAsync(s => s.ComponentId == component.Id, ct)))
             {
                 protectedCount++;

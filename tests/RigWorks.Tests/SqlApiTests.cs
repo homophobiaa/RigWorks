@@ -55,7 +55,7 @@ public sealed class SqlApiFactory : WebApplicationFactory<Program>, IAsyncLifeti
         created = true;
         await db.Database.MigrateAsync();
         Assert.Equal(3, await db.Roles.CountAsync());
-        Assert.Equal(40, await DevelopmentCatalog.SeedAsync(db));
+        Assert.Equal(45, await DevelopmentCatalog.SeedAsync(db));
         Assert.Equal(0, await DevelopmentCatalog.SeedAsync(db));
     }
 
@@ -227,7 +227,7 @@ public sealed class SqlApiTests(SqlApiFactory factory) : IClassFixture<SqlApiFac
     {
         using var client = Client();
         var categories = await client.GetFromJsonAsync<JsonElement>("/api/components/categories");
-        Assert.Equal(8, categories.GetArrayLength());
+        Assert.Equal(9, categories.GetArrayLength());
         var brands = await client.GetFromJsonAsync<JsonElement>("/api/components/brands");
         Assert.Equal(3, brands.GetArrayLength());
         var brand = brands[0].GetProperty("id").GetInt32();
@@ -243,7 +243,7 @@ public sealed class SqlApiTests(SqlApiFactory factory) : IClassFixture<SqlApiFac
         Assert.Equal("Ddr4", items[0].GetProperty("memory").GetProperty("generation").GetString());
         Assert.Equal(JsonValueKind.Null, items[4].GetProperty("price").ValueKind);
         var priced = await client.GetFromJsonAsync<JsonElement>("/api/components?minPrice=0&pageSize=100");
-        Assert.Equal(32, priced.GetProperty("totalCount").GetInt32());
+        Assert.Equal(36, priced.GetProperty("totalCount").GetInt32());
         Assert.Equal(HttpStatusCode.BadRequest, (await client.GetAsync("/api/components?minPrice=10&maxPrice=3")).StatusCode);
         Assert.Equal(HttpStatusCode.BadRequest, (await client.GetAsync("/api/components?pageSize=101")).StatusCode);
         Assert.Equal(HttpStatusCode.NotFound, (await client.GetAsync("/api/components/999999")).StatusCode);

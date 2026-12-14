@@ -34,6 +34,21 @@ public sealed class CatalogValidationTests
     }
 
     [Fact]
+    public void Fan_specs_must_match_category_and_package_size()
+    {
+        static ComponentInput Sample(ComponentCategory category, CoolingSpecifications specs) => new()
+        {
+            BrandId = 1, Name = "Fan", Category = category, Cooling = specs
+        };
+        var pack = new CoolingSpecifications(null, null, null, 1500, FansPerPack: 3);
+        Assert.True(Valid(Sample(ComponentCategory.CaseFan, pack)));
+        Assert.False(Valid(Sample(ComponentCategory.CpuCooler, pack)));
+        Assert.False(Valid(Sample(ComponentCategory.CaseFan, pack with { Kind = CoolingKind.CpuCooler })));
+        Assert.False(Valid(Sample(ComponentCategory.CaseFan, pack with { FansPerPack = 0 })));
+        Assert.False(Valid(Sample(ComponentCategory.CaseFan, pack with { SupportedSockets = ["AM5"] })));
+    }
+
+    [Fact]
     public void Query_requires_ordered_prices_and_bounded_pages()
     {
         Assert.True(Valid(new CatalogQuery { MinPrice = 0, MaxPrice = 0, PageSize = 100 }));

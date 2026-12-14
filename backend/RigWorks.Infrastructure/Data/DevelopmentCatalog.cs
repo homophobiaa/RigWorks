@@ -76,7 +76,8 @@ public static class DevelopmentCatalog
             for (var index = 0; index < 5; index++)
             {
                 var brand = brands[Names[index % Names.Length]];
-                var name = $"Sample {category} {(char)('A' + index)}";
+                var label = category == ComponentCategory.CpuCooler ? "Cooling" : category.ToString();
+                var name = $"Sample {label} {(char)('A' + index)}";
 
                 var component = new Component
                 {

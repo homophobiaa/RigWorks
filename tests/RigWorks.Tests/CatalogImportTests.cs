@@ -32,12 +32,12 @@ public sealed class CatalogImportTests(SqlApiFactory factory) : IClassFixture<Sq
         fixture.Price = 1;
         await db.SaveChangesAsync();
         var first = await Import();
-        Assert.Equal(39, first.RemovedSamples);
+        Assert.Equal(44, first.RemovedSamples);
         Assert.True(first.Added > 0);
         Assert.Equal(new ImportResult(0, 0, first.Added, 0, 0), await Import());
         Assert.Equal(first.Added + 1, await db.Components.CountAsync());
         Assert.Equal(1m, (await db.Components.SingleAsync(c => c.Id == fixture.Id)).Price);
-        Assert.Equal(8, await db.Components.Where(c => c.Origin != null)
+        Assert.Equal(9, await db.Components.Where(c => c.Origin != null)
             .Select(c => c.Category).Distinct().CountAsync());
 
         await VerifyRealBuilds(db);
@@ -80,11 +80,13 @@ public sealed class CatalogImportTests(SqlApiFactory factory) : IClassFixture<Sq
         Assert.True(complete.IsComplete);
         Assert.DoesNotContain(complete.Checks, c => c.Status == CheckStatus.Incompatible);
         Assert.Contains(complete.Checks, c => c.RuleId == "cpu.socket" && c.Status == CheckStatus.Compatible);
+        Assert.Equal(9, complete.Slots.Length);
+        Assert.False(complete.Slots.Single(s => s.Category == ComponentCategory.CaseFan).IsFilled);
         var expanded = BuildEvaluator.Evaluate([.. configuration, fan, Pick("NF-A14 PWM")], null);
         Assert.Equal(4, expanded.Totals.CaseFans);
         Assert.Equal(complete.Power.EstimatedWatts + 7, expanded.Power.EstimatedWatts);
-        Assert.False(expanded.Price.IsComplete);
-        Assert.Equal(complete.Price.KnownTotal, expanded.Price.KnownTotal);
+        Assert.Equal(complete.Price.IsComplete, expanded.Price.IsComplete);
+        Assert.Equal(complete.Price.KnownTotal + fan.Component.Price * 3 + Pick("NF-A14 PWM").Component.Price, expanded.Price.KnownTotal);
         var draft = BuildEvaluator.Evaluate([cpu, Pick("PRIME B550M-A WIFI II"), kit, fan], null);
         Assert.False(draft.IsComplete);
         Assert.Equal(2, draft.Checks.Count(c => c.Status == CheckStatus.Incompatible));
@@ -108,17 +110,19 @@ public sealed class CatalogImportTests(SqlApiFactory factory) : IClassFixture<Sq
             name = "Fan test",
             selections = lines.Select(p => new { category = p.Component.Category.ToString(), componentId = p.Component.Id, p.Quantity })
         };
+        var fans = await client.GetFromJsonAsync<JsonElement>("/api/components?category=CaseFan&pageSize=100");
+        Assert.Equal(32, fans.GetProperty("totalCount").GetInt32());
         var invalid = await client.PostAsJsonAsync("/api/builds/evaluate", Request(cooler, Pick("NH-P1")));
         Assert.Equal(HttpStatusCode.BadRequest, invalid.StatusCode);
-        var created = await client.PostAsJsonAsync("/api/builds", Request(cooler, fan, Pick("NF-A14 PWM", 2)));
+        var created = await client.PostAsJsonAsync("/api/builds", Request(cooler, fan, Pick("P12 PWM PST 5-Pack", 2)));
         Assert.Equal(HttpStatusCode.Created, created.StatusCode);
         var saved = await client.GetFromJsonAsync<JsonElement>(created.Headers.Location!);
-        Assert.Equal(5, saved.GetProperty("evaluation").GetProperty("totals").GetProperty("caseFans").GetInt32());
+        Assert.Equal(13, saved.GetProperty("evaluation").GetProperty("totals").GetProperty("caseFans").GetInt32());
         var url = $"/api/components/{fan.Component.Id}";
         Assert.Equal(HttpStatusCode.Conflict, (await client.DeleteAsync(url)).StatusCode);
         Assert.Equal(HttpStatusCode.Conflict, (await client.PutAsJsonAsync(url, new
         {
-            fan.Component.Name, brandId = fan.Component.Brand.Id, category = "Cooling", cooling = new { kind = "CpuCooler" }
+            fan.Component.Name, brandId = fan.Component.Brand.Id, category = "CpuCooler", cooling = new { kind = "CpuCooler" }
         })).StatusCode);
         Assert.Equal(HttpStatusCode.NoContent, (await client.DeleteAsync(created.Headers.Location!)).StatusCode);
     }
