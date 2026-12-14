@@ -1,0 +1,38 @@
+/* Values that swap keep their place while old and new cross. */
+.swap { position: relative; display: inline-grid; }
+.swap > span { grid-area: 1 / 1; white-space: nowrap; }
+
+.meter {
+  position: relative;
+  display: block;
+  height: 6px;
+  border-radius: var(--rounded-pill);
+  background: var(--colors-surface-3);
+}
+.meterFill {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--colors-ink-muted);
+  transform: scaleX(var(--used));
+  transform-origin: left center;
+  transition:
+    transform var(--motion-duration-standard) var(--motion-easing-productive-standard),
+    background-color var(--motion-duration-short) var(--motion-easing-productive-standard);
+}
+.meter[data-tone='success'] .meterFill { background: var(--colors-semantic-success); }
+.meter[data-tone='warning'] .meterFill { background: var(--colors-semantic-warning); }
+.meter[data-tone='danger'] .meterFill { background: var(--colors-semantic-danger); }
+.meterMark {
+  position: absolute;
+  top: calc(var(--spacing-xxs) * -0.75);
+  bottom: calc(var(--spacing-xxs) * -0.75);
+  width: 2px;
+  margin-left: -1px;
+  border-radius: var(--rounded-pill);
+  background: var(--colors-ink);
+  transition: left var(--motion-duration-standard) var(--motion-easing-productive-standard);
+}
+@media (prefers-reduced-motion: reduce) {
+  .meterFill, .meterMark { transition: none; }
+}

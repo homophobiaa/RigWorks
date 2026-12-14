@@ -1,0 +1,43 @@
+/* DESIGN.md measure-bar: a value against its limit, in the tone of the check that judged it. */
+.measure { display: grid; gap: var(--spacing-xxs); min-width: 0; --tone: var(--colors-ink-subtle); }
+.measure[data-status='Compatible'] { --tone: var(--colors-semantic-success); }
+.measure[data-status='Warning'] { --tone: var(--colors-semantic-warning); }
+.measure[data-status='Incompatible'] { --tone: var(--colors-semantic-danger); }
+
+.legend {
+  composes: caption from '../../styles/type.module.css';
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 var(--spacing-md);
+  color: var(--colors-ink);
+  font-variant-numeric: tabular-nums;
+}
+.legend span { display: inline-flex; align-items: baseline; gap: var(--spacing-xs); min-width: 0; white-space: nowrap; }
+.legend span:last-child { text-align: right; }
+.legend i { font-style: normal; color: var(--colors-ink-subtle); overflow: hidden; text-overflow: ellipsis; }
+
+.track {
+  position: relative;
+  height: 6px;
+  border-radius: var(--rounded-pill);
+  background: var(--colors-surface-3);
+  overflow: hidden;
+}
+.fill {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--rounded-pill);
+  background: var(--tone);
+  transform: scaleX(var(--used));
+  transform-origin: left;
+  transition:
+    transform var(--motion-duration-standard) var(--motion-easing-productive-standard),
+    background-color var(--motion-duration-short) var(--motion-easing-productive-standard);
+}
+/* Where the limit falls when the value runs past it. */
+.limit { position: absolute; top: 0; bottom: 0; width: 2px; margin-left: -1px; background: var(--colors-canvas); }
+
+.margin { composes: caption from '../../styles/type.module.css'; color: var(--tone); font-variant-numeric: tabular-nums; }
+.measure[data-status='Compatible'] .margin { color: var(--colors-ink-muted); }
+.measure[data-compact] .track { height: 4px; }
