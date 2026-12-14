@@ -10,6 +10,10 @@ export interface Spec {
   value: string | null
   /** Shown on catalog cards, in this order, when recorded. */
   card?: boolean
+  /** The recorded figure behind `value`, where products can be ranked by it. */
+  number?: number | null
+  /** Which end of `number` is the stronger specification. Absent where neither is. */
+  better?: 'higher' | 'lower'
 }
 
 const TIMES = String.fromCharCode(0xd7)
@@ -34,8 +38,8 @@ export function specsFor(item: CatalogItem): Spec[] | null {
     const spec = item.cpu
     return [
       { label: 'Socket', value: text(spec.socket), card: true },
-      { label: 'Cores', value: count(spec.coreCount), card: true },
-      { label: 'Thermal design power', value: quantity(spec.thermalDesignPowerWatts, 'W'), card: true },
+      { label: 'Cores', value: count(spec.coreCount), card: true, number: spec.coreCount, better: 'higher' },
+      { label: 'Thermal design power', value: quantity(spec.thermalDesignPowerWatts, 'W'), card: true, number: spec.thermalDesignPowerWatts },
     ]
   }
   if (item.motherboard) {
@@ -44,8 +48,8 @@ export function specsFor(item: CatalogItem): Spec[] | null {
       { label: 'Socket', value: text(spec.socket), card: true },
       { label: 'Form factor', value: text(spec.formFactor), card: true },
       { label: 'Memory type', value: generation(spec.memoryGeneration), card: true },
-      { label: 'Memory slots', value: count(spec.memorySlots) },
-      { label: 'Maximum memory', value: quantity(spec.maxMemoryGiB, 'GiB') },
+      { label: 'Memory slots', value: count(spec.memorySlots), number: spec.memorySlots, better: 'higher' },
+      { label: 'Maximum memory', value: quantity(spec.maxMemoryGiB, 'GiB'), number: spec.maxMemoryGiB, better: 'higher' },
     ]
   }
   if (item.memory) {
@@ -53,25 +57,25 @@ export function specsFor(item: CatalogItem): Spec[] | null {
     return [
       { label: 'Type', value: generation(spec.generation), card: true },
       { label: 'Kit', value: kit(spec.moduleCount, spec.capacityPerModuleGiB), card: true },
-      { label: 'Speed', value: quantity(spec.speedMTs, 'MT/s'), card: true },
-      { label: 'Modules', value: count(spec.moduleCount) },
-      { label: 'Capacity per module', value: quantity(spec.capacityPerModuleGiB, 'GiB') },
-      { label: 'CAS latency', value: count(spec.casLatency) },
+      { label: 'Speed', value: quantity(spec.speedMTs, 'MT/s'), card: true, number: spec.speedMTs, better: 'higher' },
+      { label: 'Modules', value: count(spec.moduleCount), number: spec.moduleCount },
+      { label: 'Capacity per module', value: quantity(spec.capacityPerModuleGiB, 'GiB'), number: spec.capacityPerModuleGiB, better: 'higher' },
+      { label: 'CAS latency', value: count(spec.casLatency), number: spec.casLatency, better: 'lower' },
     ]
   }
   if (item.gpu) {
     const spec = item.gpu
     return [
       { label: 'Chipset', value: text(spec.chipset), card: true },
-      { label: 'Memory', value: quantity(spec.memoryGB, 'GB'), card: true },
-      { label: 'Length', value: quantity(spec.lengthMm, 'mm'), card: true },
-      { label: 'Reference board power', value: quantity(spec.referenceBoardPowerWatts, 'W') },
+      { label: 'Memory', value: quantity(spec.memoryGB, 'GB'), card: true, number: spec.memoryGB, better: 'higher' },
+      { label: 'Length', value: quantity(spec.lengthMm, 'mm'), card: true, number: spec.lengthMm },
+      { label: 'Reference board power', value: quantity(spec.referenceBoardPowerWatts, 'W'), number: spec.referenceBoardPowerWatts },
     ]
   }
   if (item.storage) {
     const spec = item.storage
     return [
-      { label: 'Capacity', value: capacity(spec.capacityGB), card: true },
+      { label: 'Capacity', value: capacity(spec.capacityGB), card: true, number: spec.capacityGB, better: 'higher' },
       { label: 'Type', value: text(spec.driveType), card: true },
       { label: 'Interface', value: text(spec.interface), card: true },
       { label: 'Form factor', value: text(spec.formFactor) },
@@ -82,7 +86,7 @@ export function specsFor(item: CatalogItem): Spec[] | null {
   if (item.powerSupply) {
     const spec = item.powerSupply
     return [
-      { label: 'Rated wattage', value: quantity(spec.wattageWatts, 'W'), card: true },
+      { label: 'Rated wattage', value: quantity(spec.wattageWatts, 'W'), card: true, number: spec.wattageWatts, better: 'higher' },
       { label: 'Efficiency', value: text(spec.efficiency), card: true },
       { label: 'Modularity', value: text(spec.modularity), card: true },
       { label: 'Form factor', value: text(spec.formFactor) },
@@ -94,12 +98,12 @@ export function specsFor(item: CatalogItem): Spec[] | null {
     const spec = item.case
     return [
       { label: 'Type', value: text(spec.caseType), card: true },
-      { label: 'Graphics card clearance', value: quantity(spec.maxGpuLengthMm, 'mm'), card: true },
-      { label: 'Cooler clearance', value: quantity(spec.maxCpuCoolerHeightMm, 'mm'), card: true },
+      { label: 'Graphics card clearance', value: quantity(spec.maxGpuLengthMm, 'mm'), card: true, number: spec.maxGpuLengthMm, better: 'higher' },
+      { label: 'Cooler clearance', value: quantity(spec.maxCpuCoolerHeightMm, 'mm'), card: true, number: spec.maxCpuCoolerHeightMm, better: 'higher' },
       { label: 'Motherboard form factors', value: list(spec.motherboardFormFactors) },
-      { label: 'Power supply clearance', value: quantity(spec.maxPsuLengthMm, 'mm') },
-      { label: 'Front radiator, up to', value: quantity(spec.maxFrontRadiatorMm, 'mm') },
-      { label: 'Top radiator, up to', value: quantity(spec.maxTopRadiatorMm, 'mm') },
+      { label: 'Power supply clearance', value: quantity(spec.maxPsuLengthMm, 'mm'), number: spec.maxPsuLengthMm, better: 'higher' },
+      { label: 'Front radiator, up to', value: quantity(spec.maxFrontRadiatorMm, 'mm'), number: spec.maxFrontRadiatorMm, better: 'higher' },
+      { label: 'Top radiator, up to', value: quantity(spec.maxTopRadiatorMm, 'mm'), number: spec.maxTopRadiatorMm, better: 'higher' },
     ]
   }
   if (item.cooling) {
@@ -107,16 +111,18 @@ export function specsFor(item: CatalogItem): Spec[] | null {
     if (item.category === 'CaseFan') return [
       { label: 'Size', value: quantity(spec.sizeMm, 'mm'), card: true },
       { label: 'Fans per pack', value: count(spec.fansPerPack ?? 1), card: true },
-      { label: 'Maximum speed', value: quantity(spec.maxFanRpm, 'RPM'), card: true },
+      { label: 'Maximum speed', value: quantity(spec.maxFanRpm, 'RPM'), card: true, number: spec.maxFanRpm },
       { label: 'Thickness', value: quantity(spec.thicknessMm, 'mm') },
-      { label: 'Airflow', value: quantity(spec.airflowCfm, 'CFM') },
-      { label: 'Static pressure', value: quantity(spec.staticPressureMmH2O, 'mm H₂O') },
-      { label: 'Noise', value: quantity(spec.noiseDbA, 'dB(A)') ?? quantity(spec.noiseSone, 'sone') },
+      { label: 'Airflow', value: quantity(spec.airflowCfm, 'CFM'), number: spec.airflowCfm, better: 'higher' },
+      { label: 'Static pressure', value: quantity(spec.staticPressureMmH2O, 'mm H₂O'), number: spec.staticPressureMmH2O, better: 'higher' },
+      // Decibels and sones are different scales, so noise is only ranked when every fan uses decibels.
+      { label: 'Noise', value: quantity(spec.noiseDbA, 'dB(A)') ?? quantity(spec.noiseSone, 'sone'), number: spec.noiseDbA, better: 'lower' },
       { label: 'Connector', value: text(spec.connector) },
       { label: 'Power per fan', value: quantity(spec.fanPowerWatts, 'W') },
       { label: 'Lighting', value: text(spec.lighting) },
     ]
     return [
+      { label: 'Type', value: spec.radiatorSizeMm === null ? (spec.heightMm === null ? null : 'Air cooler') : 'Liquid cooler', card: true },
       { label: 'Radiator size', value: quantity(spec.radiatorSizeMm, 'mm'), card: true },
       { label: 'Height', value: quantity(spec.heightMm, 'mm'), card: true },
       { label: 'Maximum fan speed', value: quantity(spec.maxFanRpm, 'RPM'), card: true },

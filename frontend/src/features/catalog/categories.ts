@@ -44,3 +44,10 @@ export const isCategory = (value: string | null): value is ComponentCategory =>
 
 /** A category name for the middle of a sentence: lower case, except a leading acronym ("CPU cooler"). */
 export const inSentence = (name: string) => (/^[A-Z]{2}/.test(name) ? name : name.charAt(0).toLowerCase() + name.slice(1))
+
+/** The category as it appears in an address: power-supply, cpu-cooler. */
+export const categorySlug = (category: ComponentCategory) => category.replace(/([a-z])([A-Z])/g, '$1-$2').toLowerCase()
+export const categoryFromSlug = (slug: string | undefined): ComponentCategory | null =>
+  CATEGORY_ORDER.find((category) => categorySlug(category) === slug?.toLowerCase()) ?? null
+/** The part browser for one slot of the build. */
+export const slotPath = (category: ComponentCategory) => `/builder/parts/${categorySlug(category)}`
