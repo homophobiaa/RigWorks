@@ -4,6 +4,7 @@ import { MotionConfig } from 'motion/react'
 import { RouterProvider } from 'react-router'
 import { ToastProvider } from './components/Toast/ToastProvider'
 import { SessionProvider } from './features/auth/SessionProvider'
+import { BuilderProvider } from './features/builder/BuilderProvider'
 import { router } from './app/router'
 import './styles/tokens.css'
 import './styles/global.css'
@@ -13,7 +14,9 @@ createRoot(document.getElementById('app')!).render(
     <MotionConfig reducedMotion="user">
       <ToastProvider>
         <SessionProvider>
-          <RouterProvider router={router} />
+          <BuilderProvider>
+            <RouterProvider router={router} />
+          </BuilderProvider>
         </SessionProvider>
       </ToastProvider>
     </MotionConfig>

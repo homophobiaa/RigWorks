@@ -95,3 +95,30 @@
   .pulse { display: none; }
   .fan { animation: none; }
 }
+
+/*
+ * Build mode (application surfaces): the drawing is a progress view. Empty slots
+ * are faint outlines, filled slots are drawn in ink, and a slot named by a
+ * conflict or warning takes that status colour. No entrance and no loops.
+ */
+.schematic[data-mode='build'] .stroke {
+  transition: stroke var(--motion-duration-standard) var(--motion-easing-productive-standard);
+}
+.schematic[data-mode='build'] .body { transition: fill var(--motion-duration-standard) var(--motion-easing-productive-standard); }
+.schematic[data-mode='build'] .callout { transition: none; }
+.schematic[data-mode='build'] .part .stroke { stroke: var(--colors-hairline-strong); }
+.schematic[data-mode='build'] .part[data-filled='true'] .stroke { stroke: var(--colors-ink-muted); }
+.schematic[data-mode='build'] .part[data-filled='true'] .body { fill: var(--colors-surface-2); }
+.schematic[data-mode='build'] .core { fill: var(--colors-hairline-strong); transition: fill var(--motion-duration-standard) var(--motion-easing-productive-standard); }
+.schematic[data-mode='build'] .part[data-filled='true'] .core { fill: var(--colors-primary); }
+.schematic[data-mode='build'] .part[data-filled='true'] .balloon { fill: var(--colors-surface-3); stroke: var(--colors-ink-subtle); }
+.schematic[data-mode='build'] .part[data-filled='true'] .number { fill: var(--colors-ink); }
+.schematic[data-mode='build'] .part[data-active='true'] .stroke { stroke: var(--colors-ink); }
+.schematic[data-mode='build'] .part[data-active='true'] .balloon { fill: var(--colors-ink); stroke: var(--colors-ink); }
+.schematic[data-mode='build'] .part[data-active='true'] .number { fill: var(--colors-inverse-ink); }
+.schematic[data-mode='build'] .part[data-tone='warning'] .stroke { stroke: var(--colors-semantic-warning); }
+.schematic[data-mode='build'] .part[data-tone='warning'] .balloon { stroke: var(--colors-semantic-warning); }
+.schematic[data-mode='build'] .part[data-tone='danger'] .stroke { stroke: var(--colors-semantic-danger); }
+.schematic[data-mode='build'] .part[data-tone='danger'] .balloon { stroke: var(--colors-semantic-danger); }
+.schematic[data-mode='build'] .part:focus-visible .balloon { stroke: var(--colors-focus-ring); stroke-width: 2; }
+.schematic[data-mode='build'] .fan { animation: none; }

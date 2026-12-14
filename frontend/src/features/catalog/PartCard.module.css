@@ -13,18 +13,20 @@
     box-shadow var(--motion-duration-quick) var(--motion-easing-productive-standard),
     transform var(--motion-duration-short) var(--motion-easing-productive-standard);
 }
+.cardLink { flex: 1; display: flex; flex-direction: column; min-width: 0; color: inherit; }
+.cardLink:focus-visible { outline-offset: -2px; border-radius: var(--rounded-lg); }
 /* part-card-hover: edge, glyph, registration marks and the details arrow respond together. */
 @media (hover: hover) and (pointer: fine) {
-  a.card:hover { border-color: var(--colors-hairline-strong); box-shadow: var(--elevation-edge-highlight); transform: translateY(-2px); }
-  a.card:hover .more { color: var(--colors-ink); }
-  a.card:hover .more svg { opacity: 1; transform: none; }
-  a.card:hover .image { color: var(--colors-ink-subtle); }
-  a.card:hover .photo { transform: scale(1.04); }
-  a.card:hover .image > :first-child { opacity: 1; }
-  a.card .more svg { opacity: 0; transform: translateX(-4px); }
-  a.card .image > :first-child { opacity: 0; }
+  .card[data-part]:hover { border-color: var(--colors-hairline-strong); box-shadow: var(--elevation-edge-highlight); transform: translateY(-2px); }
+  .card[data-part]:hover .more { color: var(--colors-ink); }
+  .card[data-part]:hover .more svg { opacity: 1; transform: none; }
+  .card[data-part]:hover .image { color: var(--colors-ink-subtle); }
+  .card[data-part]:hover .photo { transform: scale(1.04); }
+  .card[data-part]:hover .image > :first-child { opacity: 1; }
+  .card[data-part] .more svg { opacity: 0; transform: translateX(-4px); }
+  .card[data-part] .image > :first-child { opacity: 0; }
 }
-a.card:active { transform: none; }
+.card[data-part]:active { transform: none; }
 
 .image, .imageLarge, .imageBare {
   position: relative;

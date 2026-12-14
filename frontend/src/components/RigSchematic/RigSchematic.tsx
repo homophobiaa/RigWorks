@@ -1,4 +1,4 @@
-import { useRef, type CSSProperties, type ReactNode } from 'react'
+import { useRef, type CSSProperties, type KeyboardEvent, type ReactNode } from 'react'
 import { Link } from 'react-router'
 import { useInView } from 'motion/react'
 import { calloutNumber, CATEGORIES, type ComponentCategory } from '../../features/catalog/categories'
@@ -43,22 +43,38 @@ const DRAW_ORDER: Record<ComponentCategory, number> = {
 }
 const step = (order: number) => ({ '--step': order }) as CSSProperties
 
+export type SchematicTone = 'danger' | 'warning'
+
 interface RigSchematicProps {
   /** The highlighted part. Hover and keyboard focus both set it. */
   active: ComponentCategory | null
   onActiveChange: (category: ComponentCategory) => void
   className?: string
+  /**
+   * Build mode, for application surfaces: each part is a button that reports
+   * `onSelect`, parts light up as their slot is filled, and the drawing has no
+   * entrance or ambient motion. Without it the drawing is the showcase version,
+   * whose parts link to the catalog.
+   */
+  build?: {
+    filled: Partial<Record<ComponentCategory, boolean>>
+    /** Slots whose part is named by a conflict or a warning. */
+    tones: Partial<Record<ComponentCategory, SchematicTone>>
+    onSelect: (category: ComponentCategory) => void
+  }
 }
 
 /**
- * The signature showcase illustration: a top-down line drawing of an open PC.
- * It is a generic diagram, not a product. Every part is a real link to its
- * catalog category, so the drawing doubles as navigation.
+ * The signature illustration: a top-down line drawing of an open PC. It is a
+ * generic diagram, not a product. Every part is interactive, so the drawing
+ * doubles as navigation: links to the catalog on showcase pages, slot buttons
+ * in the builder.
  */
-export function RigSchematic({ active, onActiveChange, className }: RigSchematicProps) {
+export function RigSchematic({ active, onActiveChange, className, build }: RigSchematicProps) {
   const ref = useRef<SVGSVGElement>(null)
-  const drawn = useInView(ref, { once: true, amount: 0.3 })
+  const inView = useInView(ref, { once: true, amount: 0.3 })
   const visible = useInView(ref)
+  const drawn = build ? true : inView
 
   // A plain function, not a component: its output keeps a stable identity across renders.
   const part = (id: ComponentCategory, children: ReactNode) => {
@@ -68,6 +84,44 @@ export function RigSchematic({ active, onActiveChange, className }: RigSchematic
     const lead = horizontal
       ? `M${balloon.x + sign * 12} ${balloon.y}H${balloon.toX}`
       : `M${balloon.x} ${balloon.y + sign * 12}V${balloon.toY}`
+    const callout = (
+      <g className={styles.callout}>
+        <path className={styles.leader} d={lead} />
+        <circle className={styles.balloon} cx={balloon.x} cy={balloon.y} r="12" />
+        <text className={styles.number} x={balloon.x} y={balloon.y} textAnchor="middle" dominantBaseline="central">
+          {calloutNumber(id)}
+        </text>
+      </g>
+    )
+    if (build) {
+      const filled = build.filled[id] === true
+      const tone = build.tones[id]
+      const state = tone === 'danger' ? 'has a conflict' : tone === 'warning' ? 'has a warning' : filled ? 'selected' : 'empty'
+      return (
+        <g
+          key={id}
+          role="button"
+          tabIndex={0}
+          className={styles.part}
+          data-active={active === id}
+          data-part={id}
+          data-filled={filled}
+          data-tone={tone}
+          aria-label={`${CATEGORIES[id].label}: ${state}. Open this slot.`}
+          onPointerEnter={() => onActiveChange(id)}
+          onFocus={() => onActiveChange(id)}
+          onClick={() => build.onSelect(id)}
+          onKeyDown={(event: KeyboardEvent) => {
+            if (event.key !== 'Enter' && event.key !== ' ') return
+            event.preventDefault()
+            build.onSelect(id)
+          }}
+        >
+          {children}
+          {callout}
+        </g>
+      )
+    }
     return (
       <Link
         key={id}
@@ -82,13 +136,7 @@ export function RigSchematic({ active, onActiveChange, className }: RigSchematic
         onFocus={() => onActiveChange(id)}
       >
         {children}
-        <g className={styles.callout}>
-          <path className={styles.leader} d={lead} />
-          <circle className={styles.balloon} cx={balloon.x} cy={balloon.y} r="12" />
-          <text className={styles.number} x={balloon.x} y={balloon.y} textAnchor="middle" dominantBaseline="central">
-            {calloutNumber(id)}
-          </text>
-        </g>
+        {callout}
       </Link>
     )
   }
@@ -103,9 +151,12 @@ export function RigSchematic({ active, onActiveChange, className }: RigSchematic
       className={`${styles.schematic} ${className ?? ''}`}
       viewBox="0 0 600 520"
       role="group"
-      aria-label="Schematic of a desktop PC. Each part links to its catalog category."
+      aria-label={build
+        ? 'Schematic of your build. Each part opens its slot.'
+        : 'Schematic of a desktop PC. Each part links to its catalog category.'}
+      data-mode={build ? 'build' : 'showcase'}
       data-drawn={drawn}
-      data-visible={visible}
+      data-visible={visible && !build}
     >
       {part('Case', <>
         <rect {...body} x="30" y="30" width="540" height="460" rx="12" />
@@ -131,9 +182,11 @@ export function RigSchematic({ active, onActiveChange, className }: RigSchematic
         <path {...stroke} d="M300 389H230" />
         <path {...stroke} d="M470 396V258H374" />
         <path {...stroke} d="M450 396V276H407V286" />
-        <path className={styles.pulse} pathLength={100} d="M470 396V258H374" />
-        <path className={styles.pulse} pathLength={100} d="M205 200V262H317V372" style={{ animationDelay: 'calc(var(--motion-duration-signal) / -3)' }} />
-        <path className={styles.pulse} pathLength={100} d="M225 165H292" style={{ animationDelay: 'calc(var(--motion-duration-signal) / -1.5)' }} />
+        {!build && <>
+          <path className={styles.pulse} pathLength={100} d="M470 396V258H374" />
+          <path className={styles.pulse} pathLength={100} d="M205 200V262H317V372" style={{ animationDelay: 'calc(var(--motion-duration-signal) / -3)' }} />
+          <path className={styles.pulse} pathLength={100} d="M225 165H292" style={{ animationDelay: 'calc(var(--motion-duration-signal) / -1.5)' }} />
+        </>}
       </g>
 
       {part('Memory', <>

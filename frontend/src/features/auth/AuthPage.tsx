@@ -26,8 +26,8 @@ interface AuthPageProps {
 
 const ACCOUNT_FACTS = [
   { available: true, text: 'Sign in on any device with one account.' },
-  { available: false, text: 'Saved builds will live on your account when the builder arrives.' },
-  { available: false, text: 'Copying, comparing and sharing builds follow after that.' },
+  { available: true, text: 'Save builds, reopen them, rename them and delete them.' },
+  { available: false, text: 'Copying, comparing and sharing builds come later.' },
 ]
 
 /** Brand panel beside the form: what an account is for, stated honestly. */

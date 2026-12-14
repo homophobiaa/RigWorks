@@ -31,7 +31,8 @@ export function Footer() {
           <h2 className={styles.heading}>Product</h2>
           <ul>
             <li><Link viewTransition className={styles.link} to="/catalog">Browse all parts</Link></li>
-            <li><Link viewTransition className={styles.link} to="/builder">Builder (in development)</Link></li>
+            <li><Link viewTransition className={styles.link} to="/builder">Builder</Link></li>
+            <li><Link viewTransition className={styles.link} to="/builds">My builds</Link></li>
           </ul>
         </nav>
         {session.status !== 'authenticated' && (

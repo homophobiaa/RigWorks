@@ -5,7 +5,7 @@ import { ButtonLink } from '../../components/Button/Button'
 import { MaskedLines, RevealGroup, RevealItem } from '../../components/Reveal/Reveal'
 import { Annotation, BlueprintGrid, Corners, Frame, SectionIndex } from '../../components/Showcase/Showcase'
 import { Skeleton } from '../../components/Skeleton/Skeleton'
-import { CATEGORIES, CATEGORY_ORDER, type ComponentCategory } from '../../features/catalog/categories'
+import { CATEGORIES, CATEGORY_ORDER, type ComponentCategory, inSentence } from '../../features/catalog/categories'
 import { PartImage, PartPriceTag } from '../../features/catalog/PartCard'
 import { cardSpecsFor } from '../../features/catalog/specs'
 import { formatNumber } from '../../lib/format'
@@ -112,7 +112,7 @@ export function FeaturedHardware({ catalog, brandCount }: FeaturedHardwareProps)
                   </motion.div>
                 </AnimatePresence>
               ) : catalog ? (
-                <p className={home.sectionText}>No {info.label.toLowerCase()} are in the catalog yet.</p>
+                <p className={home.sectionText}>No {inSentence(info.label)} are in the catalog yet.</p>
               ) : (
                 <div className={styles.infoInner} aria-hidden="true">
                   <Skeleton width="40%" height="12px" />

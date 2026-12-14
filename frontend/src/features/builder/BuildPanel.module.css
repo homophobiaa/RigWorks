@@ -1,0 +1,13 @@
+.panel {
+  display: grid;
+  gap: var(--spacing-md);
+  padding: var(--components-build-summary-padding);
+  border: 1px solid var(--colors-hairline-strong);
+  border-radius: var(--rounded-lg);
+  background: var(--colors-surface-1);
+  box-shadow: var(--elevation-edge-highlight);
+}
+.head { display: grid; gap: var(--spacing-xxs); }
+.title { composes: cardTitle from '../../styles/type.module.css'; }
+.head p { color: var(--colors-ink-muted); font-size: var(--typography-body-sm-font-size); line-height: var(--typography-body-sm-line-height); }
+.open { justify-self: start; margin-left: calc(var(--spacing-sm) * -1); }

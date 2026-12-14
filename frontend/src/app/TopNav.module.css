@@ -121,3 +121,22 @@
   .links, .account { display: none; }
   .menuButton { display: inline-flex; margin-left: auto; }
 }
+
+/* How many products the current build holds. Neutral: lime stays with the lockup. */
+.count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  margin-left: var(--spacing-xs);
+  padding: 0 var(--spacing-xxs);
+  border: 1px solid var(--colors-hairline-strong);
+  border-radius: var(--rounded-pill);
+  background: var(--colors-surface-2);
+  color: var(--colors-ink);
+  font-size: var(--typography-caption-font-size);
+  font-weight: var(--typography-button-font-weight);
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}

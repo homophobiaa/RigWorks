@@ -17,13 +17,15 @@ interface Stage {
 const AVAILABLE: Stage[] = [
   { title: 'Component catalog', text: 'Real parts in nine categories, with recorded specifications, dated reference prices and sources.' },
   { title: 'Search, filters and sorting', text: 'Narrow by name, brand and price, then sort by name or price.' },
-  { title: 'Accounts', text: 'Register and sign in. Your account will hold your saved builds.' },
+  { title: 'Builder', text: 'Nine slots, with several memory kits, drives and fan packs where a build needs them.' },
+  { title: 'Compatibility checks', text: 'Rule-based results with reasons. A check that lacks data says so instead of passing.' },
+  { title: 'Budget and power estimates', text: 'A running total against a target budget, and an estimated draw against your power supply.' },
+  { title: 'Accounts and saved builds', text: 'Configure without an account, then sign in to save, reopen, rename and delete builds.' },
 ]
 const IN_DEVELOPMENT: Stage[] = [
-  { title: 'Builder', text: 'Pick one part per slot and see the whole build in one place.' },
-  { title: 'Compatibility checks', text: 'Rule-based verdicts with reasons, including when data is missing.' },
-  { title: 'Budget and power estimates', text: 'A running total and an estimated draw against your power supply.' },
-  { title: 'Saved builds', text: 'Keep, copy, compare and share the builds you make.' },
+  { title: 'Copying and comparing builds', text: 'Duplicate a build and set two side by side.' },
+  { title: 'Sharing', text: 'A link that shows a build to someone else.' },
+  { title: 'Catalog administration', text: 'Roles for editing the catalog inside RigWorks.' },
 ]
 
 function Stages({ label, stages, available }: { label: string; stages: Stage[]; available: boolean }) {

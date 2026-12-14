@@ -22,7 +22,6 @@ const LIGHT_SIZE = 560
 interface HeroProps {
   catalog: HomeCatalog | null
   brandCount: number | null
-  signedIn: boolean
 }
 
 /** Title block under the drawing: names the highlighted part and links to it. */
@@ -50,7 +49,7 @@ function TitleBlock({ active, catalog }: { active: ComponentCategory; catalog: H
 }
 
 /** The showcase hero: staged headline, the interactive rig schematic, live catalog figures. */
-export function Hero({ catalog, brandCount, signedIn }: HeroProps) {
+export function Hero({ catalog, brandCount }: HeroProps) {
   const [active, setActive] = useState<ComponentCategory>('Cpu')
   const reducedMotion = useReducedMotion()
   const heroRef = useRef<HTMLElement>(null)
@@ -114,12 +113,12 @@ export function Hero({ catalog, brandCount, signedIn }: HeroProps) {
         <div className={styles.body}>
           <RevealGroup immediate delaySteps={4} className={styles.copy}>
             <RevealItem as="p" className={styles.text}>
-              RigWorks is a PC configurator. Browse real components with their recorded specifications
-              and dated reference prices today. The builder, with compatibility checks and budget tracking, is in development.
+              RigWorks is a PC configurator. Choose real components part by part and see how they fit:
+              rule-based compatibility checks with reasons, a running total against your budget, and an estimated power draw.
             </RevealItem>
             <RevealItem className={styles.actions}>
-              <ButtonLink to="/catalog" variant="primary" iconAfter={<ArrowRight aria-hidden="true" />}>Browse the catalog</ButtonLink>
-              {!signedIn && <ButtonLink to="/register" variant="secondary">Create an account</ButtonLink>}
+              <ButtonLink to="/builder" variant="primary" iconAfter={<ArrowRight aria-hidden="true" />}>Start a build</ButtonLink>
+              <ButtonLink to="/catalog" variant="secondary">Browse the catalog</ButtonLink>
             </RevealItem>
             <RevealItem as="ul" className={styles.stats}>
               {stats.map((stat) => (

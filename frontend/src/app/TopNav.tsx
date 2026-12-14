@@ -6,9 +6,10 @@ import { Menu, X } from 'lucide-react'
 import { BrandLockup } from '../components/Brand/Brand'
 import { ButtonLink } from '../components/Button/Button'
 import { Skeleton } from '../components/Skeleton/Skeleton'
-import { StatusBadge } from '../components/StatusBadge/StatusBadge'
 import { AccountMenu, SignOutButton } from '../features/auth/AccountMenu'
 import { useSession } from '../features/auth/sessionContext'
+import { useBuilder } from '../features/builder/builderContext'
+import { formatCount } from '../lib/format'
 import { reflowTransition } from '../lib/transitions'
 import { DESTINATIONS } from './navigation'
 import layout from './AppLayout.module.css'
@@ -21,6 +22,8 @@ interface PrimaryLinksProps {
 }
 
 function PrimaryLinks({ onNavigate, sliding }: PrimaryLinksProps) {
+  const { draft } = useBuilder()
+  const products = draft.selections.length
   return (
     <>
       {DESTINATIONS.map((destination) => (
@@ -29,7 +32,12 @@ function PrimaryLinks({ onNavigate, sliding }: PrimaryLinksProps) {
             <>
               {sliding && isActive && <motion.span layoutId="nav-indicator" className={styles.indicator} transition={reflowTransition} />}
               {destination.label}
-              {destination.status && <StatusBadge>{destination.status}</StatusBadge>}
+              {destination.to === '/builder' && products > 0 && (
+                <span className={styles.count}>
+                  <span aria-hidden="true">{products}</span>
+                  <span className="visually-hidden">, {formatCount(products, 'product')} in the current build</span>
+                </span>
+              )}
             </>
           )}
         </NavLink>

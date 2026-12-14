@@ -1,0 +1,23 @@
+.pill {
+  composes: bodySm from '../../styles/type.module.css';
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-xxs);
+  padding: var(--components-compatibility-status-padding);
+  border-radius: var(--rounded-pill);
+  background: var(--colors-surface-2);
+  color: var(--colors-ink-subtle);
+  white-space: nowrap;
+  transition:
+    background-color var(--motion-duration-short) var(--motion-easing-productive-standard),
+    color var(--motion-duration-short) var(--motion-easing-productive-standard);
+}
+.pill svg { flex: none; width: 14px; height: 14px; }
+.pill[data-status='Compatible'] { background: var(--colors-semantic-success-tint); color: var(--colors-semantic-success); }
+.pill[data-status='Warning'] { background: var(--colors-semantic-warning-tint); color: var(--colors-semantic-warning); }
+.pill[data-status='Incompatible'] { background: var(--colors-semantic-danger-tint); color: var(--colors-semantic-danger); }
+
+.icon { flex: none; width: 16px; height: 16px; color: var(--colors-ink-subtle); }
+.icon[data-status='Compatible'] { color: var(--colors-semantic-success); }
+.icon[data-status='Warning'] { color: var(--colors-semantic-warning); }
+.icon[data-status='Incompatible'] { color: var(--colors-semantic-danger); }

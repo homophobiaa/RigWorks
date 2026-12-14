@@ -16,6 +16,7 @@ import { reflowItem, reflowTransition, swapText } from '../../lib/transitions'
 import { fetchBrands, fetchCatalogPage } from './catalogApi'
 import { CatalogFilters } from './CatalogFilters'
 import { CATEGORIES, CATEGORY_ORDER, type ComponentSort } from './categories'
+import { AddToBuildButton } from '../builder/AddToBuildButton'
 import { PartCard, PartCardSkeleton } from './PartCard'
 import { activeFilterCount, PAGE_SIZE, toCatalogQuery, useCatalogParams } from './useCatalogParams'
 import layout from '../../app/AppLayout.module.css'
@@ -185,7 +186,7 @@ export function CatalogPage() {
               <AnimatePresence mode="popLayout" initial={false}>
                 {page.items.map((item) => (
                   <motion.li key={item.id} layout transition={reflowTransition} {...reflowItem}>
-                    <PartCard item={item} to={`/catalog/${item.id}`} state={{ catalogSearch: location.search }} />
+                    <PartCard item={item} to={`/catalog/${item.id}`} state={{ catalogSearch: location.search }} action={<AddToBuildButton item={item} />} />
                   </motion.li>
                 ))}
               </AnimatePresence>

@@ -37,7 +37,7 @@ export function HomePage() {
 
   return (
     <div className={styles.home}>
-      <Hero catalog={home} brandCount={brandCount} signedIn={signedIn} />
+      <Hero catalog={home} brandCount={brandCount} />
       <FeaturedHardware catalog={home} brandCount={brandCount} />
       <CatalogShowcase featured={home?.featured ?? null} />
       <Roadmap />
@@ -73,13 +73,13 @@ export function HomePage() {
               <h2 id="cta-title" className={styles.ctaTitle}>Start with the parts.</h2>
               <p className={styles.sectionText}>
                 {signedIn
-                  ? 'The catalog is open. Your account is ready for saved builds when the builder arrives.'
-                  : 'The catalog is open to everyone. Create an account now and it will be ready for your saved builds.'}
+                  ? 'Pick parts in the builder and save the result to your account.'
+                  : 'The builder works without an account. Create one when you want to keep a build.'}
               </p>
               <div className={styles.ctaActions}>
-                <ButtonLink to="/catalog" variant="primary" iconAfter={<ArrowRight aria-hidden="true" />}>Browse the catalog</ButtonLink>
+                <ButtonLink to="/builder" variant="primary" iconAfter={<ArrowRight aria-hidden="true" />}>Start a build</ButtonLink>
                 {signedIn
-                  ? <ButtonLink to="/builder" variant="secondary">See what is planned</ButtonLink>
+                  ? <ButtonLink to="/builds" variant="secondary">My builds</ButtonLink>
                   : <ButtonLink to="/register" variant="secondary">Create an account</ButtonLink>}
               </div>
             </div>

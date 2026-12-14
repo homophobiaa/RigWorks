@@ -1,6 +1,6 @@
 import { Link, useLocation, useParams } from 'react-router'
 import { motion } from 'motion/react'
-import { ArrowUpRight, ChevronLeft, ChevronRight, PackageSearch, Wrench } from 'lucide-react'
+import { ArrowUpRight, ChevronLeft, ChevronRight, PackageSearch } from 'lucide-react'
 import { ButtonLink } from '../../components/Button/Button'
 import { Skeleton } from '../../components/Skeleton/Skeleton'
 import { StatusBadge } from '../../components/StatusBadge/StatusBadge'
@@ -9,8 +9,9 @@ import { useDocumentTitle } from '../../hooks/useDocumentTitle'
 import { useResource } from '../../hooks/useResource'
 import { formatDate } from '../../lib/format'
 import { productiveGroupVariants, productiveItemVariants } from '../../lib/transitions'
+import { BuildPanel } from '../builder/BuildPanel'
 import { fetchCatalogPage, fetchComponent } from './catalogApi'
-import { CATEGORIES, type CatalogItem } from './categories'
+import { CATEGORIES, type CatalogItem, inSentence } from './categories'
 import { PartCard, PartImage, PartPrice } from './PartCard'
 import { referencePriceDate, sourcesFor } from './origin'
 import { specNotesFor, specsFor } from './specs'
@@ -76,7 +77,7 @@ function RelatedParts({ item }: { item: CatalogItem }) {
   return (
     <section className={styles.related} aria-labelledby="related-title">
       <div className={styles.relatedHeader}>
-        <h2 id="related-title">More {category.label.toLowerCase()}</h2>
+        <h2 id="related-title">More {inSentence(category.label)}</h2>
         <Link viewTransition className={styles.textLink} to={`/catalog?category=${item.category}`}>
           View all <ChevronRight aria-hidden="true" />
         </Link>
@@ -185,6 +186,8 @@ export function PartDetailPage() {
             </p>
           </motion.div>
 
+          <motion.div variants={productiveItemVariants}><BuildPanel item={item} /></motion.div>
+
           <motion.section className={styles.panel} aria-labelledby="specs-title" variants={productiveItemVariants}>
             <h2 id="specs-title">Specifications</h2>
             <dl className={styles.specs}>
@@ -207,17 +210,6 @@ export function PartDetailPage() {
 
           <motion.div variants={productiveItemVariants}><Sources item={item} /></motion.div>
 
-          <motion.aside className={styles.builderNote} variants={productiveItemVariants}>
-            <Wrench aria-hidden="true" />
-            <div>
-              <h2>Adding parts to a build is on the way</h2>
-              <p>
-                The builder is in development. When it arrives you will add parts from this page
-                and see compatibility and budget for the whole build.{' '}
-                <Link viewTransition className={styles.inlineLink} to="/builder">See what is planned</Link>
-              </p>
-            </div>
-          </motion.aside>
         </motion.div>
       </article>
 

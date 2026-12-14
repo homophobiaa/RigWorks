@@ -7,7 +7,7 @@ import { MaskedLines, RevealGroup, RevealItem } from '../../components/Reveal/Re
 import { Annotation, Frame, SectionIndex } from '../../components/Showcase/Showcase'
 import { StatusBadge } from '../../components/StatusBadge/StatusBadge'
 import { fetchCatalogPage } from '../../features/catalog/catalogApi'
-import { CATEGORIES, CATEGORY_ORDER, type CatalogItem, type ComponentCategory } from '../../features/catalog/categories'
+import { CATEGORIES, CATEGORY_ORDER, type CatalogItem, type ComponentCategory, inSentence } from '../../features/catalog/categories'
 import { PartCard, PartCardSkeleton } from '../../features/catalog/PartCard'
 import { useResource } from '../../hooks/useResource'
 import { formatCount, formatNumber } from '../../lib/format'
@@ -89,8 +89,8 @@ export function CatalogShowcase({ featured }: CatalogShowcaseProps) {
             <Link className={styles.more} to={`/catalog?category=${category}`} viewTransition>
               <span>
                 {parts.data && !parts.isFetching
-                  ? `${formatNumber(parts.data.items.length)} of ${formatCount(parts.data.totalCount, info.singular.toLowerCase())}, lowest reference price first`
-                  : `Browse ${info.label.toLowerCase()}`}
+                  ? `${formatNumber(parts.data.items.length)} of ${formatCount(parts.data.totalCount, inSentence(info.singular))}, lowest reference price first`
+                  : `Browse ${inSentence(info.label)}`}
               </span>
               <span className={styles.moreAction}>Browse all <ArrowRight aria-hidden="true" /></span>
             </Link>

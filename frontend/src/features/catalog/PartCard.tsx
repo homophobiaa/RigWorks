@@ -1,4 +1,4 @@
-import { useState, type CSSProperties } from 'react'
+import { useState, type CSSProperties, type ReactNode } from 'react'
 import { Link } from 'react-router'
 import { ArrowRight } from 'lucide-react'
 import { Corners } from '../../components/Showcase/Showcase'
@@ -95,13 +95,25 @@ interface PartCardProps {
   state?: unknown
   /** Set false when the same part's plate is already shared elsewhere on the page. */
   sharedPlate?: boolean
+  /** A control for the footer, beside the price. Without one the footer invites opening the details. */
+  action?: ReactNode
 }
 
-/** One catalog result. The whole card is a single link to the part's details. */
-export function PartCard({ item, to, state, sharedPlate = true }: PartCardProps) {
+/**
+ * One catalog result. The card links to the part's details; with an `action`
+ * the footer holds that control outside the link, so the two never nest.
+ */
+export function PartCard({ item, to, state, sharedPlate = true, action }: PartCardProps) {
   const specs = cardSpecsFor(item)
+  const footer = (
+    <div className={styles.footer}>
+      <PartPriceTag item={item} />
+      {action ?? <span className={styles.more}>View details <ArrowRight aria-hidden="true" /></span>}
+    </div>
+  )
   return (
-    <Link to={to} state={{ ...(state as object | undefined), part: item }} viewTransition className={styles.card}>
+    <article className={styles.card} data-part>
+    <Link to={to} state={{ ...(state as object | undefined), part: item }} viewTransition className={styles.cardLink}>
       <PartImage item={item} shared={sharedPlate} />
       <div className={styles.body}>
         <p className={styles.meta}>{item.brand.name} · {CATEGORIES[item.category].singular}</p>
@@ -119,11 +131,10 @@ export function PartCard({ item, to, state, sharedPlate = true }: PartCardProps)
           <p className={styles.noSpecs}>No specifications recorded</p>
         )}
       </div>
-      <div className={styles.footer}>
-        <PartPriceTag item={item} />
-        <span className={styles.more}>View details <ArrowRight aria-hidden="true" /></span>
-      </div>
+      {!action && footer}
     </Link>
+    {action && footer}
+    </article>
   )
 }
 

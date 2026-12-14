@@ -98,7 +98,7 @@ export function RegisterPage() {
   return (
     <AuthPage
       title="Create your account"
-      intro="An account will hold your saved builds once the builder arrives. It takes an email and a password."
+      intro="An account keeps your saved builds. It takes an email and a password, and a draft you have started stays with you."
       footer={<>Already have an account? <Link viewTransition to="/sign-in" state={location.state}>Sign in</Link></>}
     >
       <form className={styles.form} onSubmit={submit}>

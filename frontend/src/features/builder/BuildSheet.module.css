@@ -1,0 +1,195 @@
+/* DESIGN.md build-sheet: one bordered panel, hairline-separated sections, annotation labels. */
+.sheet {
+  position: relative;
+  display: grid;
+  min-width: 0;
+  border: 1px solid var(--colors-hairline);
+  border-radius: var(--rounded-lg);
+  background: var(--colors-surface-1);
+  box-shadow: var(--elevation-edge-highlight);
+  overflow: hidden;
+}
+/* Build validated: the brand edge crosses the top once. */
+.sweep {
+  position: absolute;
+  z-index: 1;
+  inset: 0 0 auto 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--colors-primary) 50%, transparent);
+  pointer-events: none;
+}
+
+.section, .drawing {
+  display: grid;
+  gap: var(--spacing-sm);
+  min-width: 0;
+  padding: var(--spacing-lg) var(--components-build-sheet-padding);
+}
+.section { border-top: 1px solid var(--colors-hairline); }
+.drawing { padding-bottom: var(--spacing-sm); background: var(--colors-canvas); }
+.sectionHead { display: flex; align-items: center; justify-content: space-between; gap: var(--spacing-sm); min-height: 20px; }
+.aside {
+  composes: annotation from '../../styles/type.module.css';
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+  color: var(--colors-ink-subtle);
+}
+.schematic { width: 100%; height: auto; margin-block: calc(var(--spacing-sm) * -1); }
+
+.note { composes: bodySm from '../../styles/type.module.css'; color: var(--colors-ink-subtle); }
+.state {
+  composes: bodySm from '../../styles/type.module.css';
+  min-height: 1lh;
+  color: var(--colors-ink-muted);
+  font-variant-numeric: tabular-nums;
+}
+.state > span { display: inline-flex; align-items: flex-start; gap: var(--spacing-xs); }
+.state svg { flex: none; width: 16px; height: 16px; margin-top: 1px; }
+.over { color: var(--colors-semantic-warning); }
+.problem { color: var(--colors-semantic-danger); }
+.placeholder { color: var(--colors-ink-tertiary); }
+
+/* Values that swap keep their place while old and new cross. */
+.swap { position: relative; display: inline-grid; }
+.swap > span { grid-area: 1 / 1; white-space: nowrap; }
+
+/* --- Verdict ----------------------------------------------------------------- */
+.verdict { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--spacing-sm); align-items: start; }
+.verdictIcon { width: 20px; height: 20px; margin-top: 2px; }
+.verdictTitle {
+  composes: cardTitle from '../../styles/type.module.css';
+  color: var(--colors-ink);
+  transition: color var(--motion-duration-short) var(--motion-easing-productive-standard);
+}
+.verdict[data-tone='danger'] .verdictTitle { color: var(--colors-semantic-danger); }
+.verdict[data-tone='warning'] .verdictTitle { color: var(--colors-semantic-warning); }
+.verdict[data-tone='success'] .verdictTitle { color: var(--colors-semantic-success); }
+
+.link {
+  composes: bodySm from '../../styles/type.module.css';
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  gap: var(--spacing-xs);
+  min-height: 28px;
+  border-radius: var(--rounded-sm);
+  color: var(--colors-ink-muted);
+  font-variant-numeric: tabular-nums;
+  text-align: left;
+  transition: color var(--motion-duration-quick) var(--motion-easing-productive-standard);
+}
+.link svg { flex: none; width: 14px; height: 14px; transition: transform var(--motion-duration-short) var(--motion-easing-productive-standard); }
+
+.failure {
+  composes: bodySm from '../../styles/type.module.css';
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--spacing-sm);
+  padding: var(--spacing-sm);
+  border-radius: var(--rounded-md);
+  background: var(--colors-semantic-danger-tint);
+  color: var(--colors-ink);
+}
+.failure > svg { width: 16px; height: 16px; margin-top: 2px; color: var(--colors-semantic-danger); }
+.failure > div { display: grid; gap: var(--spacing-xxs); }
+.failure .link { color: var(--colors-ink); font-weight: var(--typography-button-font-weight); }
+
+/* --- Price and budget -------------------------------------------------------- */
+.total {
+  composes: headline from '../../styles/type.module.css';
+  color: var(--colors-ink);
+  font-variant-numeric: tabular-nums;
+}
+.budgetRow { display: flex; align-items: center; justify-content: space-between; gap: var(--spacing-md); margin-top: var(--spacing-xs); }
+.budgetLabel { composes: bodySm from '../../styles/type.module.css'; color: var(--colors-ink-muted); }
+.budgetField {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+  width: 148px;
+  min-height: var(--components-quantity-stepper-height);
+  padding: 0 var(--spacing-sm);
+  border: 1px solid var(--colors-control-border);
+  border-radius: var(--rounded-md);
+  background: var(--colors-surface-2);
+  color: var(--colors-ink-subtle);
+  transition: border-color var(--motion-duration-quick) var(--motion-easing-productive-standard);
+}
+.budgetField:focus-within { border-color: var(--colors-primary); }
+.budgetField[data-invalid] { border-color: var(--colors-semantic-danger); }
+.budgetField input {
+  font-size: var(--typography-body-sm-font-size); font-weight: var(--typography-body-sm-font-weight); line-height: var(--typography-body-sm-line-height);
+  width: 100%;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--colors-ink);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+.budgetField input::placeholder { color: var(--colors-ink-subtle); }
+.budgetField input:focus-visible { outline: none; }
+
+/* --- Meter (power-estimate track) -------------------------------------------- */
+.meter {
+  position: relative;
+  display: block;
+  height: 6px;
+  border-radius: var(--rounded-pill);
+  background: var(--colors-surface-3);
+}
+.meterFill {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--colors-ink-muted);
+  transform-origin: left center;
+  transition:
+    transform var(--motion-duration-standard) var(--motion-easing-productive-standard),
+    background-color var(--motion-duration-short) var(--motion-easing-productive-standard);
+}
+.meter[data-tone='success'] .meterFill { background: var(--colors-semantic-success); }
+.meter[data-tone='warning'] .meterFill { background: var(--colors-semantic-warning); }
+.meter[data-tone='danger'] .meterFill { background: var(--colors-semantic-danger); }
+.meterMark {
+  position: absolute;
+  top: -3px;
+  bottom: -3px;
+  width: 2px;
+  margin-left: -1px;
+  border-radius: var(--rounded-pill);
+  background: var(--colors-ink);
+  transition: left var(--motion-duration-standard) var(--motion-easing-productive-standard);
+}
+
+/* --- Power figures and totals ------------------------------------------------ */
+.figures { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--spacing-sm); }
+.totals { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--spacing-md) var(--spacing-sm); }
+.figures > div, .totals > div { display: grid; gap: 2px; min-width: 0; }
+.figures dt, .totals dt { font-size: var(--typography-caption-font-size); font-weight: var(--typography-caption-font-weight); line-height: var(--typography-caption-line-height); color: var(--colors-ink-subtle); }
+.figures dd, .totals dd {
+  color: var(--colors-ink);
+  font-size: var(--typography-body-lg-font-size);
+  font-weight: var(--typography-card-title-font-weight);
+  line-height: var(--typography-card-title-line-height);
+  font-variant-numeric: tabular-nums;
+}
+.totals dd.sub {
+  font-size: var(--typography-caption-font-size); font-weight: var(--typography-caption-font-weight); line-height: var(--typography-caption-line-height);
+  color: var(--colors-ink-subtle);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .link:hover { color: var(--colors-ink); }
+  .link:hover svg { transform: translateX(2px); }
+}
+@media (pointer: coarse) {
+  .link { min-height: 44px; }
+  .budgetField { min-height: var(--components-text-input-min-height); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .meterFill, .meterMark { transition: none; }
+}

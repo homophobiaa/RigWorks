@@ -1,9 +1,11 @@
 import { useState } from 'react'
+import { Link } from 'react-router'
 import * as DropdownMenu from '@radix-ui/react-dropdown-menu'
-import { ChevronDown, LogOut } from 'lucide-react'
+import { ChevronDown, FolderOpen, LogOut, Wrench } from 'lucide-react'
 import { Button } from '../../components/Button/Button'
 import { StatusBadge } from '../../components/StatusBadge/StatusBadge'
 import { useToast } from '../../components/Toast/toastContext'
+import { useBuilder } from '../builder/builderContext'
 import { useSession, type CurrentUser } from './sessionContext'
 import styles from './AccountMenu.module.css'
 
@@ -20,12 +22,15 @@ const roleLabel = (roles: string[]) =>
 function useSignOut(onDone?: () => void) {
   const { signOut } = useSession()
   const { notify } = useToast()
+  const { draft, reset } = useBuilder()
   const [pending, setPending] = useState(false)
   async function run() {
     setPending(true)
     const outcome = await signOut()
     setPending(false)
     if (outcome.kind === 'ok') {
+      // A draft that edits a saved build is private to the account that just left.
+      if (draft.savedId !== null) reset()
       notify({ message: 'You are signed out.', tone: 'success' })
       onDone?.()
     } else if (outcome.kind === 'csrf') {
@@ -64,6 +69,13 @@ export function AccountMenu({ user }: { user: CurrentUser }) {
             <p className={styles.email}>{user.userName}</p>
             <StatusBadge>{roleLabel(user.roles)}</StatusBadge>
           </div>
+          <DropdownMenu.Separator className={styles.separator} />
+          <DropdownMenu.Item className={styles.item} asChild>
+            <Link to="/builds" viewTransition><FolderOpen aria-hidden="true" />My builds</Link>
+          </DropdownMenu.Item>
+          <DropdownMenu.Item className={styles.item} asChild>
+            <Link to="/builder" viewTransition><Wrench aria-hidden="true" />Builder</Link>
+          </DropdownMenu.Item>
           <DropdownMenu.Separator className={styles.separator} />
           <DropdownMenu.Item
             className={styles.item}
