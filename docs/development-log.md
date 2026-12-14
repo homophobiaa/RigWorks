@@ -1,5 +1,40 @@
 # Development log
 
+## 2026-12-14 — Frontend milestone 2: the configurator
+
+- Replaced the builder placeholder with a working configurator for the nine
+  categories. Single slots select and replace; memory, storage and case fans
+  take several products with quantities. Slot totals (modules, drives,
+  installed fans) come from the evaluation, not from client arithmetic.
+- Added a draft provider above the router. The draft persists in localStorage,
+  so it survives navigation, a reload and sign-in. Evaluation is debounced,
+  aborts superseded requests and runs only while a page displays it.
+- Added the part picker: catalog search, filters, sorting and paging in a sheet,
+  an inspector with specifications and a fit preview from one evaluation
+  request per inspected part. Catalog cards and part pages add to the build.
+- Added the build sheet (schematic in build mode, verdict, budget, power,
+  totals), the compatibility report with filters and part links, the saved
+  build library, the save flow through sign-in and the build review page.
+- Added `Overlay` (modal and sheet on Radix Dialog) and `QuantityStepper` to
+  the shared components. Overlays opened from state now return focus to the
+  element that opened them. No dependency was added.
+- Scoped scroll restoration to the path for freshly loaded documents; typing
+  a new address into a tab no longer inherits the previous page's offset.
+- DESIGN.md 2.3 documents the configurator workspace patterns. No backend,
+  migration, generated contract or catalog file changed.
+
+Validation: frontend build (with type checking), lint and token check passed.
+A scripted run in headless Edge against the local API and database passed 39
+checks: anonymous start, selection through the picker, a socket conflict
+created and resolved, two memory products and two drives, completion without
+case fans, two five-packs counted as ten fans, budget left, over budget and an
+invalid amount, draft kept through a reload and sign-in, save, reopen, rename,
+update, delete with confirmation, and phone layouts without horizontal
+overflow. Keyboard opening, focus return, arrow-key quantities and reduced
+motion were checked separately. The run registered throwaway local accounts
+(`rw-verify-…@example.com`) and left no saved builds behind. No automated
+frontend test suite exists yet.
+
 ## 2026-12-14 — Catalog edge refinement
 
 - Added selective cleanup for detached pale specks, fan mounting holes

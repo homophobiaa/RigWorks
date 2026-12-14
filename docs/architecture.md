@@ -71,19 +71,22 @@ React Router provides client-side routes inside one permanent shell.
   interactive PC drawing. See DESIGN.md "Surface classes" for where they may be used.
 - `src/components/`: domain-neutral UI built from the design tokens: `Button`,
   `Brand`, `Field` (text and select), `Chip`, `StatusBadge`, `Skeleton`,
-  `Spinner`, `StateMessage` (empty and error states), `Pagination` and `Toast`.
+  `Spinner`, `StateMessage` (empty and error states), `Pagination`, `Toast`,
+  `Overlay` (the `Modal` and `Sheet` built on Radix Dialog) and `QuantityStepper`.
 - `src/features/auth/`: `SessionProvider` owns the cookie session and exposes
   `useSession()`; the sign-in and registration pages and the account menu.
 - `src/features/catalog/`: catalog list, filters, part card and part details.
   `categories.ts` and `specs.ts` are the single place that maps API categories
   and typed specifications to labels, icons and formatted values.
-- `src/pages/`: pages that belong to no feature (home, builder preview, 404).
+- `src/features/builder/`: the configurator. See [Configurator](#configurator).
+- `src/pages/`: pages that belong to no feature (home, 404).
 - `src/hooks/`: `useResource` (request state that keeps the last good result
   while the next one loads), `useMediaQuery`, `useDocumentTitle`.
 - `src/styles/`: generated `tokens.css`, `global.css` and `type.module.css`,
   which holds the typography roles other CSS Modules compose.
 
-Routes: `/`, `/catalog`, `/catalog/:id`, `/builder`, `/sign-in`, `/register`.
+Routes: `/`, `/catalog`, `/catalog/:id`, `/builder`, `/builder/review`, `/builds`,
+`/sign-in`, `/register`.
 Catalog filters, sorting and paging live in the URL query string, so a result
 list can be linked, reloaded and restored with the back button.
 
@@ -91,7 +94,40 @@ list can be linked, reloaded and restored with the back button.
 no token or credential in React state. It re-reads the session when the tab
 regains focus, so a session that ended on the server is reported, not
 discovered by a failing request. Private client state must hang off the
-authenticated session so that signing out clears it; there is none yet.
+authenticated session so that signing out clears it. The builder's link to a
+saved build is the one such state; see below.
+
+## Configurator
+
+`src/features/builder/` holds the builder (`/builder`), the build review
+(`/builder/review`) and the saved-build library (`/builds`).
+
+- `BuilderProvider` sits above the router and owns the *draft*: name, budget
+  text, selections and, once saved, the saved build's ID and owner. A reducer
+  applies the selection rules from `model.ts` (single slots replace, multi
+  slots merge quantities, 256 lines, quantity 1 to 1,000). The draft is written
+  to `localStorage` (`draftStorage.ts`, validated on read), which is what
+  carries an anonymous configuration through a reload and through sign-in.
+- The server evaluates; the client never does. The provider posts the draft to
+  `POST /api/builds/evaluate` 250 ms after the last change, aborts the request
+  it supersedes and ignores a response whose signature is no longer current.
+  Evaluation runs only while a page that shows it is mounted
+  (`useBuildEvaluation`). The previous result stays on screen, marked stale,
+  until the next one arrives. `checks.ts` only sorts, counts and labels what
+  the API returned: a verdict is "passed" only when at least one check passed
+  and none is a conflict, a warning or unverified.
+- `PartPicker` reuses the catalog's filters, paging and `useResource`. Its fit
+  preview sends one evaluation for the part being inspected, debounced and
+  cached per build and part. Result lists are never evaluated row by row.
+- `buildsApi.ts` maps every response to a typed outcome (ok, unauthorized,
+  CSRF, validation, not found, conflict, failed). `useSaveBuild` creates or
+  replaces the saved build; a 401 keeps the draft and sends the visitor to
+  sign in, returning to `/builder?save=1` to finish the save.
+- A draft linked to a saved build is private. Signing out clears it, and so
+  does a different account signing in. An unlinked draft belongs to the browser
+  and is kept.
+- `components/RigSchematic` has a `build` mode used by the build sheet: parts
+  fill as slots are filled and take the colour of the slot's worst result.
 
 ## Remaining boundaries
 

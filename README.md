@@ -10,13 +10,14 @@
 A PC configurator in development at SoftUni Buditel · Diploma project 2026–2027</p>
 <p align="center">
   <a href="#quick-start">Quick start</a> ·
+  <a href="#the-configurator">Configurator</a> ·
   <a href="#the-hardware-catalog">Catalog</a> ·
   <a href="#manual-setup">Manual setup</a> ·
   <a href="#troubleshooting">Troubleshooting</a>
 </p>
 
-Explore real PC hardware, inspect product specifications and see historical EUR prices.
-RigWorks aims to help people choose parts that fit together and stay within budget.
+Choose real PC hardware part by part, see which parts fit together and why, and keep
+the build within a budget. RigWorks is a configurator, not a store: it sells nothing.
 
 ## Quick start
 
@@ -98,10 +99,10 @@ No separate global EF, Vite, SQL command-line client or image processor is requi
   links to its sources. Values the catalog does not hold are shown as not recorded.
 - Register, sign in and sign out with cookie sessions and antiforgery protection.
   Catalog editors and administrators can manage components through the API.
-- Explore the interactive home schematic, the featured hardware for each category
-  and the builder preview. The [build API](docs/api.md#pc-configurator) supports
-  anonymous evaluation, quantities, budget and PSU estimates and private saved
-  drafts. The configurator interface, comparison and sharing are planned.
+- Configure a PC in the [builder](#the-configurator): nine slots, live compatibility
+  checks, a budget, a power estimate and a private library of saved builds.
+- Explore the interactive home schematic and the featured hardware for each category.
+  Build comparison and sharing are planned.
 
 | Catalog | Part page |
 | --- | --- |
@@ -112,6 +113,46 @@ No separate global EF, Vite, SQL command-line client or image processor is requi
 | [![Home page with the featured hardware section](docs/screenshots/milestone-1.6/home-desktop.png)](docs/screenshots/milestone-1.6/home-desktop.png) | [![Part page on a phone](docs/screenshots/milestone-1.6/part-detail-mobile.png)](docs/screenshots/milestone-1.6/part-detail-mobile.png) |
 
 More captures are in the [milestone 1.6 screenshots](docs/screenshots/milestone-1.6).
+
+## The configurator
+
+![A complete build in the configurator with its compatibility verdict, total and budget](docs/screenshots/milestone-2/builder-complete-desktop.png)
+
+- **Nine slots, no account needed.** Processor, motherboard, memory, graphics card,
+  storage, power supply, case and CPU cooler make a complete build; case fans are
+  optional. Memory, storage and fans take several products with quantities. Memory
+  counts kits and fans count retail packs, and the page says how many modules and
+  fans that makes. The draft is kept in the browser, so it survives a reload and
+  signing in.
+- **Pick parts without leaving the build.** The part picker searches, filters and
+  sorts the catalog inside the builder. Inspecting a part shows its specifications
+  and a fit preview: the server's checks for the build as it would be with that part.
+  Catalog cards and part pages add to the build directly.
+- **Compatibility you can read.** Every result comes from the API's rules and stored
+  specifications. The builder separates conflicts, warnings, passed checks, checks
+  that could not be verified because a specification is missing, and checks that do
+  not apply. A missing specification is never shown as a pass, and a build can be
+  complete and still have conflicts.
+- **Budget and power.** Set a target budget to see what is left or how far over the
+  build is; going over is a warning and blocks nothing. Totals are sums of dated
+  reference prices, marked partial when a price is unknown. Estimated draw, the
+  recommended PSU rating and the selected PSU are shown separately, as planning
+  estimates.
+- **Saved builds.** Signed-in users can save, reopen, rename, update and delete
+  builds in a private library, including unfinished or incompatible ones.
+- **Build review.** A presentation of the build made from the selected hardware's
+  photographs, with its parts list, totals and open findings.
+
+| Part picker with fit preview | Conflicts explained on the parts |
+| --- | --- |
+| [![Part picker with filters, results and the inspector's fit preview](docs/screenshots/milestone-2/part-picker-desktop.png)](docs/screenshots/milestone-2/part-picker-desktop.png) | [![Builder showing a socket conflict on the processor and motherboard](docs/screenshots/milestone-2/builder-conflicts-desktop.png)](docs/screenshots/milestone-2/builder-conflicts-desktop.png) |
+
+| Build review | Saved builds |
+| --- | --- |
+| [![Build review composed from the selected parts' photographs](docs/screenshots/milestone-2/build-review-desktop.png)](docs/screenshots/milestone-2/build-review-desktop.png) | [![Library of saved builds](docs/screenshots/milestone-2/build-library-desktop.png)](docs/screenshots/milestone-2/build-library-desktop.png) |
+
+More captures, including the phone layouts, are in the
+[milestone 2 screenshots](docs/screenshots/milestone-2).
 
 ## The hardware catalog
 
