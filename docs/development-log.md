@@ -1,5 +1,74 @@
 # Development log
 
+## 2026-12-14 — Milestone 2.2: configurator experience overhaul
+
+Backend:
+
+- Added `POST /api/components/browse`: one request returns a page of results
+  with the category's facets and counts, the brands present, the sort orders
+  and, when a configuration is sent, each product's fit. `GET /api/components`
+  runs through the same engine and `GET /api/components/brands` takes an
+  optional `category`.
+- Search is forgiving: words in any order, spacing and punctuation ignored,
+  prefixes, tokens inside longer names, small typing errors, and matches on
+  recorded specifications ("32gb ddr5", "850w gold", "am5"). It ranks in
+  memory; no search engine, index table or migration was added.
+- Category filters and sorts are declared once in `CatalogFacets` as readers of
+  recorded facts. Nothing was added to the catalog, and a product with no
+  recorded value never matches a filter.
+- `CandidateEvaluator` judges a product against a build by running the existing
+  `BuildEvaluator` on the configuration as it would be, replacing the part in a
+  single slot and adding to memory, storage and fans. The fit filter covers the
+  whole result set before paging.
+- Rewrote the compatibility messages as sentences and added `title`, `note`,
+  `measure`, `facts` and `missing` to each check. A case clearance note now
+  warns only when the figure depends on removing parts or restricts the part;
+  a note that says how the figure was measured no longer does.
+
+Frontend:
+
+- The builder is an overview page at up to 1560px: an instrument strip
+  (verdict, total and budget, power, progress), the nine slots as one dense
+  table, a short aside with what needs attention or the next step, and the
+  compatibility report. Nothing scrolls inside a fixed box.
+- Replaced the part picker sheet with a part browser page per slot
+  (`/builder/parts/:category`), shared with the catalog: search, sort, list and
+  grid views, a filter rail with counts, fit-aware results with reasons, a
+  quick view, a comparison of up to four products and a dock that leads to the
+  next empty slot. All of its state is in the URL.
+- Compatibility findings are cards with the sentence, the measured values as a
+  bar, the recorded facts, the parts involved and replace links. Passed,
+  unverified, waiting and not-applicable checks are grouped below, closed.
+- Removed `PartPicker`, `BuildSheet`, `SlotList`, `CompatibilityReport`,
+  `AddToBuildButton`, `CatalogFilters` and `useCatalogParams`. No dependency
+  was added. DESIGN.md 2.4 documents the new patterns and withdraws
+  `part-picker` and `build-sheet`; no token was added.
+- `vite.config.ts` reads `RIGWORKS_WEB_PORT` and `RIGWORKS_API_URL` so a second
+  development copy can run beside the first.
+
+Validation: `dotnet test` with the SQL tests enabled passed 74 of 74, including
+17 new tests for search, facets, candidate fit and messages. Frontend build
+(with type checking), lint and token check passed. In headless Edge against a
+local API and the development database: an AM4 build assembled slot by slot on
+a desktop and an AM5 build on a 390px phone through the guided flow; a socket
+and memory conflict created and resolved through the replace links; a clearance
+warning and a power supply warning; quick view, comparison, grid view, filters
+and Back behaviour; and the account flow (draft kept through sign-in, save,
+edit through the part browser, update, reopen, delete) with 16 of 16 checks.
+Phone (390px) and tablet (820px) pages have no horizontal overflow and no run
+logged a console error. Keyboard operation was spot-checked, not audited, and
+no screen reader was used. The run registered throwaway local accounts
+(`rw-verify-…@example.com`) and left no saved builds behind. No automated
+frontend test suite exists yet.
+
+Known limits: the catalog snapshot records no graphics card power connectors,
+no power supply lengths, no storage interfaces or drive counts for
+motherboards and no supported power supply sizes for cases; front radiator
+clearance for 3 of 57 cases and supported sockets for 27 of 57 coolers. The
+checks that need those facts stay "not verified", which is why a complete
+build reads "No conflicts found" and not "Compatible". The motherboard chipset
+filter is read from the model name.
+
 ## 2026-12-14 — Frontend milestone 2: the configurator
 
 - Replaced the builder placeholder with a working configurator for the nine

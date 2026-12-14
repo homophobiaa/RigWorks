@@ -89,8 +89,14 @@ repeated units on one line. The server verifies each ID and category.
   cooler. Fans are optional. Completeness is independent of check results.
 - `totals` contains memory GiB, module count, drive count, decimal storage GB
   and case fan count. Unknown module or capacity values propagate as null.
-- `checks[]` includes stable `ruleId`, affected `categories`, `componentIds`,
-  `status` and `message`. Use the rule ID plus component IDs as the UI key.
+- `checks[]` includes stable `ruleId`, a display `title`, affected `categories`,
+  `componentIds`, `status` and a one-sentence `message` written for the person
+  building the PC. Optional detail: `note` (context that does not change the
+  result, such as how a case clearance was measured), `measure`
+  (`{ valueLabel, value, limitLabel, limit, unit }`, the two figures the rule
+  compared, in one unit), `facts` (`{ label, value }[]`, the recorded values
+  compared, such as each part's socket) and `missing` (categories that must be
+  selected before the check can run). Use the rule ID plus component IDs as the UI key.
   RAM generation and drive checks can each appear multiple times. Display
   `Compatible` for a passed individual check, `Incompatible` for a conflict,
   `Warning` for conditional support or risk, `InsufficientData` for missing
@@ -113,16 +119,21 @@ Storage interface, form factor and total drive limits are independent.
 A listed match does not prove a free compatible lane or slot. Fan placement,
 BIOS support, detailed radiator placement and RAM tuning remain unevaluated.
 Unlisted formats and sockets receive warnings because support lists can be
-partial. Conditional case layouts need manual review. Catalog data is sparse
-for PSU dimensions, GPU plug requirements and board storage support.
+partial. A case's clearance note warns only when the recorded figure depends on
+removing or leaving out parts, or restricts the part beyond its length. A note
+that only says how the figure was measured ("as shipped, no parts removed")
+is returned in `note` and the check passes. Catalog data is sparse for PSU
+dimensions, GPU plug requirements and board storage support, so those checks
+usually return `InsufficientData`.
 
 ## Component catalog
 
 | Method and route | Response |
 | --- | --- |
-| GET `/api/components/categories` | Eight string category values |
-| GET `/api/components/brands` | Alphabetical `{ id, name }[]` |
+| GET `/api/components/categories` | Nine string category values |
+| GET `/api/components/brands` | Alphabetical `{ id, name }[]`. With `?category=`, only brands that have a product in it |
 | GET `/api/components` | `{ items, page, pageSize, totalCount }` |
+| POST `/api/components/browse` | `BrowseQuery` → 200 `BrowseResult`. Public, read-only, needs the CSRF header like every POST |
 | GET `/api/components/{id}` | `CatalogItem` or 404 |
 | POST `/api/components` | 201 with `CatalogItem` and Location |
 | PUT `/api/components/{id}` | Full replacement, 200 with `CatalogItem` or 404 |
@@ -132,10 +143,11 @@ Removing a selected product or changing its category returns 409.
 All catalog reads are public. Writes require CatalogEditor or Admin and the CSRF header.
 There is no public account or role elevation operation.
 
-`search` matches part or brand name (200 characters maximum). Combine `category`,
+`search` uses the same matching as browse, described below (200 characters
+maximum). Combine `category`,
 `brandId`, `minPrice` and `maxPrice`. Price bounds are inclusive and omit unknown
 prices. `sort` accepts `NameAsc` (default), `NameDesc`, `PriceAsc` and `PriceDesc`.
-Unknown prices sort last in both price directions. Ties use ascending ID.
+Unknown prices sort last in both price directions. Ties use name, then ID.
 Pages start at 1, default size 20, maximum size 100. Empty pages return 200.
 
 ```ts
@@ -143,6 +155,59 @@ const { data, error } = await api.GET('/api/components', {
   params: { query: { category: 'Cpu', sort: 'PriceAsc', page: 1, pageSize: 20 } },
 })
 ```
+
+### Browsing
+
+`POST /api/components/browse` is the list endpoint for the part browser. It is
+a POST because the request can carry a configuration.
+
+```ts
+const { data } = await api.POST('/api/components/browse', {
+  body: {
+    category: 'Motherboard', search: 'b650 wifi', sort: 'price', descending: false,
+    brandIds: [12], minPrice: 100, maxPrice: 250,
+    options: { formFactor: ['MicroATX'] }, ranges: { memorySlots: { min: 4, max: null } },
+    build: [{ category: 'Cpu', componentId: 42, quantity: 1 }], fit: 'HideIncompatible',
+    page: 1, pageSize: 24,
+  },
+})
+```
+
+- **Search.** The query is split into words; every word must be found in the
+  product's name, brand or recorded specifications. Case, punctuation, spacing
+  and word order do not matter, and a word may match as a prefix, inside a
+  longer token or within a small typing error. When no product matches every
+  word, the products matching most of them are returned and `isApproximate` is
+  true. Results rank by match quality under `sort: "relevance"`.
+- **Filters.** `options` and `ranges` are keyed by the facet keys the response
+  lists for the category; unknown keys are ignored. Values of one option filter
+  are alternatives, different filters combine. A product with no recorded value
+  for an active filter does not match it.
+- **Sorting.** `sort` is `relevance`, `name`, `price` or a key from the
+  response's `sorts`, with `descending`. Unknown values sort last in both
+  directions. Ties use name, then ID.
+- **Fit.** With a non-empty `build`, each item carries `fit`:
+  `{ status, summary, passed, unverified, checks }`, where `status` is `Passes`,
+  `Warning`, `Incompatible`, `Unverified` or `NotChecked` and `checks` are the
+  evaluation checks that name the product. A single-slot candidate is judged in
+  place of the current part; memory, storage and fans are judged beside what is
+  already selected. `Passes` means no check failed, not that every check ran:
+  read `unverified` before calling a product compatible. `fit` in the request is
+  `HideIncompatible` (default; unverified products stay), `All` or
+  `VerifiedOnly` (`Passes` and `Warning`). The filter applies to the whole
+  result set before paging.
+- **Result.** `items[]` of `{ component, fit, inBuild }`, `page`, `pageSize`,
+  `totalCount`, `isApproximate`, `facets[]` (`{ key, label, kind, unit, options,
+  min, max, unknown }`; `options[].count` is the number of results that choice
+  would give with the other filters applied, `unknown` the products with no
+  recorded value), `brands[]` and `categories[]` with counts, `sorts[]`,
+  `minPrice`, `maxPrice` and the `fit` overview (`passes`, `warning`,
+  `incompatible`, `unverified`, `notChecked`, `hidden`, `comparedWith`). The
+  overview is null when no configuration was sent or nothing in it bears on the
+  category.
+- **Explicit products.** `ids` (up to eight) returns exactly those products in
+  that order, with fit, ignoring every filter. The comparison and the quick
+  view use it.
 
 Write `ComponentInput` with a nonblank `name` (up to 200 characters), existing
 `brandId` and `category`. `price` is optional EUR from 0 to 9999999999.99 with
