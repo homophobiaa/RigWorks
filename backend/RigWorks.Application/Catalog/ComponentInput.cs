@@ -65,6 +65,11 @@ public abstract class CatalogFields : IValidatableObject
             PowerSupply != null && Category != ComponentCategory.PowerSupply)
             yield return new("Specifications must match the component category.", [nameof(Category)]);
 
+        if (Gpu?.RequiredEightPinCount is < 0 || Gpu?.RequiredSixteenPinCount is < 0 ||
+            PowerSupply?.LengthMm is <= 0 || InvalidList(Case?.PowerSupplyFormFactors) ||
+            InvalidList(Motherboard?.StorageInterfaces) || InvalidList(Motherboard?.StorageFormFactors))
+            yield return new("Invalid connector counts, length or support list.", [nameof(Category)]);
+
         if (Gpu?.MemoryGB is <= 0 || Gpu?.LengthMm is <= 0 || Gpu?.ReferenceBoardPowerWatts is <= 0 ||
             InvalidText(Gpu?.Chipset, 100))
             yield return new("Invalid graphics card specifications.", [nameof(Gpu)]);
@@ -82,6 +87,11 @@ public abstract class CatalogFields : IValidatableObject
             InvalidList(Case?.MotherboardFormFactors) || InvalidText(Case?.CaseType, 60) ||
             InvalidText(Case?.ClearanceNote, 500))
             yield return new("Invalid case specifications.", [nameof(Case)]);
+        if (Motherboard?.MaxStorageDrives is < 0 || Cooling?.FanPowerWatts is <= 0 or > 999999.99m ||
+            Cooling?.FanPowerWatts is decimal watts && decimal.Round(watts, 2) != watts ||
+            Cooling?.Kind == CoolingKind.CaseFan && (Cooling.HeightMm != null ||
+                Cooling.SupportedSockets != null || Cooling.RadiatorSizeMm != null))
+            yield return new("Invalid drive limit, fan power or case fan specifications.", [nameof(Category)]);
         if (Cooling?.HeightMm is <= 0 || Cooling?.RadiatorSizeMm is <= 0 ||
             Cooling?.MaxFanRpm is <= 0 || InvalidList(Cooling?.SupportedSockets))
             yield return new("Invalid cooling specifications.", [nameof(Cooling)]);

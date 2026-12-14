@@ -22,14 +22,23 @@ public static class CatalogImport
         public bool Matches(Component c) =>
             c.Name == Name && c.Brand.Name == Brand && c.Category == Category && c.Price == Price &&
             c.Origin == Origin && c.Image == Image && c.Cpu == Cpu && c.Memory == Memory &&
-            c.Motherboard == Motherboard && c.Gpu == Gpu && c.Storage == Storage && c.PowerSupply == PowerSupply &&
+            SameBoard(c.Motherboard) && c.Gpu == Gpu && c.Storage == Storage && c.PowerSupply == PowerSupply &&
             // Records compare arrays by identity. Compare lists separately after a SQL round trip.
             (Case == null ? c.Case == null : c.Case != null &&
                 Same(Case.MotherboardFormFactors, c.Case.MotherboardFormFactors) &&
-                Case with { MotherboardFormFactors = c.Case.MotherboardFormFactors } == c.Case) &&
+                Same(Case.PowerSupplyFormFactors, c.Case.PowerSupplyFormFactors) &&
+                Case with { MotherboardFormFactors = null, PowerSupplyFormFactors = null } ==
+                    c.Case with { MotherboardFormFactors = null, PowerSupplyFormFactors = null }) &&
             (Cooling == null ? c.Cooling == null : c.Cooling != null &&
                 Same(Cooling.SupportedSockets, c.Cooling.SupportedSockets) &&
                 Cooling with { SupportedSockets = c.Cooling.SupportedSockets } == c.Cooling);
+
+        private bool SameBoard(MotherboardSpecifications? board) =>
+            Motherboard == null ? board == null : board != null &&
+            Same(Motherboard.StorageInterfaces, board.StorageInterfaces) &&
+            Same(Motherboard.StorageFormFactors, board.StorageFormFactors) &&
+            Motherboard with { StorageInterfaces = null, StorageFormFactors = null } ==
+                board with { StorageInterfaces = null, StorageFormFactors = null };
 
         private static bool Same(string[]? left, string[]? right) =>
             left == null ? right == null : right != null && left.SequenceEqual(right);
@@ -80,7 +89,9 @@ public static class CatalogImport
                 db.Components.Add(component);
                 added++;
             }
-            else if (component.Origin!.IsLocallyEdited)
+            else if (component.Origin!.IsLocallyEdited ||
+                (component.Cooling?.Kind != product.Cooling?.Kind &&
+                 await db.Set<BuildSelection>().AnyAsync(s => s.ComponentId == component.Id, ct)))
             {
                 protectedCount++;
                 continue;

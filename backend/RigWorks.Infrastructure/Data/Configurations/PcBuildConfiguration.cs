@@ -20,6 +20,9 @@ public sealed class PcBuildConfiguration : IEntityTypeConfiguration<PcBuild>
         builder.Property(build => build.UserId).HasMaxLength(450).IsRequired();
         builder.Property(build => build.Budget).HasPrecision(18, 2);
 
+        builder.HasMany(b => b.Selections).WithOne().HasForeignKey(s => s.PcBuildId)
+            .OnDelete(DeleteBehavior.Cascade);
+
         // The Identity relationship belongs here so Domain needs no Identity reference.
         builder.HasOne<ApplicationUser>()
             .WithMany(user => user.Builds)

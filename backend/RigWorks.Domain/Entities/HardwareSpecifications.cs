@@ -7,29 +7,34 @@ public sealed record CpuSpecifications(string? Socket, int? CoreCount, int? Ther
 
 public sealed record MotherboardSpecifications(
     string? Socket, MemoryGeneration? MemoryGeneration, int? MemorySlots, int? MaxMemoryGiB,
-    string? FormFactor = null);
+    string? FormFactor = null, string[]? StorageInterfaces = null, string[]? StorageFormFactors = null,
+    int? MaxStorageDrives = null);
 
 public sealed record MemorySpecifications(
     MemoryGeneration? Generation, int? ModuleCount, int? CapacityPerModuleGiB, int? SpeedMTs, int? CasLatency = null);
 
 // Reference power is for the GPU chipset. Partner-board limits can differ.
 public sealed record GpuSpecifications(
-    string? Chipset, int? MemoryGB, int? LengthMm, int? ReferenceBoardPowerWatts);
+    string? Chipset, int? MemoryGB, int? LengthMm, int? ReferenceBoardPowerWatts,
+    int? RequiredEightPinCount = null, int? RequiredSixteenPinCount = null);
 
 public sealed record StorageSpecifications(
     int? CapacityGB, string? Interface, string? FormFactor, string? DriveType, int? SpindleRpm);
 
 public sealed record PowerSupplySpecifications(
     int? WattageWatts, string? FormFactor, string? Efficiency, string? Modularity,
-    int? PcieSixPlusTwoPinCount, int? PcieSixteenPinCount);
+    int? PcieSixPlusTwoPinCount, int? PcieSixteenPinCount, int? LengthMm = null);
 
 public sealed record CaseSpecifications(
     string? CaseType, string[]? MotherboardFormFactors, decimal? MaxGpuLengthMm,
     int? MaxCpuCoolerHeightMm, int? MaxPsuLengthMm, int? MaxFrontRadiatorMm,
-    int? MaxTopRadiatorMm, string? ClearanceNote);
+    int? MaxTopRadiatorMm, string? ClearanceNote, string[]? PowerSupplyFormFactors = null);
+
+public enum CoolingKind { CpuCooler, CaseFan }
 
 public sealed record CoolingSpecifications(
-    string[]? SupportedSockets, int? HeightMm, int? RadiatorSizeMm, int? MaxFanRpm);
+    string[]? SupportedSockets, int? HeightMm, int? RadiatorSizeMm, int? MaxFanRpm,
+    CoolingKind? Kind = null, decimal? FanPowerWatts = null);
 
 public sealed record CatalogOrigin(
     string ExternalId, string ProductUrl, string DatasetUrl, string? SpecificationSourceUrl,

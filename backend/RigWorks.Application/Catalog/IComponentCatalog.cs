@@ -12,6 +12,8 @@ public sealed record CatalogItem(int Id, string Name, BrandSummary Brand, Compon
 
 public sealed record CatalogPage(IReadOnlyList<CatalogItem> Items, int Page, int PageSize, int TotalCount);
 
+public sealed class SelectedComponentException : Exception;
+
 public interface IComponentCatalog
 {
     Task<List<BrandSummary>> GetBrandsAsync(CancellationToken ct);

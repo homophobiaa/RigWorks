@@ -26,6 +26,8 @@ public sealed class ComponentConfiguration : IEntityTypeConfiguration<Component>
             .HasForeignKey(component => component.BrandId)
             .OnDelete(DeleteBehavior.Restrict);
         builder.HasIndex(component => component.Category);
+        // The migration also uses this unique index for the slot/category foreign key.
+        builder.HasIndex(c => new { c.Id, c.Category }).IsUnique();
 
         builder.OwnsOne(component => component.Cpu, cpu =>
         {
@@ -86,7 +88,12 @@ public sealed class ComponentConfiguration : IEntityTypeConfiguration<Component>
             spec.Property(x => x.MaxGpuLengthMm).HasPrecision(7, 2);
             spec.Property(x => x.ClearanceNote).HasMaxLength(500);
         });
-        builder.OwnsOne(c => c.Cooling, spec => spec.ToTable("CoolingSpecifications"));
+        builder.OwnsOne(c => c.Cooling, spec =>
+        {
+            spec.ToTable("CoolingSpecifications");
+            spec.Property(x => x.Kind).HasConversion<string>().HasMaxLength(16);
+            spec.Property(x => x.FanPowerWatts).HasPrecision(8, 2);
+        });
         builder.OwnsOne(c => c.Image, image =>
         {
             image.ToTable("ProductImages");

@@ -179,6 +179,42 @@ namespace RigWorks.Infrastructure.Data.Migrations
                         });
                 });
 
+            modelBuilder.Entity("RigWorks.Domain.Entities.BuildSelection", b =>
+                {
+                    b.Property<int>("PcBuildId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("ComponentId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Category")
+                        .IsRequired()
+                        .HasMaxLength(32)
+                        .IsUnicode(false)
+                        .HasColumnType("varchar(32)");
+
+                    b.Property<bool>("IsCaseFan")
+                        .HasColumnType("bit");
+
+                    b.Property<int>("Quantity")
+                        .HasColumnType("int");
+
+                    b.HasKey("PcBuildId", "ComponentId");
+
+                    b.HasIndex("ComponentId");
+
+                    b.HasIndex("PcBuildId", "Category")
+                        .IsUnique()
+                        .HasFilter("[Category] <> 'Memory' AND [Category] <> 'Storage' AND [IsCaseFan] = 0");
+
+                    b.ToTable("BuildSelections", null, t =>
+                        {
+                            t.HasCheckConstraint("CK_BuildSelections_Fan", "[IsCaseFan] = 0 OR [Category] = 'Cooling'");
+
+                            t.HasCheckConstraint("CK_BuildSelections_Quantity", "[Quantity] > 0 AND ([Quantity] = 1 OR [Category] IN ('Memory','Storage') OR [IsCaseFan] = 1)");
+                        });
+                });
+
             modelBuilder.Entity("RigWorks.Domain.Entities.Component", b =>
                 {
                     b.Property<int>("Id")
@@ -210,6 +246,9 @@ namespace RigWorks.Infrastructure.Data.Migrations
                     b.HasIndex("BrandId");
 
                     b.HasIndex("Category");
+
+                    b.HasIndex("Id", "Category")
+                        .IsUnique();
 
                     b.ToTable("Components", null, t =>
                         {
@@ -371,6 +410,21 @@ namespace RigWorks.Infrastructure.Data.Migrations
                         .IsRequired();
                 });
 
+            modelBuilder.Entity("RigWorks.Domain.Entities.BuildSelection", b =>
+                {
+                    b.HasOne("RigWorks.Domain.Entities.Component", null)
+                        .WithMany()
+                        .HasForeignKey("ComponentId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("RigWorks.Domain.Entities.PcBuild", null)
+                        .WithMany("Selections")
+                        .HasForeignKey("PcBuildId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
             modelBuilder.Entity("RigWorks.Domain.Entities.Component", b =>
                 {
                     b.HasOne("RigWorks.Domain.Entities.Brand", "Brand")
@@ -409,6 +463,9 @@ namespace RigWorks.Infrastructure.Data.Migrations
                                 .HasColumnType("int");
 
                             b1.PrimitiveCollection<string>("MotherboardFormFactors")
+                                .HasColumnType("nvarchar(max)");
+
+                            b1.PrimitiveCollection<string>("PowerSupplyFormFactors")
                                 .HasColumnType("nvarchar(max)");
 
                             b1.HasKey("ComponentId");
@@ -466,8 +523,16 @@ namespace RigWorks.Infrastructure.Data.Migrations
                             b1.Property<int>("ComponentId")
                                 .HasColumnType("int");
 
+                            b1.Property<decimal?>("FanPowerWatts")
+                                .HasPrecision(8, 2)
+                                .HasColumnType("decimal(8,2)");
+
                             b1.Property<int?>("HeightMm")
                                 .HasColumnType("int");
+
+                            b1.Property<string>("Kind")
+                                .HasMaxLength(16)
+                                .HasColumnType("nvarchar(16)");
 
                             b1.Property<int?>("MaxFanRpm")
                                 .HasColumnType("int");
@@ -532,6 +597,12 @@ namespace RigWorks.Infrastructure.Data.Migrations
                             b1.Property<int?>("ReferenceBoardPowerWatts")
                                 .HasColumnType("int");
 
+                            b1.Property<int?>("RequiredEightPinCount")
+                                .HasColumnType("int");
+
+                            b1.Property<int?>("RequiredSixteenPinCount")
+                                .HasColumnType("int");
+
                             b1.HasKey("ComponentId");
 
                             b1.ToTable("GpuSpecifications", (string)null);
@@ -591,6 +662,9 @@ namespace RigWorks.Infrastructure.Data.Migrations
                             b1.Property<int?>("MaxMemoryGiB")
                                 .HasColumnType("int");
 
+                            b1.Property<int?>("MaxStorageDrives")
+                                .HasColumnType("int");
+
                             b1.Property<string>("MemoryGeneration")
                                 .HasMaxLength(16)
                                 .IsUnicode(false)
@@ -602,6 +676,12 @@ namespace RigWorks.Infrastructure.Data.Migrations
                             b1.Property<string>("Socket")
                                 .HasMaxLength(32)
                                 .HasColumnType("nvarchar(32)");
+
+                            b1.PrimitiveCollection<string>("StorageFormFactors")
+                                .HasColumnType("nvarchar(max)");
+
+                            b1.PrimitiveCollection<string>("StorageInterfaces")
+                                .HasColumnType("nvarchar(max)");
 
                             b1.HasKey("ComponentId");
 
@@ -630,6 +710,9 @@ namespace RigWorks.Infrastructure.Data.Migrations
                             b1.Property<string>("FormFactor")
                                 .HasMaxLength(40)
                                 .HasColumnType("nvarchar(40)");
+
+                            b1.Property<int?>("LengthMm")
+                                .HasColumnType("int");
 
                             b1.Property<string>("Modularity")
                                 .HasMaxLength(40)
@@ -764,6 +847,11 @@ namespace RigWorks.Infrastructure.Data.Migrations
             modelBuilder.Entity("RigWorks.Domain.Entities.Brand", b =>
                 {
                     b.Navigation("Components");
+                });
+
+            modelBuilder.Entity("RigWorks.Domain.Entities.PcBuild", b =>
+                {
+                    b.Navigation("Selections");
                 });
 
             modelBuilder.Entity("RigWorks.Infrastructure.Identity.ApplicationUser", b =>

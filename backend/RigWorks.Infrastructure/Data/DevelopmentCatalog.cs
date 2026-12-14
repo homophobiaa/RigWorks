@@ -42,20 +42,21 @@ public static class DevelopmentCatalog
                 AND OBJECT_NAME(parent_object_id) NOT IN
                     ('CpuSpecifications', 'MemorySpecifications', 'MotherboardSpecifications',
                      'CaseSpecifications', 'GpuSpecifications', 'PowerSupplySpecifications',
-                     'StorageSpecifications', 'CoolingSpecifications', 'ProductImages', 'CatalogOrigins'))
+                     'StorageSpecifications', 'CoolingSpecifications', 'ProductImages', 'CatalogOrigins', 'BuildSelections'))
                 OR (referenced_object_id = OBJECT_ID('dbo.Brands')
                     AND parent_object_id <> OBJECT_ID('dbo.Components'))
             """).SingleAsync(ct);
         if (dependencies != 0)
             throw new InvalidOperationException("Check new catalog references before removing fixtures.");
 
+        var selected = await db.Set<BuildSelection>().Select(s => s.ComponentId).ToHashSetAsync(ct);
         var originals = Fixtures(Names.ToDictionary(name => name, name => new Brand { Name = name }))
             .ToDictionary(c => (c.Brand.Name, c.Name));
         var removed = 0;
         foreach (var brand in brands)
         {
             var matches = brand.Components.Where(c =>
-                originals.TryGetValue((brand.Name, c.Name), out var fixture) &&
+                !selected.Contains(c.Id) && originals.TryGetValue((brand.Name, c.Name), out var fixture) &&
                 c.Price == fixture.Price && c.Category == fixture.Category &&
                 c.Cpu == fixture.Cpu && c.Motherboard == fixture.Motherboard && c.Memory == fixture.Memory &&
                 c.Cooling == null && c.Case == null && c.Gpu == null && c.Storage == null &&

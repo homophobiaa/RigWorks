@@ -1687,6 +1687,7 @@
     "category": "Cooling",
     "price": 52.38,
     "cooling": {
+      "kind": "CpuCooler",
       "supportedSockets": [
         "AM5"
       ],
@@ -1719,6 +1720,7 @@
     "category": "Cooling",
     "price": 62.47,
     "cooling": {
+      "kind": "CpuCooler",
       "supportedSockets": [
         "AM5"
       ],
@@ -1751,6 +1753,7 @@
     "category": "Cooling",
     "price": 159.9,
     "cooling": {
+      "kind": "CpuCooler",
       "supportedSockets": [
         "AM5",
         "AM4",
@@ -1792,6 +1795,7 @@
     "category": "Cooling",
     "price": 69.9,
     "cooling": {
+      "kind": "CpuCooler",
       "supportedSockets": [
         "AM5",
         "AM4",
@@ -1833,6 +1837,7 @@
     "category": "Cooling",
     "price": 134.58,
     "cooling": {
+      "kind": "CpuCooler",
       "supportedSockets": [
         "AM5",
         "AM4",
@@ -1874,6 +1879,7 @@
     "category": "Cooling",
     "price": 149,
     "cooling": {
+      "kind": "CpuCooler",
       "supportedSockets": [
         "AM5",
         "AM4",
@@ -1915,6 +1921,7 @@
     "category": "Cooling",
     "price": 59.9,
     "cooling": {
+      "kind": "CpuCooler",
       "supportedSockets": [
         "AM5",
         "AM4",
@@ -1956,6 +1963,7 @@
     "category": "Cooling",
     "price": 89.9,
     "cooling": {
+      "kind": "CpuCooler",
       "supportedSockets": [
         "AM5",
         "AM4",
@@ -1997,6 +2005,7 @@
     "category": "Cooling",
     "price": 49.9,
     "cooling": {
+      "kind": "CpuCooler",
       "supportedSockets": [
         "LGA1156",
         "LGA1155",
@@ -2033,6 +2042,7 @@
     "category": "Cooling",
     "price": 49.9,
     "cooling": {
+      "kind": "CpuCooler",
       "supportedSockets": [
         "AM4"
       ],
@@ -2065,6 +2075,7 @@
     "category": "Cooling",
     "price": 74.06,
     "cooling": {
+      "kind": "CpuCooler",
       "supportedSockets": [
         "AM5",
         "AM4",
@@ -2106,6 +2117,7 @@
     "category": "Cooling",
     "price": 41.9,
     "cooling": {
+      "kind": "CpuCooler",
       "supportedSockets": [
         "AM5",
         "AM4",
@@ -2147,6 +2159,7 @@
     "category": "Cooling",
     "price": 114.41,
     "cooling": {
+      "kind": "CpuCooler",
       "supportedSockets": [
         "AM5",
         "AM4",
@@ -2188,6 +2201,7 @@
     "category": "Cooling",
     "price": 52.38,
     "cooling": {
+      "kind": "CpuCooler",
       "supportedSockets": [
         "LGA1700",
         "LGA1851",
@@ -2222,6 +2236,7 @@
     "category": "Cooling",
     "price": 124.58,
     "cooling": {
+      "kind": "CpuCooler",
       "supportedSockets": [
         "AM5",
         "AM4",
@@ -2265,6 +2280,7 @@
     "category": "Cooling",
     "price": 81.48,
     "cooling": {
+      "kind": "CpuCooler",
       "supportedSockets": [
         "AM4",
         "AM5",
@@ -2300,6 +2316,7 @@
     "category": "Cooling",
     "price": 90.49,
     "cooling": {
+      "kind": "CpuCooler",
       "supportedSockets": [
         "AM4",
         "AM5",
@@ -2335,6 +2352,7 @@
     "category": "Cooling",
     "price": 68.51,
     "cooling": {
+      "kind": "CpuCooler",
       "supportedSockets": [
         "AM4",
         "AM5",
@@ -2370,6 +2388,7 @@
     "category": "Cooling",
     "price": 114.9,
     "cooling": {
+      "kind": "CpuCooler",
       "supportedSockets": null,
       "heightMm": null,
       "radiatorSizeMm": 360,
@@ -2400,6 +2419,7 @@
     "category": "Cooling",
     "price": 247.8,
     "cooling": {
+      "kind": "CpuCooler",
       "supportedSockets": null,
       "heightMm": null,
       "radiatorSizeMm": 360,
@@ -2430,6 +2450,7 @@
     "category": "Cooling",
     "price": 133.85,
     "cooling": {
+      "kind": "CpuCooler",
       "supportedSockets": null,
       "heightMm": null,
       "radiatorSizeMm": 240,
@@ -2460,6 +2481,7 @@
     "category": "Cooling",
     "price": 150.24,
     "cooling": {
+      "kind": "CpuCooler",
       "supportedSockets": [
         "AM4",
         "AM5",
@@ -2495,6 +2517,7 @@
     "category": "Cooling",
     "price": 163.19,
     "cooling": {
+      "kind": "CpuCooler",
       "supportedSockets": [
         "AM4",
         "AM5",
@@ -2532,6 +2555,7 @@
     "category": "Cooling",
     "price": 119.9,
     "cooling": {
+      "kind": "CpuCooler",
       "supportedSockets": [
         "AM4",
         "AM5",
@@ -2569,6 +2593,7 @@
     "category": "Cooling",
     "price": 76.98,
     "cooling": {
+      "kind": "CpuCooler",
       "supportedSockets": [
         "AM4",
         "AM5",
@@ -2604,6 +2629,7 @@
     "category": "Cooling",
     "price": 325.9,
     "cooling": {
+      "kind": "CpuCooler",
       "supportedSockets": null,
       "heightMm": null,
       "radiatorSizeMm": 420,
@@ -2634,6 +2660,7 @@
     "category": "Cooling",
     "price": 79.9,
     "cooling": {
+      "kind": "CpuCooler",
       "supportedSockets": [
         "AM4",
         "AM5",
@@ -2669,6 +2696,7 @@
     "category": "Cooling",
     "price": 168.9,
     "cooling": {
+      "kind": "CpuCooler",
       "supportedSockets": null,
       "heightMm": null,
       "radiatorSizeMm": 240,
@@ -2699,6 +2727,7 @@
     "category": "Cooling",
     "price": 266.08,
     "cooling": {
+      "kind": "CpuCooler",
       "supportedSockets": null,
       "heightMm": null,
       "radiatorSizeMm": 420,
@@ -2729,6 +2758,7 @@
     "category": "Cooling",
     "price": 105.99,
     "cooling": {
+      "kind": "CpuCooler",
       "supportedSockets": null,
       "heightMm": null,
       "radiatorSizeMm": 420,
@@ -2759,6 +2789,7 @@
     "category": "Cooling",
     "price": 33.2,
     "cooling": {
+      "kind": "CpuCooler",
       "supportedSockets": null,
       "heightMm": null,
       "radiatorSizeMm": null,
@@ -2789,6 +2820,7 @@
     "category": "Cooling",
     "price": 92.32,
     "cooling": {
+      "kind": "CpuCooler",
       "supportedSockets": null,
       "heightMm": null,
       "radiatorSizeMm": null,
@@ -2819,6 +2851,7 @@
     "category": "Cooling",
     "price": 25.49,
     "cooling": {
+      "kind": "CpuCooler",
       "supportedSockets": null,
       "heightMm": null,
       "radiatorSizeMm": null,
@@ -2849,6 +2882,7 @@
     "category": "Cooling",
     "price": 32.83,
     "cooling": {
+      "kind": "CpuCooler",
       "supportedSockets": [
         "AM4",
         "AM5",
@@ -2886,6 +2920,7 @@
     "category": "Cooling",
     "price": 24.94,
     "cooling": {
+      "kind": "CpuCooler",
       "supportedSockets": null,
       "heightMm": null,
       "radiatorSizeMm": null,
@@ -2916,6 +2951,7 @@
     "category": "Cooling",
     "price": 54.68,
     "cooling": {
+      "kind": "CpuCooler",
       "supportedSockets": [
         "AM4",
         "AM5",
@@ -2953,6 +2989,7 @@
     "category": "Cooling",
     "price": 35.99,
     "cooling": {
+      "kind": "CpuCooler",
       "supportedSockets": null,
       "heightMm": null,
       "radiatorSizeMm": null,
@@ -2983,6 +3020,7 @@
     "category": "Cooling",
     "price": 43.65,
     "cooling": {
+      "kind": "CpuCooler",
       "supportedSockets": null,
       "heightMm": null,
       "radiatorSizeMm": null,
@@ -3013,6 +3051,7 @@
     "category": "Cooling",
     "price": 74.69,
     "cooling": {
+      "kind": "CpuCooler",
       "supportedSockets": null,
       "heightMm": null,
       "radiatorSizeMm": null,
@@ -3043,6 +3082,7 @@
     "category": "Cooling",
     "price": 50.41,
     "cooling": {
+      "kind": "CpuCooler",
       "supportedSockets": null,
       "heightMm": null,
       "radiatorSizeMm": null,
@@ -3073,6 +3113,7 @@
     "category": "Cooling",
     "price": 26.9,
     "cooling": {
+      "kind": "CpuCooler",
       "supportedSockets": [
         "AM4",
         "AM5",
@@ -3110,6 +3151,7 @@
     "category": "Cooling",
     "price": 34.2,
     "cooling": {
+      "kind": "CpuCooler",
       "supportedSockets": [
         "AM4",
         "AM5",
@@ -3147,6 +3189,7 @@
     "category": "Cooling",
     "price": 67.66,
     "cooling": {
+      "kind": "CpuCooler",
       "supportedSockets": null,
       "heightMm": null,
       "radiatorSizeMm": null,
@@ -3177,6 +3220,7 @@
     "category": "Cooling",
     "price": 305,
     "cooling": {
+      "kind": "CpuCooler",
       "supportedSockets": null,
       "heightMm": null,
       "radiatorSizeMm": 360,
@@ -3207,6 +3251,7 @@
     "category": "Cooling",
     "price": 347.01,
     "cooling": {
+      "kind": "CpuCooler",
       "supportedSockets": null,
       "heightMm": null,
       "radiatorSizeMm": 360,
@@ -3237,6 +3282,7 @@
     "category": "Cooling",
     "price": 212.36,
     "cooling": {
+      "kind": "CpuCooler",
       "supportedSockets": null,
       "heightMm": null,
       "radiatorSizeMm": 240,
@@ -3267,6 +3313,7 @@
     "category": "Cooling",
     "price": 289,
     "cooling": {
+      "kind": "CpuCooler",
       "supportedSockets": null,
       "heightMm": null,
       "radiatorSizeMm": 360,
@@ -3297,6 +3344,7 @@
     "category": "Cooling",
     "price": 93.38,
     "cooling": {
+      "kind": "CpuCooler",
       "supportedSockets": null,
       "heightMm": null,
       "radiatorSizeMm": 360,
@@ -3327,6 +3375,7 @@
     "category": "Cooling",
     "price": 178.8,
     "cooling": {
+      "kind": "CpuCooler",
       "supportedSockets": null,
       "heightMm": null,
       "radiatorSizeMm": 360,
@@ -3357,6 +3406,7 @@
     "category": "Cooling",
     "price": 44.74,
     "cooling": {
+      "kind": "CpuCooler",
       "supportedSockets": null,
       "heightMm": null,
       "radiatorSizeMm": 360,
@@ -3387,6 +3437,7 @@
     "category": "Cooling",
     "price": 127.8,
     "cooling": {
+      "kind": "CpuCooler",
       "supportedSockets": null,
       "heightMm": null,
       "radiatorSizeMm": 360,
@@ -3417,6 +3468,7 @@
     "category": "Cooling",
     "price": 72.85,
     "cooling": {
+      "kind": "CpuCooler",
       "supportedSockets": null,
       "heightMm": null,
       "radiatorSizeMm": 240,
@@ -3447,6 +3499,7 @@
     "category": "Cooling",
     "price": 198,
     "cooling": {
+      "kind": "CpuCooler",
       "supportedSockets": null,
       "heightMm": null,
       "radiatorSizeMm": 360,
@@ -3477,6 +3530,7 @@
     "category": "Cooling",
     "price": 134.8,
     "cooling": {
+      "kind": "CpuCooler",
       "supportedSockets": null,
       "heightMm": null,
       "radiatorSizeMm": 420,
@@ -3507,6 +3561,7 @@
     "category": "Cooling",
     "price": 356.94,
     "cooling": {
+      "kind": "CpuCooler",
       "supportedSockets": null,
       "heightMm": null,
       "radiatorSizeMm": 360,
@@ -3537,6 +3592,7 @@
     "category": "Cooling",
     "price": 226,
     "cooling": {
+      "kind": "CpuCooler",
       "supportedSockets": null,
       "heightMm": null,
       "radiatorSizeMm": 360,
@@ -3567,6 +3623,7 @@
     "category": "Cooling",
     "price": 97.87,
     "cooling": {
+      "kind": "CpuCooler",
       "supportedSockets": null,
       "heightMm": null,
       "radiatorSizeMm": 360,
@@ -14691,5 +14748,45 @@
       "originalSha256": "b2894879ca53dd08ea1123fff2a87be021bdbe6f2ca957d6340d27f4482a1e5f",
       "backgroundThreshold": 246
     }
+  },
+  {
+    "brand": "Noctua",
+    "name": "NF-A12x25 PWM",
+    "category": "Cooling",
+    "price": null,
+    "cooling": {
+      "kind": "CaseFan",
+      "maxFanRpm": 2000,
+      "fanPowerWatts": 1.68
+    },
+    "origin": {
+      "externalId": "noctua:nf-a12x25-pwm",
+      "productUrl": "https://www.noctua.at/en/products/nf-a12x25-pwm",
+      "datasetUrl": "https://www.noctua.at/en/products/nf-a12x25-pwm/specifications",
+      "specificationSourceUrl": "https://www.noctua.at/en/products/nf-a12x25-pwm/specifications",
+      "referencePriceSourceUrl": null,
+      "referencePriceDate": null
+    },
+    "image": null
+  },
+  {
+    "brand": "Noctua",
+    "name": "NF-A14 PWM",
+    "category": "Cooling",
+    "price": null,
+    "cooling": {
+      "kind": "CaseFan",
+      "maxFanRpm": 1500,
+      "fanPowerWatts": 1.56
+    },
+    "origin": {
+      "externalId": "noctua:nf-a14-pwm",
+      "productUrl": "https://www.noctua.at/en/products/nf-a14-pwm",
+      "datasetUrl": "https://www.noctua.at/en/products/nf-a14-pwm/specifications",
+      "specificationSourceUrl": "https://www.noctua.at/en/products/nf-a14-pwm/specifications",
+      "referencePriceSourceUrl": null,
+      "referencePriceDate": null
+    },
+    "image": null
   }
 ]
