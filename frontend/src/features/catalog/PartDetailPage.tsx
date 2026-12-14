@@ -112,8 +112,10 @@ export function PartDetailPage() {
   const validId = Number.isInteger(numericId) && numericId > 0
   const part = useResource(`part:${id}`, async (signal) => (validId ? fetchComponent(numericId, signal) : null))
   // Returning to the catalog restores the filters the visitor came from.
-  const linkState = location.state as { catalogSearch?: unknown; part?: CatalogItem } | null
+  const linkState = location.state as { catalogSearch?: unknown; from?: unknown; part?: CatalogItem } | null
   const catalogSearch = linkState?.catalogSearch
+  // The list the visitor came from: the catalog, or the part browser of a build slot.
+  const from = typeof linkState?.from === 'string' && /^\/(catalog|builder\/parts\/[a-z-]+)$/.test(linkState.from) ? linkState.from : '/catalog'
   // The card the visitor clicked carries its part, so the page opens filled in
   // while the server's copy loads and replaces it.
   const loaded = part.data && part.data.id === numericId ? part.data : null
@@ -121,7 +123,7 @@ export function PartDetailPage() {
   const item = loaded ?? preview
   const loading = part.status === 'loading' || part.isFetching
   useDocumentTitle(item ? item.name : loading ? 'Part' : 'Part not found')
-  const backTo = `/catalog${typeof catalogSearch === 'string' ? catalogSearch : item ? `?category=${item.category}` : ''}`
+  const backTo = `${from}${typeof catalogSearch === 'string' ? catalogSearch : item && from === '/catalog' ? `?category=${item.category}` : ''}`
 
   if (part.status === 'error' && !loaded) {
     return (
