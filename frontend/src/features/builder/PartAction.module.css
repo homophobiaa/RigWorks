@@ -1,0 +1,14 @@
+.counted { display: inline-flex; flex-wrap: wrap; align-items: center; gap: var(--spacing-xs); }
+.selected {
+  composes: bodySm from '../../styles/type.module.css';
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--spacing-xs);
+  min-height: var(--components-quantity-stepper-height);
+  color: var(--colors-ink);
+  font-weight: var(--typography-button-font-weight);
+  white-space: nowrap;
+}
+.check { display: inline-flex; color: var(--colors-primary); }
+.check svg { width: 16px; height: 16px; }

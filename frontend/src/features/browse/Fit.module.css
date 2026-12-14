@@ -1,0 +1,29 @@
+/* DESIGN.md fit-badge: how a product fits the build being assembled. */
+.badge {
+  composes: caption from '../../styles/type.module.css';
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-xxs);
+  padding: var(--components-compatibility-status-padding);
+  border-radius: var(--rounded-pill);
+  background: var(--colors-surface-3);
+  color: var(--colors-ink-muted);
+  font-weight: var(--typography-button-font-weight);
+  white-space: nowrap;
+}
+.badge svg { width: 14px; height: 14px; }
+.badge[data-tone='success'] { background: var(--colors-semantic-success-tint); color: var(--colors-semantic-success); }
+.badge[data-tone='warning'] { background: var(--colors-semantic-warning-tint); color: var(--colors-semantic-warning); }
+.badge[data-tone='danger'] { background: var(--colors-semantic-danger-tint); color: var(--colors-semantic-danger); }
+
+.line { display: flex; align-items: center; gap: var(--spacing-xs); min-width: 0; }
+.detail {
+  composes: caption from '../../styles/type.module.css';
+  min-width: 0;
+  color: var(--colors-ink-subtle);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.line[data-tone='danger'] .detail, .line[data-tone='warning'] .detail { color: var(--colors-ink-muted); }
+.checks { display: grid; }

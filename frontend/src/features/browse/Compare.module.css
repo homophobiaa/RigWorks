@@ -1,0 +1,154 @@
+/* DESIGN.md compare-tray and comparison-table. */
+/* Takes two shares of the dock's free room, and a row of its own when the build half leaves too little. */
+.tray { display: flex; align-items: center; gap: var(--spacing-md); min-width: 0; flex: 2 1 520px; }
+.picks { display: flex; gap: var(--spacing-xs); min-width: 0; overflow: hidden; }
+.pick {
+  flex: 0 1 200px;
+  min-width: 0;
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--spacing-xs);
+  min-width: 0;
+  padding: var(--spacing-xxs);
+  border: 1px solid var(--colors-hairline-strong);
+  border-radius: var(--rounded-md);
+  background: var(--colors-surface-2);
+}
+.pickThumb { display: block; width: 32px; aspect-ratio: 1; }
+.pickName {
+  composes: caption from '../../styles/type.module.css';
+  color: var(--colors-ink);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.pickRemove, .remove {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: var(--rounded-sm);
+  color: var(--colors-ink-subtle);
+  transition:
+    background-color var(--motion-duration-quick) var(--motion-easing-productive-standard),
+    color var(--motion-duration-quick) var(--motion-easing-productive-standard);
+}
+.pickRemove svg, .remove svg { width: 14px; height: 14px; }
+@media (hover: hover) and (pointer: fine) {
+  .pickRemove:hover, .remove:hover { background: var(--colors-surface-3); color: var(--colors-ink); }
+}
+.trayActions { display: flex; align-items: center; gap: var(--spacing-xs); margin-left: auto; }
+.trayHint { composes: caption from '../../styles/type.module.css'; color: var(--colors-ink-subtle); white-space: nowrap; }
+@media (max-width: 767px) {
+  .pick { flex: none; grid-template-columns: 32px auto; }
+  .pickName { display: none; }
+  .trayHint { display: none; }
+}
+
+.sheet { max-height: 92dvh; }
+.header {
+  flex: none;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--spacing-md);
+  padding: var(--components-drawer-padding) var(--components-drawer-padding) var(--spacing-md);
+  border-bottom: 1px solid var(--colors-hairline);
+}
+.title { composes: headline from '../../styles/type.module.css'; }
+.sub { composes: bodySm from '../../styles/type.module.css'; color: var(--colors-ink-muted); font-variant-numeric: tabular-nums; }
+.headerTools { display: flex; align-items: center; gap: var(--spacing-md); }
+.toggle {
+  composes: bodySm from '../../styles/type.module.css';
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+  min-height: 36px;
+  color: var(--colors-ink-muted);
+  white-space: nowrap;
+  cursor: pointer;
+}
+.toggle input { width: var(--components-checkbox-size); height: var(--components-checkbox-size); margin: 0; accent-color: var(--colors-primary); }
+.scroll { flex: 1; min-height: 0; overflow: auto; overscroll-behavior: contain; padding: 0 var(--components-drawer-padding) var(--spacing-xl); }
+.state { composes: body from '../../styles/type.module.css'; padding: var(--spacing-xl) 0; color: var(--colors-ink-muted); }
+
+/* Wide enough for every product to stay readable; the sheet scrolls sideways before a column is crushed. */
+.table {
+  --label-width: 160px;
+  --product-width: 208px;
+  width: 100%;
+  min-width: calc(var(--label-width) + var(--products, 2) * var(--product-width));
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+.table th, .table td { padding: var(--spacing-sm) var(--spacing-md); text-align: left; vertical-align: top; }
+.table tbody tr { border-top: 1px solid var(--colors-hairline); }
+.table tbody th, .table thead td, .table tfoot td:first-child {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  width: var(--label-width);
+  background: var(--colors-surface-1);
+}
+.table tbody th {
+  font-size: var(--typography-body-sm-font-size);
+  font-weight: var(--typography-body-sm-font-weight);
+  line-height: var(--typography-body-sm-line-height);
+  color: var(--colors-ink-subtle);
+  font-weight: var(--typography-body-sm-font-weight);
+}
+/* A row whose recorded values differ: a brand tick on the label, and the values in full ink. */
+.table tbody tr[data-differs] th { color: var(--colors-ink); box-shadow: inset 2px 0 0 var(--colors-primary); }
+.table tbody td { font-size: var(--typography-body-sm-font-size);
+  font-weight: var(--typography-body-sm-font-weight);
+  line-height: var(--typography-body-sm-line-height); color: var(--colors-ink-muted); font-variant-numeric: tabular-nums; }
+.table tbody tr[data-differs] td { color: var(--colors-ink); }
+.table thead th { position: sticky; top: 0; z-index: 2; background: var(--colors-surface-1); font-weight: inherit; }
+.table thead td { top: 0; z-index: 3; }
+.table thead th[data-in-build] { box-shadow: inset 0 2px 0 var(--colors-primary); }
+.table tfoot tr { border-top: 1px solid var(--colors-hairline); }
+
+.product { position: relative; display: grid; gap: var(--spacing-xxs); padding-right: 28px; }
+.remove { position: absolute; top: 0; right: calc(var(--spacing-xs) * -1); }
+.plate {
+  display: block;
+  width: 96px;
+  aspect-ratio: 1;
+  padding: var(--spacing-xxs);
+  border: 1px solid var(--colors-hairline);
+  border-radius: var(--rounded-md);
+  background:
+    radial-gradient(70% 66% at 50% 44%, var(--colors-plate-light), transparent 78%),
+    var(--colors-canvas);
+}
+.brand { composes: caption from '../../styles/type.module.css'; color: var(--colors-ink-subtle); }
+.name {
+  composes: bodySm from '../../styles/type.module.css';
+  color: var(--colors-ink);
+  font-weight: var(--typography-card-title-font-weight);
+  overflow-wrap: anywhere;
+}
+.value { overflow-wrap: anywhere; }
+.missing { color: var(--colors-ink-tertiary); font-style: italic; }
+.best {
+  composes: caption from '../../styles/type.module.css';
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  margin-left: var(--spacing-xs);
+  color: var(--colors-ink-subtle);
+  white-space: nowrap;
+}
+.best svg { width: 12px; height: 12px; color: var(--colors-primary); }
+.fitDetail { composes: caption from '../../styles/type.module.css'; display: block; margin-top: var(--spacing-xxs); color: var(--colors-ink-subtle); }
+.footnote { composes: caption from '../../styles/type.module.css'; max-width: 80ch; margin-top: var(--spacing-lg); color: var(--colors-ink-subtle); }
+@media (max-width: 767px) {
+  .header { flex-direction: column; }
+  .headerTools { width: 100%; justify-content: space-between; }
+  .scroll { padding-inline: var(--spacing-md); }
+  .table { --label-width: 96px; --product-width: 136px; }
+  .plate { width: 72px; }
+  .table th, .table td { padding: var(--spacing-xs) var(--spacing-sm); }
+}

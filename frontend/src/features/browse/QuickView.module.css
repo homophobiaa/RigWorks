@@ -1,0 +1,63 @@
+/* DESIGN.md quick-view: a product's details in a side sheet, without leaving the list. */
+.header {
+  flex: none;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--spacing-md);
+  padding: var(--components-drawer-padding) var(--components-drawer-padding) var(--spacing-md);
+  border-bottom: 1px solid var(--colors-hairline);
+}
+.heading { display: grid; gap: var(--spacing-xxs); min-width: 0; }
+.meta { composes: caption from '../../styles/type.module.css'; color: var(--colors-ink-subtle); }
+.title { composes: cardTitle from '../../styles/type.module.css'; overflow-wrap: anywhere; }
+.scroll { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
+.body { display: grid; gap: var(--spacing-lg); padding: var(--spacing-lg) var(--components-drawer-padding) var(--spacing-xl); }
+/* Photograph beside price and action, so the fit below starts on the first screen. */
+.lead { display: grid; grid-template-columns: 148px minmax(0, 1fr); align-items: center; gap: var(--spacing-lg); }
+.plate {
+  aspect-ratio: 1;
+  padding: var(--spacing-xs);
+  border: 1px solid var(--colors-hairline);
+  border-radius: var(--rounded-lg);
+  background:
+    radial-gradient(70% 66% at 50% 44%, var(--colors-plate-light), transparent 78%),
+    var(--colors-canvas);
+}
+.buy { display: grid; gap: var(--spacing-sm); }
+@media (max-width: 479px) {
+  .lead { grid-template-columns: 104px minmax(0, 1fr); gap: var(--spacing-md); }
+}
+.section { display: grid; gap: var(--spacing-sm); padding-top: var(--spacing-lg); border-top: 1px solid var(--colors-hairline); }
+.note { composes: caption from '../../styles/type.module.css'; color: var(--colors-ink-subtle); }
+.specs { display: grid; }
+.specs div {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--spacing-md);
+  padding: var(--components-spec-row-padding);
+  border-bottom: 1px solid var(--colors-hairline);
+}
+.specs dt { font-size: var(--typography-body-sm-font-size);
+  font-weight: var(--typography-body-sm-font-weight);
+  line-height: var(--typography-body-sm-line-height); color: var(--colors-ink-subtle); }
+.specs dd {
+  font-size: var(--typography-body-sm-font-size);
+  font-weight: var(--typography-body-sm-font-weight);
+  line-height: var(--typography-body-sm-line-height);
+  color: var(--colors-ink);
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.unknown { color: var(--colors-ink-tertiary); font-style: italic; }
+.pageLink {
+  composes: bodySm from '../../styles/type.module.css';
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-xxs);
+  justify-self: start;
+  min-height: 32px;
+  color: var(--colors-link);
+}
+.pageLink svg { width: 16px; height: 16px; }

@@ -1,0 +1,180 @@
+/* DESIGN.md result-row and part-card: one product in the browser, as a line or a card. */
+.list { display: grid; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(232px, 1fr)); gap: var(--spacing-md); }
+
+.meta { composes: caption from '../../styles/type.module.css'; color: var(--colors-ink-subtle); }
+.name {
+  composes: body from '../../styles/type.module.css';
+  color: var(--colors-ink);
+  font-weight: var(--typography-card-title-font-weight);
+  overflow-wrap: anywhere;
+}
+
+/* --- List ------------------------------------------------------------------ */
+.row {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--spacing-xs) var(--spacing-lg);
+  padding: var(--spacing-sm) var(--spacing-md);
+  border-bottom: 1px solid var(--colors-hairline);
+  transition: background-color var(--motion-duration-quick) var(--motion-easing-productive-standard);
+}
+.list > li:first-child .row { border-top: 1px solid var(--colors-hairline); }
+.row[data-in-build] { background: var(--colors-primary-tint); }
+.row[data-in-build]::before {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 2px;
+  background: var(--colors-primary);
+}
+.row[data-fit='Incompatible'] .thumb, .row[data-fit='Incompatible'] .name { opacity: 0.6; }
+.rowMain {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr);
+  align-items: center;
+  gap: var(--spacing-md);
+  min-width: 0;
+  text-align: left;
+  border-radius: var(--rounded-md);
+}
+.thumb {
+  display: block;
+  width: 64px;
+  aspect-ratio: 1;
+  padding: var(--spacing-xxs);
+  border: 1px solid var(--colors-hairline);
+  border-radius: var(--rounded-md);
+  background:
+    radial-gradient(70% 66% at 50% 44%, var(--colors-plate-light), transparent 78%),
+    var(--colors-canvas);
+  transition: border-color var(--motion-duration-quick) var(--motion-easing-productive-standard);
+}
+.rowText { display: grid; gap: 2px; min-width: 0; }
+.specLine {
+  composes: caption from '../../styles/type.module.css';
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--spacing-md);
+  max-height: calc(var(--typography-caption-font-size) * var(--typography-caption-line-height));
+  color: var(--colors-ink-muted);
+  overflow: hidden;
+  font-variant-numeric: tabular-nums;
+}
+.specLine i { font-style: normal; color: var(--colors-ink-subtle); }
+.rowFit { min-width: 0; }
+.rowEnd { display: flex; align-items: center; justify-content: flex-end; gap: var(--spacing-lg); }
+.rowActions { display: inline-flex; align-items: center; gap: var(--spacing-md); }
+@media (hover: hover) and (pointer: fine) {
+  .row:hover { background: var(--colors-surface-1); }
+  .row[data-in-build]:hover { background: var(--colors-primary-tint); }
+  .rowMain:hover .name, .cardMain:hover .name { color: var(--colors-primary-hover); }
+  .rowMain:hover .thumb { border-color: var(--colors-hairline-strong); }
+}
+
+.compare {
+  composes: caption from '../../styles/type.module.css';
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+  min-height: 32px;
+  color: var(--colors-ink-subtle);
+  white-space: nowrap;
+  cursor: pointer;
+}
+.compare input {
+  width: var(--components-checkbox-size);
+  height: var(--components-checkbox-size);
+  margin: 0;
+  accent-color: var(--colors-primary);
+  cursor: pointer;
+}
+.compare:has(input:checked) { color: var(--colors-ink); }
+.compare:has(input:disabled) { color: var(--colors-ink-tertiary); cursor: not-allowed; }
+.compare input:disabled { cursor: not-allowed; }
+@media (pointer: coarse) {
+  .compare { min-height: 44px; }
+}
+
+/* On a wide list every row shares one set of columns, so fit, price and action line up down the page. */
+@media (min-width: 1181px) {
+  @supports (grid-template-columns: subgrid) {
+    .list { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) auto; }
+    .list > li { display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; }
+    .row { grid-column: 1 / -1; grid-template-columns: subgrid; }
+  }
+}
+/* Narrower: the fit drops under the name, then the price and action under that. */
+@media (max-width: 1180px) {
+  .row { grid-template-columns: minmax(0, 1fr) auto; }
+  .rowFit { grid-column: 1; grid-row: 2; padding-left: calc(64px + var(--spacing-md)); }
+  .rowEnd { grid-column: 2; grid-row: 1 / span 2; flex-direction: column; align-items: flex-end; gap: var(--spacing-xs); }
+}
+@media (max-width: 639px) {
+  .row { grid-template-columns: minmax(0, 1fr); padding-inline: var(--spacing-xs); }
+  .rowMain { grid-template-columns: 56px minmax(0, 1fr); gap: var(--spacing-sm); }
+  .thumb { width: 56px; }
+  .rowFit { padding-left: 0; }
+  .rowEnd { grid-column: 1; grid-row: auto; flex-direction: row; align-items: center; justify-content: space-between; }
+  .specLine { max-height: none; }
+}
+
+/* --- Grid ------------------------------------------------------------------ */
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  border: 1px solid var(--colors-hairline);
+  border-radius: var(--rounded-lg);
+  background: var(--colors-surface-1);
+  box-shadow: var(--elevation-edge-highlight);
+  overflow: hidden;
+  transition: border-color var(--motion-duration-short) var(--motion-easing-productive-standard);
+}
+.card[data-in-build] { border-color: var(--colors-primary); }
+.cardMain { display: flex; flex-direction: column; flex: 1; min-width: 0; text-align: left; }
+.cardPlate { aspect-ratio: 4 / 3; background: var(--colors-canvas); }
+.cardBody { display: grid; align-content: start; gap: var(--spacing-xxs); padding: var(--spacing-md) var(--spacing-md) var(--spacing-sm); }
+.cardSpecs { display: grid; gap: 2px; margin-top: var(--spacing-xs); }
+.cardSpecs span {
+  font-size: var(--typography-caption-font-size);
+  font-weight: var(--typography-caption-font-weight);
+  line-height: var(--typography-caption-line-height);
+  display: flex;
+  justify-content: space-between;
+  gap: var(--spacing-md);
+  font-variant-numeric: tabular-nums;
+}
+.cardSpecs i { font-style: normal; color: var(--colors-ink-subtle); }
+.cardSpecs b { font-weight: var(--typography-caption-font-weight); color: var(--colors-ink-muted); text-align: right; }
+.noSpecs { composes: caption from '../../styles/type.module.css'; margin-top: var(--spacing-xs); color: var(--colors-ink-tertiary); }
+.cardFit {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-xs);
+  min-height: 32px;
+  padding: 0 var(--spacing-md);
+}
+.cardFooter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-sm);
+  padding: var(--spacing-sm) var(--spacing-md) var(--spacing-md);
+}
+.card[data-fit='Incompatible'] .cardMain { opacity: 0.7; }
+@media (hover: hover) and (pointer: fine) {
+  .card:hover { border-color: var(--colors-hairline-strong); }
+  .card[data-in-build]:hover { border-color: var(--colors-primary-hover); }
+}
+@media (max-width: 519px) {
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--spacing-xs); }
+  .cardBody { padding: var(--spacing-sm) var(--spacing-sm) var(--spacing-xs); }
+  .cardFit { padding: 0 var(--spacing-sm); }
+  .cardFooter { flex-direction: column; align-items: stretch; padding: var(--spacing-xs) var(--spacing-sm) var(--spacing-sm); }
+  .cardSpecs span:nth-child(n + 3) { display: none; }
+}
