@@ -38,13 +38,44 @@ public sealed class BuildInput : ConfigurationInput
 
 public enum CheckStatus { Compatible, Incompatible, Warning, InsufficientData, NotApplicable }
 
-public sealed record CompatibilityCheck(string RuleId, ComponentCategory[] Categories, int[] ComponentIds, CheckStatus Status, string Message);
+/// <summary>A measured value set against the limit it must stay within, in one unit.</summary>
+public sealed record CheckMeasure(string ValueLabel, decimal Value, string LimitLabel, decimal Limit, string Unit);
+
+/// <summary>A recorded fact a check compared, such as each part's socket.</summary>
+public sealed record CheckFact(string Label, string Value);
+
+/// <param name="Message">One sentence for the person building the PC.</param>
+/// <param name="Note">Context that does not change the result, such as how a clearance was measured.</param>
+/// <param name="Missing">Categories that must be selected before the check can run.</param>
+public sealed record CompatibilityCheck(string RuleId, string Title, ComponentCategory[] Categories, int[] ComponentIds,
+    CheckStatus Status, string Message, string? Note, CheckMeasure? Measure, CheckFact[] Facts, ComponentCategory[] Missing);
 public sealed record PriceSummary(decimal KnownTotal, bool IsComplete, decimal? Budget, decimal? Remaining, bool? IsOverBudget);
 public sealed record PowerSummary(long? EstimatedWatts, long? RecommendedPsuWatts, int? SelectedPsuWatts);
 public sealed record SelectedPart(CatalogItem Component, int Quantity)
 {
     public bool IsCaseFan => Component.Category == ComponentCategory.CaseFan;
     public bool AllowsMultiple => Component.Category is ComponentCategory.Memory or ComponentCategory.Storage || IsCaseFan;
+
+    /// <summary>
+    /// The usable part of a submitted configuration: rows whose product exists in the stated
+    /// category, and the first row of each single-product slot. Browsing should keep working
+    /// around a stale selection; saving and evaluating report such rows instead.
+    /// </summary>
+    public static SelectedPart[] Resolve(IEnumerable<SelectionInput> selections, IEnumerable<CatalogItem> items)
+    {
+        var byId = items.ToDictionary(item => item.Id);
+        var parts = new List<SelectedPart>();
+        foreach (var row in selections)
+        {
+            if (!byId.TryGetValue(row.ComponentId, out var item) || item.Category != row.Category) continue;
+            var part = new SelectedPart(item, 1);
+            if (part.AllowsMultiple) part = part with { Quantity = Math.Clamp(row.Quantity, 1, 1000) };
+            if (!part.AllowsMultiple && parts.Any(p => p.Component.Category == item.Category)) continue;
+            if (parts.Any(p => p.Component.Id == item.Id)) continue;
+            parts.Add(part);
+        }
+        return parts.ToArray();
+    }
 }
 
 public sealed record BuildSlot(ComponentCategory Category, SelectedPart[] Parts, bool IsFilled);
